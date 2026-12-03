@@ -1,3 +1,4 @@
+import { LegalText } from "@/components/legal-text";
 import type { LegalSection } from "@/data/legal-content";
 
 import styles from "./legal-document.module.css";
@@ -24,12 +25,16 @@ export const LegalDocument = ({
         <article className={styles.section} key={section.heading}>
           <h2 className="heading-text">{section.heading}</h2>
           {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>
+              <LegalText>{paragraph}</LegalText>
+            </p>
           ))}
           {section.list && (
             <ul>
               {section.list.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <LegalText>{item}</LegalText>
+                </li>
               ))}
             </ul>
           )}

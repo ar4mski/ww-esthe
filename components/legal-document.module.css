@@ -49,3 +49,8 @@
   left: 0;
   position: absolute;
 }
+
+.section a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -85,7 +85,7 @@ export const termsSections = [
   {
     heading: "Rezerwacja wizyty",
     paragraphs: [
-      "Wizytę można umówić telefonicznie, e-mailowo lub za pośrednictwem mediów społecznościowych. Rezerwacja jest potwierdzana indywidualnie przez Salon.",
+      "Wizytę można umówić online przez Booksy, telefonicznie lub za pośrednictwem mediów społecznościowych. Rezerwacja jest potwierdzana indywidualnie przez Salon.",
     ],
   },
   {
@@ -115,7 +115,7 @@ export const termsSections = [
   {
     heading: "Reklamacje",
     paragraphs: [
-      `Reklamacje dotyczące wykonanej usługi można zgłaszać pod adresem ${email.display} lub telefonicznie: ${phone.display}, w terminie 14 dni od dnia wykonania zabiegu.`,
+      `Reklamacje dotyczące wykonanej usługi można zgłaszać pod adresem ${email.display} lub telefonicznie: ${phone.display}, w terminie 7 dni od dnia wykonania zabiegu.`,
     ],
   },
   {
