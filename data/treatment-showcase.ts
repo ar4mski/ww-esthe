@@ -80,26 +80,6 @@ export const treatmentShowcases: Record<string, TreatmentShowcase> = {
       },
     ],
   },
-  "mezoterapia-mikroiglowa": {
-    photos: [
-      {
-        src: "/images/treatments/mezoterapia-mikroiglowa/cover.jpg",
-        alt: "Skóra po mezoterapii mikroigłowej",
-      },
-      {
-        src: "/images/treatments/mezoterapia-mikroiglowa/showcase-01.jpg",
-        alt: "Wykonywanie mezoterapii mikroigłowej",
-      },
-      {
-        src: "/images/treatments/mezoterapia-mikroiglowa/showcase-02.jpg",
-        alt: "Aplikacja preparatu podczas zabiegu",
-      },
-      {
-        src: "/images/treatments/mezoterapia-mikroiglowa/showcase-03.jpg",
-        alt: "Zabieg mezoterapii mikroigłowej",
-      },
-    ],
-  },
 };
 
 export const getTreatmentShowcase = (slug: string) => treatmentShowcases[slug];

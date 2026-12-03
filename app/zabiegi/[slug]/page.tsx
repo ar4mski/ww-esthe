@@ -32,9 +32,6 @@ const galleryLinks: Record<string, { category: GalleryCategory }> = {
   "modelowanie-ust": {
     category: "modelowanie-ust",
   },
-  "mezoterapia-mikroiglowa": {
-    category: "mezoterapia-mikroiglowa",
-  },
   // "stymulatory-tkankowe": {
   //   category: "stymulatory-tkankowe",
   // },

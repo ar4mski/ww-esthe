@@ -28,6 +28,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run start`      | Serve the production build                                              |
 | `npm run local-demo` | Serve the production build on all interfaces (e.g. to test on a phone)  |
 | `npm run lint`       | ESLint (run it after meaningful changes, together with `npm run build`) |
+| `npm run optimize-images` | Prepares new or replaced photos in `public/images` for the web (size, quality, sRGB, no EXIF/GPS); safe to run again |
 
 ## Project structure
 

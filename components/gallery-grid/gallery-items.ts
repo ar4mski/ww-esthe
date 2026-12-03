@@ -3,7 +3,6 @@ export const galleryCategories = [
   { id: "modelowanie-ust", label: "Modelowanie ust" },
   { id: "makijaz-permanentny-brwi", label: "Brwi PMU" },
   { id: "makijaz-permanentny-ust", label: "Usta PMU" },
-  { id: "mezoterapia-mikroiglowa", label: "Mezoterapia" },
   // { id: "stymulatory-tkankowe", label: "Stymulatory" },
   // { id: "rf-radiofrekwencja", label: "RF mikroigłowa" },
   { id: "inne", label: "Inne" },
@@ -17,205 +16,312 @@ export const isGalleryFilter = (value: string): value is GalleryFilter =>
 
 export const galleryItems = [
   {
+    src: "/images/gallery/inne/social-10.jpg",
+    category: "inne",
+    alt: "Kosmetolog w brązowym uniformie w lustrze w swoim gabinecie",
+  },
+  {
+    src: "/images/gallery/inne/social-09.jpg",
+    category: "inne",
+    alt: "Gabinet z dużym lustrem w czarnej ramie i wózkiem z akcesoriami",
+  },
+  {
+    src: "/images/gallery/inne/social-07.jpg",
+    category: "inne",
+    alt: "Fotel kosmetyczny w jasnym gabinecie z lampą i lustrem",
+  },
+  {
+    src: "/images/gallery/inne/social-11.jpg",
+    category: "inne",
+    alt: "Certyfikaty ukończenia szkoleń w białych ramkach na ścianie",
+  },
+  {
+    src: "/images/gallery/inne/social-06.jpg",
+    category: "inne",
+    alt: "Narożnik gabinetu z oknem, roślinią i certyfikatami w białych ramkach",
+  },
+  {
+    src: "/images/gallery/inne/social-08.jpg",
+    category: "inne",
+    alt: "Fotel kosmetyczny z kocem i lampą, w tle szafka z akcesoriami",
+  },
+  {
     src: "/images/gallery/inne/social-01.jpg",
     category: "inne",
     alt: "Blondynka w różowym żakiecie w profilu, w świetle słonecznym",
-    description:
-      "Naturalnie podkreślone brwi dopasowane do rysów twarzy i codziennego stylu. Kształt został dobrany podczas konsultacji, a delikatne wykończenie podkreśla spojrzenie bez przerysowanego efektu.",
   },
   {
     src: "/images/gallery/inne/social-02.jpg",
     category: "inne",
     alt: "Blondynka w czarnym żakiecie z przymkniętymi oczami w ciepłym świetle",
-    description:
-      "Delikatny efekt, który podkreśla urodę bez zmieniania naturalnych proporcji. Przed zabiegiem omówiliśmy oczekiwania i wybraliśmy rozwiązanie dopasowane do typu urody oraz codziennych potrzeb klientki.",
   },
   {
     src: "/images/gallery/inne/social-03.jpg",
     category: "inne",
     alt: "Portret brunetki w ciemnej bluzce na szarym tle",
-    description:
-      "Precyzyjna praca i dbałość o każdy detal są podstawą każdego zabiegu.",
   },
   {
     src: "/images/gallery/inne/social-04.jpg",
     category: "inne",
     alt: "Papierowe torby z logo Wiktoria Warylak Esthe",
-    description:
-      "Subtelne podkreślenie, które pozostaje spójne z typem urody klientki.",
   },
   {
     src: "/images/gallery/inne/social-05.jpg",
     category: "inne",
     alt: "Portret brunetki w beżowym żakiecie z naturalnym makijażem",
-    description:
-      "Każdy efekt planujemy indywidualnie podczas konsultacji przed zabiegiem.",
-  },
-  {
-    src: "/images/treatments/stymulatory-tkankowe/cover.jpg",
-    category: "stymulatory-tkankowe",
-    alt: "Kobieta podczas iniekcji preparatu w okolicy skroni",
-    description:
-      "Pielęgnacja dobrana do potrzeb skóry pomaga utrzymać świeży i zdrowy wygląd. Zabieg poprzedza analiza kondycji skóry, dzięki której można dobrać odpowiednie składniki aktywne i zalecenia do domowej pielęgnacji.",
-  },
-  {
-    src: "/images/treatments/rf-radiofrekwencja/cover.jpg",
-    category: "rf-radiofrekwencja",
-    alt: "Zabieg radiofrekwencji mikroigłowej urządzeniem z fioletową końcówką",
-    description:
-      "Regularna pielęgnacja i odpowiednio dobrane zabiegi wspierają kondycję skóry.",
-  },
-  {
-    src: "/images/treatments/mezoterapia-mikroiglowa/cover.jpg",
-    category: "mezoterapia-mikroiglowa",
-    alt: "Mezoterapia igłowa w okolicy oka, widoczne grudki po nakłuciach",
-    description:
-      "Mezoterapia mikroigłowa pomaga odświeżyć skórę i poprawić jej kondycję.",
-  },
-  {
-    src: "/images/treatments/mezoterapia-mikroiglowa/showcase-01.jpg",
-    category: "mezoterapia-mikroiglowa",
-    alt: "Wstrzykiwanie preparatu w policzek w czarnych rękawiczkach",
-    description:
-      "Zabieg wykonywany jest precyzyjnie, z dbałością o komfort klientki.",
-  },
-  {
-    src: "/images/treatments/mezoterapia-mikroiglowa/showcase-02.jpg",
-    category: "mezoterapia-mikroiglowa",
-    alt: "Iniekcja preparatu w okolicę oka, zbliżenie na twarz",
-    description:
-      "Preparat dobieramy do potrzeb skóry podczas konsultacji przed zabiegiem.",
-  },
-  {
-    src: "/images/treatments/mezoterapia-mikroiglowa/showcase-03.jpg",
-    category: "mezoterapia-mikroiglowa",
-    alt: "Skóra wokół oka tuż po mezoterapii mikroigłowej",
-    description:
-      "Regularne zabiegi wspierają nawilżenie, jędrność i świeży wygląd skóry.",
   },
   {
     src: "/images/gallery/makijaz-permanentny-brwi/01.jpg",
     category: "makijaz-permanentny-brwi",
     alt: "Brwi z makijażem permanentnym w ciepłym brązie, portret z uśmiechem",
-    description:
-      "Stylizacja brwi nadaje spojrzeniu wyrazistość i zachowuje naturalny charakter. Włoski zostały ułożone w kierunku, który optycznie otwiera oko, a efekt pozostaje lekki i łatwy do utrzymania na co dzień.",
-  },
-  {
-    src: "/images/gallery/makijaz-permanentny-brwi/02.jpg",
-    category: "makijaz-permanentny-brwi",
-    alt: "Ciemne brwi po makijażu permanentnym, widok z boku",
-    description:
-      "Kształt brwi został dopasowany do twarzy, aby efekt był lekki i harmonijny.",
+    description: "Makijaż permanentny brwi",
   },
   {
     src: "/images/gallery/makijaz-permanentny-brwi/03.jpg",
     category: "makijaz-permanentny-brwi",
     alt: "Brwi po makijażu permanentnym w trakcie zabiegu",
-    description:
-      "Laminacja pomaga ujarzmić włoski i nadać im uporządkowany, pełniejszy wygląd.",
+    description: "Makijaż permanentny brwi",
   },
   {
     src: "/images/gallery/makijaz-permanentny-brwi/04.jpg",
     category: "makijaz-permanentny-brwi",
     alt: "Jasne brwi z delikatnym makijażem permanentnym, zamknięte oczy",
-    description:
-      "Rezultat dopasowany do oczekiwań klientki i jej naturalnej oprawy oka.",
+    description: "Makijaż permanentny brwi",
   },
   {
     src: "/images/gallery/makijaz-permanentny-brwi/05.jpg",
     category: "makijaz-permanentny-brwi",
     alt: "Gęste ciemne brwi po makijażu permanentnym, zamknięte oczy",
-    description:
-      "Precyzyjny kształt i delikatne wykończenie tworzą elegancki efekt.",
+    description: "Makijaż permanentny brwi",
   },
   {
-    src: "/images/treatments/modelowanie-ust/showcase-01.jpg",
-    category: "modelowanie-ust",
-    alt: "Pełne usta po modelowaniu kwasem hialuronowym, widok z góry",
-    description:
-      "Delikatne podkreślenie ust, które zachowuje ich miękki i naturalny wygląd.",
+    src: "/images/gallery/makijaz-permanentny-brwi/08.jpg",
+    // category: "makijaz-permanentny-brwi", .,,/../.
+    alt: "Brwi po makijażu permanentnym w chłodnym brązie, zbliżenie na oko",
+    description: "Makijaż permanentny brwi",
   },
   {
-    src: "/images/treatments/modelowanie-ust/showcase-02.jpg",
-    category: "modelowanie-ust",
-    alt: "Usta po modelowaniu, zbliżenie na twarz blondynki",
-    description:
-      "Kształt i intensywność efektu zawsze omawiamy przed rozpoczęciem zabiegu.",
+    src: "/images/gallery/makijaz-permanentny-brwi/09.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Ciemne brwi po makijażu permanentnym, brunetka z zamkniętymi oczami",
+    description: "Makijaż permanentny brwi",
   },
   {
-    src: "/images/treatments/modelowanie-ust/showcase-03.jpg",
-    category: "modelowanie-ust",
-    alt: "Soczyście różowe usta po modelowaniu, profil",
-    description: "Efekt końcowy jest świeży i proporcjonalny do całej twarzy.",
+    src: "/images/gallery/makijaz-permanentny-brwi/10.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Ciepłe, rudobrązowe brwi po makijażu permanentnym, zbliżenie na twarz",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/11.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Ciemne brwi po makijażu permanentnym, blondynka z zamkniętymi oczami",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/12.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Brwi po makijażu permanentnym u kobiety z kręconymi blond włosami",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/13.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Brązowe brwi po makijażu permanentnym, zbliżenie na oczy",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/14.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Wyraziste brwi po makijażu permanentnym, zbliżenie z oczami o jasnych tęczówkach",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/15.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Brwi tuż po zabiegu makijażu permanentnego, zbliżenie w czarnych rękawiczkach",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/16.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Brwi po makijażu permanentnym, widok z góry na twarz klientki w gabinecie",
+    description: "Makijaż permanentny brwi",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/17.jpg",
+    category: "makijaz-permanentny-brwi",
+    alt: "Jasnobrązowe brwi po makijażu permanentnym, portret blondynki",
+    description: "Makijaż permanentny brwi",
   },
   {
     src: "/images/gallery/modelowanie-ust/01.jpg",
     category: "modelowanie-ust",
     alt: "Naturalnie wymodelowane usta, zbliżenie z profilu",
-    description:
-      "Odpowiednio dobrana technika pozwala uzyskać subtelne, estetyczne podkreślenie.",
+    description: "Modelowanie ust kwasem hialuronowym",
   },
   {
-    src: "/images/treatments/modelowanie-ust/showcase-04.jpg",
+    src: "/images/gallery/modelowanie-ust/02.jpg",
     category: "modelowanie-ust",
-    alt: "Usta w kolorze czerwonej pigmentacji, zbliżenie",
-    description:
-      "Pigmentacja wyrównuje kolor ust i dodaje im delikatnego, zdrowego wyglądu.",
+    alt: "Usta po modelowaniu kwasem hialuronowym, zbliżenie na uśmiechniętą twarz",
+    description: "Modelowanie ust kwasem hialuronowym",
   },
   {
-    src: "/images/treatments/makijaz-permanentny-ust/showcase-01.jpg",
-    category: "makijaz-permanentny-ust",
-    alt: "Usta w ciemnoczerwonym odcieniu po makijażu permanentnym",
-    description:
-      "Naturalny efekt pigmentacji ust dopasowany do urody i oczekiwań klientki.",
+    src: "/images/gallery/modelowanie-ust/03.jpg",
+    category: "modelowanie-ust",
+    alt: "Usta w kolorze różowego bursztynu po modelowaniu, zbliżenie ze zdjęciem profilu",
+    description: "Modelowanie ust kwasem hialuronowym",
   },
   {
-    src: "/images/treatments/makijaz-permanentny-ust/showcase-02.jpg",
-    category: "makijaz-permanentny-ust",
-    alt: "Zbliżenie na usta w malinowym odcieniu po pigmentacji",
-    description:
-      "Subtelne podkreślenie koloru i kształtu ust po makijażu permanentnym.",
+    src: "/images/gallery/modelowanie-ust/04.jpg",
+    category: "modelowanie-ust",
+    alt: "Pełne usta po modelowaniu, zbliżenie z kolczykiem w nosie",
+    description: "Modelowanie ust kwasem hialuronowym",
   },
   {
-    src: "/images/treatments/makijaz-permanentny-ust/showcase-03.jpg",
-    category: "makijaz-permanentny-ust",
-    alt: "Różowe usta po makijażu permanentnym, widok z dołu",
-    description: "Pigment dobrany tak, aby podkreślić naturalny odcień ust.",
+    src: "/images/gallery/modelowanie-ust/05.jpg",
+    category: "modelowanie-ust",
+    alt: "Portret młodej kobiety z lekko wymodelowanymi ustami",
+    description: "Modelowanie ust kwasem hialuronowym",
   },
   {
-    src: "/images/treatments/makijaz-permanentny-ust/showcase-04.jpg",
+    src: "/images/gallery/modelowanie-ust/06.jpg",
+    category: "modelowanie-ust",
+    alt: "Usta po modelowaniu w odcieniu różu, zbliżenie z kolczykiem w nosie",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/07.jpg",
+    category: "modelowanie-ust",
+    alt: "Błyszczące, wymodelowane usta, zbliżenie na twarz z zamkniętymi oczami",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/08.jpg",
+    category: "modelowanie-ust",
+    alt: "Usta po zabiegu modelowania, widok z boku",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/09.jpg",
+    category: "modelowanie-ust",
+    alt: "Soczyste czerwone usta po modelowaniu, zbliżenie",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/10.jpg",
+    category: "modelowanie-ust",
+    alt: "Usta po modelowaniu kwasem hialuronowym, profil z logo gabinetu",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/11.jpg",
+    category: "modelowanie-ust",
+    alt: "Portret blondynki z delikatnie wymodelowanymi ustami",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/12.jpg",
+    category: "modelowanie-ust",
+    alt: "Profil kobiety z naturalnie wymodelowanymi ustami",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/13.jpg",
+    category: "modelowanie-ust",
+    alt: "Blondynka w czarnej bluzce z różowymi ustami po modelowaniu",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/14.jpg",
+    category: "modelowanie-ust",
+    alt: "Usta po modelowaniu u blondynki, zbliżenie na twarz",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/15.jpg",
+    category: "modelowanie-ust",
+    alt: "Różowe usta po modelowaniu, zbliżenie na twarz blondynki o niebieskich oczach",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/16.jpg",
+    category: "modelowanie-ust",
+    alt: "Pełne usta po modelowaniu, zbliżenie z dołu",
+    description: "Modelowanie ust kwasem hialuronowym",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/02.jpg",
     category: "makijaz-permanentny-ust",
-    alt: "Usta w odcieniu dojrzałej wiśni, portret z boku",
-    description:
-      "Makijaż permanentny ust pozwala uzyskać harmonijny efekt dopasowany do karnacji.",
+    alt: "Usta w odcieniu malinowej czerwieni po makijażu permanentnym, widok z dołu",
+    description: "Makijaż permanentny ust",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/03.jpg",
+    category: "makijaz-permanentny-ust",
+    alt: "Usta w ciepłym różu po makijażu permanentnym, portret brunetki",
+    description: "Makijaż permanentny ust",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/04.jpg",
+    category: "makijaz-permanentny-ust",
+    alt: "Różowe usta po makijażu permanentnym, zbliżenie z profilu",
+    description: "Makijaż permanentny ust",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/05.jpg",
+    category: "makijaz-permanentny-ust",
+    alt: "Usta w intensywnym kolorze malinowym po makijażu permanentnym",
+    description: "Makijaż permanentny ust",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/06.jpg",
+    category: "makijaz-permanentny-ust",
+    alt: "Zbliżenie na usta w odcieniu czerwonej wiśni po pigmentacji",
+    description: "Makijaż permanentny ust",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/07.jpg",
+    category: "makijaz-permanentny-ust",
+    alt: "Usta w delikatnym różu po makijażu permanentnym, zbliżenie z logo gabinetu",
+    description: "Makijaż permanentny ust",
   },
 ];
 
 export type GalleryItem = (typeof galleryItems)[number];
 
+// Deterministic (not random) so server and client render the same order.
+// "inne" always goes last, after the interleaved treatment categories.
+export const interleavedGalleryItems = (() => {
+  const mainItems = galleryItems.filter((item) => item.category !== "inne");
+  const groups = [...new Set(mainItems.map((item) => item.category))].map(
+    (category) => mainItems.filter((item) => item.category === category),
+  );
+  const longest = Math.max(...groups.map((group) => group.length));
+
+  return [
+    ...Array.from({ length: longest }, (_, round) =>
+      groups.flatMap((group) => group[round] ?? []),
+    ).flat(),
+    ...galleryItems.filter((item) => item.category === "inne"),
+  ];
+})();
+
 export const homeShowcaseItems = [
+  {
+    src: "/images/treatments/modelowanie-ust/showcase-01.jpg",
+    alt: "Modelowanie ust",
+  },
   {
     src: "/images/gallery/makijaz-permanentny-brwi/06.jpg",
     alt: "Brwi po makijażu permanentnym",
-    description:
-      "Gęste, wyraziste brwi o naturalnym kształcie dopasowanym do rysów twarzy.",
-  },
-  {
-    src: "/images/gallery/makijaz-permanentny-brwi/07.jpg",
-    alt: "Efekt pudrowych brwi",
-    description:
-      "Miękki, pudrowy efekt, który podkreśla spojrzenie i pozostaje subtelny na co dzień.",
   },
   {
     src: "/images/gallery/makijaz-permanentny-ust/01.jpg",
     alt: "Usta po makijażu permanentnym",
-    description:
-      "Świeży kolor ust dobrany do karnacji, z delikatnie zaznaczonym konturem.",
   },
   {
-    src: "/images/treatments/modelowanie-ust/showcase-01.jpg",
-    alt: "Modelowanie ust",
-    description:
-      "Naturalnie wymodelowane usta o miękkim kształcie i zachowanych proporcjach.",
+    src: "/images/gallery/makijaz-permanentny-brwi/07.jpg",
+    alt: "Efekt pudrowych brwi",
   },
 ];

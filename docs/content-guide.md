@@ -5,7 +5,7 @@ Instructions for adding a new treatment and a blog post. The remaining data (con
 ## New treatment
 
 1. Add an object to the `treatments` array in `data/treatments.ts` (use the existing treatments as a template). The `slug` becomes the address `/zabiegi/<slug>`.
-2. Put the cover in `public/images/treatments/<slug>/cover.jpg` (at most 2400 px on the longer side, JPEG, quality about 82) and add it to `treatmentImages` in the same file. Without an entry the treatment gets `heroes/fallback.jpg`.
+2. Put the cover in `public/images/treatments/<slug>/cover.jpg` and run `npm run optimize-images` (it scales it to at most 2400 px, sets JPEG quality 82 and sRGB, and removes EXIF/GPS metadata; see [decisions](decisions.md)) and add it to `treatmentImages` in the same file. Without an entry the treatment gets `heroes/fallback.jpg`.
 3. Prepare the Open Graph image: `public/images/og/treatments/<slug>/cover.jpg` (see [below](#open-graph-image)).
 4. Optional: extra photos in `data/treatment-showcase.ts`, a gallery link in `galleryLinks` (`app/zabiegi/[slug]/page.tsx`), a price in the price list.
 5. Run `npm run build` and check the page.
@@ -13,7 +13,7 @@ Instructions for adding a new treatment and a blog post. The remaining data (con
 ## New blog post
 
 1. Create `content/blog/<slug>.mdx`; the file name becomes the address `/blog/<slug>`. The frontmatter template is in the [README](../README.md#editing-content); `category` must match a label from `blogCategories` in `data/blog.ts`.
-2. Cover (`coverImage`): an existing photo from `public/images/` or a new one (at most 2400 px, JPEG).
+2. Cover (`coverImage`): an existing photo from `public/images/` or a new one (prepared like a treatment cover above).
 3. Open Graph image: if the cover already has a crop in `public/images/og/` (e.g. a treatment cover), nothing needs to be done. For a new photo, prepare a crop under the same path with the `og/` prefix.
 4. Run `npm run build`; invalid frontmatter aborts the build with a readable message.
 

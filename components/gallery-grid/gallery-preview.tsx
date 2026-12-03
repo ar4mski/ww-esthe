@@ -9,7 +9,7 @@ import styles from "./gallery-preview.module.css";
 import { GalleryViewer } from "./gallery-viewer";
 
 type GalleryPreviewProps = {
-  photos: (ShowcasePhoto & { description?: string })[];
+  photos: ShowcasePhoto[];
 };
 
 export const GalleryPreview = ({ photos }: GalleryPreviewProps) => {

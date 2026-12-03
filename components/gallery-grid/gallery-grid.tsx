@@ -9,6 +9,7 @@ import styles from "./gallery-grid.module.css";
 import {
   galleryCategories,
   galleryItems,
+  interleavedGalleryItems,
   isGalleryFilter,
   type GalleryFilter,
 } from "./gallery-items";
@@ -28,7 +29,7 @@ export function GalleryGrid({ className }: GalleryGridProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const visibleItems =
     activeCategory === "all"
-      ? galleryItems
+      ? interleavedGalleryItems
       : galleryItems.filter((item) => item.category === activeCategory);
 
   const handleCategoryChange = (category: GalleryFilter) => {

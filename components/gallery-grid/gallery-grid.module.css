@@ -111,42 +111,6 @@
   object-fit: contain;
 }
 
-.description {
-  color: #fff;
-  max-width: 36rem;
-  padding: 1rem 0 0;
-  width: 100%;
-}
-
-.description p {
-  color: inherit;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  margin: 0 0 0.5rem;
-  overflow: hidden;
-}
-
-.description p.expanded {
-  display: block;
-}
-
-.readMore {
-  background: transparent;
-  border: 0;
-  color: #fff;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  transition: color 180ms ease;
-
-  &:hover,
-  &:focus-visible {
-    color: var(--section-tint);
-  }
-}
-
 @media (min-width: 640px) {
   .grid {
     gap: 0.5rem;
@@ -177,4 +141,10 @@
   .viewerScroll {
     scroll-snap-type: none;
   }
+}
+
+.description {
+  color: #fff;
+  margin: 0;
+  padding: 1rem 0 0;
 }

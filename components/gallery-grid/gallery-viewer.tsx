@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import styles from "./gallery-grid.module.css";
 import { galleryItems, type GalleryItem } from "./gallery-items";
@@ -20,7 +20,6 @@ export function GalleryViewer({
   items = galleryItems,
   onClose,
 }: GalleryViewerProps) {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const viewerScrollRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -104,7 +103,7 @@ export function GalleryViewer({
         ×
       </button>
       <div className={styles.viewerScroll} ref={viewerScrollRef}>
-        {items.map((item, index) => (
+        {items.map((item) => (
           <article className={styles.viewerItem} key={item.src}>
             <Image
               src={item.src}
@@ -114,20 +113,7 @@ export function GalleryViewer({
               sizes="(min-width: 640px) 68vh, 100vw"
             />
             {item.description ? (
-              <div className={styles.description}>
-                <p className={expandedIndex === index ? styles.expanded : ""}>
-                  {item.description}
-                </p>
-                <button
-                  className={styles.readMore}
-                  type="button"
-                  onClick={() =>
-                    setExpandedIndex(expandedIndex === index ? null : index)
-                  }
-                >
-                  {expandedIndex === index ? "Pokaż mniej" : "Czytaj więcej"}
-                </button>
-              </div>
+              <p className={styles.description}>{item.description}</p>
             ) : null}
           </article>
         ))}
