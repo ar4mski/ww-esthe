@@ -29,6 +29,7 @@ export default function GalleryPage() {
         </header>
         <BeforeAfterSection />
         <section
+          id="wszystkie-prace"
           className={styles.allImages}
           aria-labelledby="all-images-title"
         >

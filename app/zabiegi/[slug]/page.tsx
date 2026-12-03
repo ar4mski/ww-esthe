@@ -32,12 +32,6 @@ const galleryLinks: Record<string, { category: GalleryCategory }> = {
   "modelowanie-ust": {
     category: "modelowanie-ust",
   },
-  // "stymulatory-tkankowe": {
-  //   category: "stymulatory-tkankowe",
-  // },
-  // "rf-radiofrekwencja": {
-  //   category: "rf-radiofrekwencja",
-  // },
 };
 
 type SectionItemsProps = {
@@ -204,7 +198,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             showcase={showcase}
             galleryHref={
               galleryLink
-                ? `/galeria?category=${galleryLink.category}`
+                ? `/galeria?category=${galleryLink.category}#wszystkie-prace`
                 : undefined
             }
           />
