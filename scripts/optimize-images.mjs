@@ -1,5 +1,5 @@
 // Prepares JPEGs in public/images for the web (rules in docs/decisions.md, "Image sources"):
-// at most 2400 px, sRGB, rotation applied, no EXIF/XMP (GPS, date, device), quality 82
+// at most 2400 px, sRGB, no EXIF/XMP (GPS, date, device), quality 82
 // (90 for Open Graph crops, which are already small). Safe to run repeatedly: a file is
 // re-encoded only when it needs it, so already optimized images do not lose quality.
 //
@@ -60,9 +60,10 @@ const stripMetadata = (buffer) => {
   ]);
 };
 
+// No .rotate(): photos keep the orientation their pixels are stored in. Sideways photos
+// are intentional, and dropping the metadata also drops the EXIF orientation flag.
 const encode = (buffer, quality) =>
   sharp(buffer)
-    .rotate()
     .resize(MAX_SIZE, MAX_SIZE, { fit: "inside", withoutEnlargement: true })
     .toColourspace("srgb")
     .withIccProfile("srgb")
@@ -70,11 +71,10 @@ const encode = (buffer, quality) =>
     .toBuffer();
 
 const optimize = async (file, buffer) => {
-  const { width, height, orientation = 1, icc } = await sharp(buffer).metadata();
+  const { width, height, icc } = await sharp(buffer).metadata();
   const quality = /[\\/]images[\\/]og[\\/]/.test(file) ? OG_QUALITY : QUALITY;
   const mustEncode =
     Math.max(width, height) > MAX_SIZE ||
-    orientation !== 1 ||
     (icc && !isSrgb(icc)) ||
     estimateQuality(buffer) >= REENCODE_FROM_QUALITY;
 
