@@ -8,9 +8,9 @@ import { treatments } from "@/data/treatments";
 import treatmentsVideoPoster from "@/public/images/heroes/treatments/video-poster.jpg";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Zabiegi: brwi, usta, laser, medycyna estetyczna – Szczecin",
+  title: "Zabiegi: brwi, usta, laser, kosmetologia estetyczna – Szczecin",
   description:
-    "Makijaż permanentny, modelowanie ust i zabiegi medycyny estetycznej w Szczecinie. Poznaj przebieg zabiegów, przygotowanie i zalecenia pozabiegowe.",
+    "Makijaż permanentny, modelowanie ust i zabiegi kosmetologii estetycznej w Szczecinie. Poznaj przebieg zabiegów, przygotowanie i zalecenia pozabiegowe.",
   path: "/zabiegi",
 });
 

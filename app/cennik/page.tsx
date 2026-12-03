@@ -10,7 +10,7 @@ import styles from "./pricing.module.css";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Cennik makijażu permanentnego i zabiegów w Szczecinie",
-  description: `Cennik makijażu permanentnego, modelowania ust i zabiegów medycyny estetycznej w gabinecie ${siteConfig.businessName} w Szczecinie.`,
+  description: `Cennik makijażu permanentnego, modelowania ust i zabiegów kosmetologii estetycznej w gabinecie ${siteConfig.businessName} w Szczecinie.`,
   path: "/cennik",
 });
 

@@ -8,7 +8,7 @@ const isGoogleReviewsMock =
 export const siteConfig = {
   businessName: "Wiktoria Warylak Esthe",
   description:
-    "Makijaż permanentny, modelowanie ust i medycyna estetyczna w Szczecinie. Naturalne efekty i indywidualne podejście – umów wizytę w gabinecie.",
+    "Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie. Naturalne efekty i indywidualne podejście – umów wizytę w gabinecie.",
   locale: "pl-PL",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ww-esthe.vercel.app",
   // Every deployment is blocked from crawlers until ALLOW_INDEXING=true is set at launch.

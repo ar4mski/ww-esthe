@@ -41,7 +41,7 @@ export default async function Home() {
       <PageHero
         eyebrow="Estetyka, która zaczyna się od Ciebie"
         title="Naturalne piękno w dobrych rękach."
-        description="Makijaż permanentny, modelowanie ust i medycyna estetyczna w Szczecinie."
+        description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
         desktopImage="/images/heroes/home/desktop.jpg"
         video="/video/hero-home.mp4"
         videoPoster={homeVideoPoster}
@@ -77,7 +77,7 @@ export default async function Home() {
 
       <AboutMe
         title="Estetyka poparta wiedzą medyczną."
-        text="Certyfikowane szkolenia z makijażu permanentnego, modelowania ust, mezoterapii i laserowego usuwania PMU."
+        text="Certyfikowane szkolenia z zabiegów makijażu permanentnego, modelowania ust, stymulatorów tkankowych i wielu innych."
       />
 
       <PageSection
