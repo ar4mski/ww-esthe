@@ -4,7 +4,12 @@ Everything still open before and right after the production launch. Remove an it
 
 ## Content from the owner (blockers)
 
-- [ ] **Certificates:** photos, organizers and years (`data/certificates.ts`, marked `PLACEHOLDER`).
+- [ ] **Trainings on `/o-mnie`** (`data/trainings.ts`, working data from the design):
+  - the full list from the owner (category, title, organizer, date) and which 3 are featured;
+  - the date of the Oliwia Prabucka training; the spelling "Grochulska" and the date (7–10 Nov 2022);
+  - consent of the models and trainers who appear in the Instagram videos and photo;
+  - the IN SKIN video has a burnt-in "SZKOLENIE" caption: keep it or find another clip;
+  - year only (now) or month and year.
 - [ ] **Before/after photos:** `data/before-after.ts` has test lip photos labelled as brow PMU and lip PMU results. Replace them or remove the categories without real photos.
 - [ ] **Copy review:** the home hero text and the `/o-mnie` descriptions.
 

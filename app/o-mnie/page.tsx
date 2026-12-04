@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/data/page-metadata";
 
 import styles from "./about.module.css";
 import { AboutHero } from "./components/about-hero";
-import { CertificateList } from "./components/certificate-list";
+import { TrainingShowcase } from "./components/training-showcase";
 
 export const metadata: Metadata = createPageMetadata({
   title: "O mnie – Wiktoria Warylak, makijaż permanentny Szczecin",
@@ -108,7 +108,7 @@ export default function AboutPage() {
         title="Kwalifikacje, które stoją za każdym zabiegiem."
         description="Nieustannie poszerzam swoją wiedzę i rozwijam umiejętności, ponieważ uważam, że w tej branży nauka nigdy się nie kończy. Poniżej znajdziesz ukończone szkolenia wraz z certyfikatami."
       >
-        <CertificateList />
+        <TrainingShowcase />
       </PageSection>
     </>
   );
