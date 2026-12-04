@@ -13,6 +13,8 @@
     ]
   },
   "permissions": {
-    "allow": ["mcp__playwright"]
+    "allow": [
+      "Bash(playwright-cli:*)"
+    ]
   }
 }

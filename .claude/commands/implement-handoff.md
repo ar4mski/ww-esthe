@@ -14,10 +14,12 @@ If no path was given, list files in docs/design/ and ask which one to use.
    Stop and wait for my approval.
 3. Implement the approved plan. Content goes to data/, not into components.
 4. Run npm run build and fix all errors.
-5. Start the dev server if it's not running. Using Playwright, screenshot
-   the changed pages at 375, 640, 1024 and 1440 px. Compare with the
-   handoff: layout, spacing, text wrapping, no horizontal scroll,
-   visible focus states. Fix differences and re-check.
+5. Start the dev server if it's not running. Using playwright-cli (see its
+   skill), screenshot the changed pages at the mockup frames 390, 820 and
+   1440 px and at the breakpoint edges 375, 640 and 1024 px. Compare the
+   390/820/1440 shots with the matching mockup frames, and check all six
+   for layout, spacing, text wrapping, no horizontal scroll and visible
+   focus states. Fix differences and re-check.
 6. Review your diff against AGENTS.md and fix violations.
 7. Update docs/style-guide.md if your changes affected the design or layout.
 8. Summarize: what was done, deviations from the handoff and why.
