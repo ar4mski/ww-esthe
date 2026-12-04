@@ -1,10 +1,8 @@
 export const galleryCategories = [
   { id: "all", label: "Wszystkie" },
+  { id: "makijaz-permanentny-brwi", label: "Makijaż permanentny brwi" },
   { id: "modelowanie-ust", label: "Modelowanie ust" },
-  { id: "makijaz-permanentny-brwi", label: "Brwi PMU" },
-  { id: "makijaz-permanentny-ust", label: "Usta PMU" },
-  // { id: "stymulatory-tkankowe", label: "Stymulatory" },
-  // { id: "rf-radiofrekwencja", label: "RF mikroigłowa" },
+  { id: "makijaz-permanentny-ust", label: "Makijaż permanentny ust" },
   { id: "inne", label: "Inne" },
 ] as const;
 

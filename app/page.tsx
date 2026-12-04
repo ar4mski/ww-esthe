@@ -86,7 +86,7 @@ export default async function Home() {
         headingClassName={styles.visitHeading}
         eyebrow="Moje podejście"
         title="Twoja wizyta krok po kroku"
-        description="Bez pośpiechu i niespodzianek.Zanim zaczniemy, wiesz dokładnie, co Cię czeka."
+        description="Bez pośpiechu i niespodzianek. Zanim zaczniemy, wiesz dokładnie, co Cię czeka."
       >
         <Visit />
       </PageSection>
@@ -115,7 +115,7 @@ export default async function Home() {
         >
           <Carousel label="Blog" className={styles.blogGrid}>
             {latestPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
+              <BlogCard key={post.slug} post={post} compact />
             ))}
           </Carousel>
         </PageSection>

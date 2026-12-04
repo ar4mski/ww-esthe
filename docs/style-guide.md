@@ -174,7 +174,7 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 Eyebrow (`.eyebrow`) → `h2` → optional description `p`. Left-aligned. Centred only in `BookingCta` and the desktop `/cennik` intro.
 
 ### Filters and tabs
-Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, active one `--beige` and underlined (`aria-pressed` / `aria-selected`). Long lists collapse behind "Więcej..." (2 visible on mobile, 3 on tablet, all on desktop). Use `CategoryFilter` (`components/category-filter.tsx`).
+Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, active one `--beige` and underlined (`aria-pressed` / `aria-selected`). Use `CategoryFilter` (`components/category-filter.tsx`) for short lists: it shows every category and lets the row wrap. Long lists collapse behind "Więcej..." (2 visible on mobile, 3 on tablet, all on desktop), as in the blog category nav.
 
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for FAQ, values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.

@@ -13,31 +13,3 @@
   font: inherit;
   padding: 0.2rem 0 0.55rem;
 }
-
-.filterCollapsed {
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: block;
-  }
-}
-
-.filterTabletVisible {
-  @media (min-width: 640px) {
-    display: block;
-  }
-}
-
-.filterExpand {
-  display: block;
-
-  @media (min-width: 1024px) {
-    display: none;
-  }
-}
-
-.filterExpandMobileOnly {
-  @media (min-width: 640px) {
-    display: none;
-  }
-}

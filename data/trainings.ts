@@ -34,7 +34,7 @@ export const featuredTrainings: FeaturedTraining[] = [
     },
   },
   {
-    category: "Brwi PMU",
+    category: "Makijaż permanentny brwi",
     title: "Pigmentacja brwi metodą satin brows",
     organizer: "Magdalena Grochulska",
     date: "2022-11",
@@ -46,7 +46,7 @@ export const featuredTrainings: FeaturedTraining[] = [
     },
   },
   {
-    category: "Brwi PMU",
+    category: "Makijaż permanentny brwi",
     title: "Mikropigmentacja brwi – Masterclass Brows",
     organizer: "Oliwia Prabucka",
     media: {
@@ -64,6 +64,6 @@ export const otherTrainings: Training[] = [
     organizer: "IN SKIN",
     date: "2025-10-02",
   },
-  { category: "Usta PMU", title: "Makijaż permanentny ust" },
+  { category: "Makijaż permanentny ust", title: "Makijaż permanentny ust" },
   { category: "Laser", title: "Laserowe usuwanie makijażu permanentnego" },
 ];

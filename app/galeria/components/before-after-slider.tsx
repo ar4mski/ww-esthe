@@ -107,6 +107,7 @@ export const BeforeAfterSlider = ({
           src={beforeSrc}
           alt={beforeAlt}
           fill
+          loading="eager"
           draggable={false}
           sizes={sizes}
         />
@@ -119,6 +120,7 @@ export const BeforeAfterSlider = ({
             src={afterSrc}
             alt={afterAlt}
             fill
+            loading="eager"
             draggable={false}
             sizes={sizes}
           />
