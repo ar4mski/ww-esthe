@@ -23,7 +23,7 @@ All colours are CSS variables in `:root` of `app/globals.css`.
 | Token | Value | Use | Contrast on `--background` |
 | --- | --- | --- | --- |
 | `--background` | `#f3f3f1` | Page background, header, menu panel | — |
-| `--section-tint` | `#d5cdc2` | Tinted bands (`.section-tinted`; the gift-voucher colour), image placeholders, certificate tiles | — |
+| `--section-tint` | `#d5cdc2` | Tinted bands (`.section-tinted`; the gift-voucher colour), image placeholders | — |
 | `--surface` | `#ffffff` | Text on a hovered secondary button, cookie banner, photo tile backgrounds | — |
 | `--foreground` | `#202020` | Headings, primary text, links at rest | 14.7 : 1 |
 | `--accent` | `#444444` | Eyebrows, lead paragraphs, article body | 8.8 : 1 |
@@ -50,7 +50,7 @@ Rules:
 
 Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) for body text and UI, fallback Arial; **Montserrat** 300 (`--font-display`, normal only, no italic) for `h1`–`h3`, set globally in uppercase with `0.04em` letter-spacing and line height `1.15`. Write heading text in normal sentence case; uppercase is CSS only. Geist weights: 400 body, 500 emphasis, 700 only for small uppercase labels and buttons.
 
-**Which typeface:** Montserrat uppercase for short names: page and section titles, treatment, card, step and value titles (certificate names on `/o-mnie` are treatment names, so they count). Geist in sentence case, through the `.heading-text` class, for titles that are a sentence or question meant to be read, headings inside long-form documents, and small labels and UI chrome:
+**Which typeface:** Montserrat uppercase for short names: page and section titles, treatment, card, step and value titles (training names on `/o-mnie` are treatment names, so they count). Geist in sentence case, through the `.heading-text` class, for titles that are a sentence or question meant to be read, headings inside long-form documents, and small labels and UI chrome:
 - the blog: article title `h1`, featured post title, blog card titles (also on the home page and under related posts), the empty state, article body `h2`/`h3`. Article titles are long questions that would take 3–4 uppercase lines on a card, so blog cards stay Geist next to Montserrat treatment cards on purpose;
 - treatment pages (`/zabiegi/[slug]`): every `h2`/`h3`, including the shared sections on the page (video, "Moje prace"); only the hero headings (treatment name `h1` and the subtitle `h2` "Dla kogo jest zabieg?") and the FAQ title `h2` (as on other pages) are Montserrat. The page has many long content headings (client decision). Set by `.page :is(h2, h3):not(.heroSubtitle, .faq h2)` in `treatment-detail.module.css`;
 - legal section headings, the FAQ contact `h3`, the "Godziny otwarcia" / "Parking" labels on `/kontakt`, the cookie banner title;
@@ -64,7 +64,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 | `h1` | `--heading-1-size` (28 → 40px) | 1.15 | Montserrat 300, uppercase | Page titles; large quotes |
 | `h2` | `--heading-2-size` (24 → 32px) | 1.15 | Montserrat 300, uppercase | Section titles |
 | Card title | `--heading-card-size` (18 → 24px) | 1.15 | Same value as `h3`; the roles stay distinct | Treatment cards in a grid |
-| `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, values, certificate names |
+| `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, values, training names |
 | Lead | `1.05rem` | 1.6 | `--accent` | First paragraph under a hero or quote heading |
 | Body | `1rem` | 1.6 | `--muted` (global `p`) | All paragraphs |
 | Article body | `1.0625rem` | 1.8 | `--accent`, measure `42rem` | Blog posts |
@@ -109,13 +109,13 @@ Anything that has to line up with the content column outside `.section-shell` (h
 
 - Prefer `PageSection` (`components/page-section.tsx`) for a standard section: it renders `.section-shell`, the `.section-heading` header, the eyebrow, the heading (`h2` or `h1`) and `aria-labelledby`.
 - **Section rhythm**: sections sit directly on top of each other with their own `2.5rem` padding. Alternate plain and tinted bands to separate topics; between two plain sections use a hairline if they need separation, not extra padding.
-- Typical page: hero → content sections (plain / tinted alternating) → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. The home page is the exception: its `BookingCta` sits mid-page, between "Twoja wizyta krok po kroku" and "Moje prace".
+- Typical page: hero → content sections (plain / tinted alternating) → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. `BookingCta` can stand wherever a booking prompt fits a page; usually it closes it.
 - Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `PageHero`.
 
 ### Breakpoints and columns
 Only `min-width: 640px` (tablet) and `min-width: 1024px` (desktop). Two documented exceptions:
 - The site header: the desktop nav appears at `min-width: 800px`, because all links fit in one row only from that width.
-- The Google reviews section on the home page: the reviews stay a carousel at every width (five reviews: one card on phones, two from 640px, three from 1024px). Its rating number also has one-off sizes (`3.5rem` / `3.25rem` from 640px / `3.75rem` from 1024px, `--font-display` 300). Mockup frames are 390 / 768 / 1440 px wide; they are not breakpoints.
+- The Google reviews section on the home page: the reviews stay a carousel at every width (five reviews: one card on phones, two from 640px, three from 1024px). Its rating number also has one-off sizes (`3.5rem` / `3.25rem` from 640px / `3.75rem` from 1024px, `--font-display` 300).
 
 | | Mobile < 640 | Tablet ≥ 640 | Desktop ≥ 1024 |
 | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ The site uses `rem` values on a loose 0.25rem grid. Reuse these steps:
 
 ## 5. Lines, shapes and depth
 
-- **Hairlines**: `1px solid var(--line)`. Used for list separators (FAQ, certificates, values, price list), dividing a section from the one above (inset to the content column), vertical dividers in fact columns and info blocks (`border-left` + `padding-left: 1.25rem`), and around the map and treatment images.
+- **Hairlines**: `1px solid var(--line)`. Used for list separators (FAQ, trainings, values, price list), dividing a section from the one above (inset to the content column), vertical dividers in fact columns and info blocks (`border-left` + `padding-left: 1.25rem`), and around the map and treatment images.
 - **Header**: `1px` bottom border in `--beige` that thickens while collapsing.
 - **Radius**: `0` for photos, cards and sections. Controls (buttons) use `--radius-control` (3px). `50%` only for circles.
 - **Circles**: 1px border, content centred. Numbered steps with a `--beige` (or `--brown`) border and the number in the same colour; icon badges `3.5rem` (`4rem` desktop) with a `--line` border and a `--beige` icon.
@@ -177,7 +177,7 @@ Eyebrow (`.eyebrow`) → `h2` → optional description `p`. Left-aligned. Centre
 Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, active one `--beige` and underlined (`aria-pressed` / `aria-selected`). Long lists collapse behind "Więcej..." (2 visible on mobile, 3 on tablet, all on desktop). Use `CategoryFilter` (`components/category-filter.tsx`).
 
 ### Lists of items
-- **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for FAQ, values, certificates on mobile, price rows.
+- **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for FAQ, values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a `▾` marker that rotates.
 - **Numbered steps**: `<ol>` with circles carrying the number (see §5).
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem` ("Organizator · Rok"). Blog `PostMeta` (date and reading time only) marks each item with a decorative `1rem` icon (`CalendarDays`, `Clock`) instead of the dot. The article author is shown at the end of the post, in the article footer ("Tekst: …").
@@ -202,9 +202,10 @@ No box, border or background: an image on top, text below, aligned to the image 
 
 ### Imagery
 - Always `next/image`. Photos are warm and natural; never add saturated colour filters.
-- Common aspect ratios: `4 / 5` gallery thumbnails, `5 / 3` treatment and blog cards, `4 / 3` certificate tiles and featured posts, `8 / 5` and `5 / 4` treatment detail, `3 / 2` article images. Reuse one of these before inventing a new ratio.
+- Common aspect ratios: `4 / 5` gallery thumbnails and training media, `5 / 3` treatment and blog cards, `4 / 3` featured posts, `8 / 5` and `5 / 4` treatment detail, `3 / 2` article images. Reuse one of these before inventing a new ratio.
 - Placeholder background while loading: `--line` or `--section-tint`. Hero photos (home, `/zabiegi`, `/o-mnie`) show a blurred version of themselves instead: import the image statically so Next generates its `blurDataURL` (`placeholder="blur"` on `<Image>`; `PageHero` handles it itself).
 - **Third-party embeds** (the Google map on `/kontakt`) load only on click. Until then the frame shows a facade: `--section-tint` background, a `--beige` icon badge (§5), one short `p` saying where the content comes from, a `.button-secondary` button that loads it and a `.button-link` link to the external page (`MapEmbed`).
+- **Video inside content** (training cards on `/o-mnie`, `TrainingVideo`): a muted, looping, decorative clip in a fixed-ratio frame showing its poster. It never starts by itself: it plays while a mouse hovers over it (not with reduced motion) or after a click/tap, and pauses when scrolled away. The whole frame is one button (`aria-label` "Odtwórz film" / "Zatrzymaj film", `--focus-offset: -3px`, `--focus-color: #fffaf5`); a `2.75rem` circle in the bottom-right corner shows the state (`0.75rem` inset; on phones, where the media is edge to edge, `--section-gutter` from the right and `1rem` from the bottom): overlay brown at α `0.55` (`0.7` on hover), a `1rem` `#fffaf5` `Play`/`Pause` icon.
 - Hero photos may fade into the page with `mask-image` gradients instead of a hard edge (`/o-mnie` hero).
 - Hover zoom: `transform: scale(var(--image-hover-scale))` over 250ms on gallery and treatment images; a subtle `1.03–1.04` over 500–600ms on blog images.
 
@@ -242,8 +243,9 @@ Two hero styles exist; a new page should use one of them.
 
 For agents designing a page or section before implementation (Claude Design, HTML mockups in `docs/design/`):
 
-- Use **only the tokens in this file**, with their real values, so the handoff maps 1:1 to the code. Write colours as the hex values from §2 and fonts as Geist.
-- Frames: **390** (mobile), **820** (iPad Air, tablet, covers 640–1023) and **1440** (desktop). Show the layout change at each frame.
+- Source of truth: `app/globals.css` for values, this file for rules. The "WW Esthe" Design System in Claude is a copy of both for mockups; it is re-synced from the repo and never leads. If they disagree, the repo wins.
+- Use **only the tokens in this file**, as CSS variables with the same names as in `globals.css` (`var(--beige)`, `var(--heading-2-size)`), never hex values or new sizes, so the handoff maps 1:1 to the code. Fonts as in §3: Montserrat headings, Geist text.
+- Frames: **390** (mobile), **820** (iPad Air, tablet, covers 640–1023) and **1440** (desktop); they are not breakpoints. Show the layout change at each frame.
 - Use real Polish copy from `data/` or the client; mark placeholders clearly.
 - Use real images from `public/images/`; don't invent stock photos.
 - Draw icons from Lucide and name them in the handoff (`GraduationCap`, `Quote`…).

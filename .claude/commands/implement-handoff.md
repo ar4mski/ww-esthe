@@ -19,6 +19,7 @@ If no path was given, list files in docs/design/ and ask which one to use.
    handoff: layout, spacing, text wrapping, no horizontal scroll,
    visible focus states. Fix differences and re-check.
 6. Review your diff against AGENTS.md and fix violations.
-7. Summarize: what was done, deviations from the handoff and why.
+7. Update docs/style-guide.md if your changes affected the design or layout.
+8. Summarize: what was done, deviations from the handoff and why.
    Record lasting non-obvious choices in docs/decisions.md and
    open items in docs/todo.md.
