@@ -1,6 +1,4 @@
-import { CalendarDays } from "lucide-react";
-
-import { InstagramIcon } from "@/components/icons";
+import { BooksyIcon, InstagramIcon } from "@/components/icons";
 import { siteConfig } from "@/data/site-config";
 
 interface CtaButtonProps {
@@ -18,7 +16,7 @@ export const BookingButton = ({
     target="_blank"
     rel="noopener noreferrer"
   >
-    <CalendarDays className="icon" aria-hidden="true" />
+    <BooksyIcon className="icon" />
     {children}
   </a>
 );
