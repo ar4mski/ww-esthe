@@ -43,7 +43,6 @@ export default function AboutPage() {
       </section>
       <PageSection
         id="values"
-        eyebrow="Moje podejście"
         title="W swojej pracy szczególnie cenię"
         description="Zależy mi, aby każda osoba, która przekracza próg mojego gabinetu, czuła się zaopiekowana, wysłuchana i pewna, że jest w dobrych rękach."
       >
@@ -104,7 +103,6 @@ export default function AboutPage() {
       </section>
       <PageSection
         id="certificates"
-        eyebrow="Szkolenia i certyfikaty"
         title="Kwalifikacje, które stoją za każdym zabiegiem."
         description="Nieustannie poszerzam swoją wiedzę i rozwijam umiejętności, ponieważ uważam, że w tej branży nauka nigdy się nie kończy. Poniżej znajdziesz ukończone szkolenia wraz z certyfikatami."
       >

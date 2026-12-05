@@ -7,11 +7,13 @@
   overflow: hidden;
 }
 
-/* Only the hero headings and the FAQ title (as on other pages) use the display
-   font: the page has many long content headings, which read poorly in
-   uppercase (client decision). Same declarations as the global .heading-text,
-   which cannot reach headings rendered by shared sections (video, gallery). */
-.page :is(h2, h3):not(.heroSubtitle, .faq h2) {
+/* Only the hero headings, the FAQ title (as on other pages) and the "Moje
+   prace" title use the display font: the page has many long content headings,
+   which read poorly in uppercase (client decision). Same declarations as the
+   global .heading-text, which cannot reach headings rendered by shared
+   sections (video, gallery). The attribute selector keeps class-level
+   specificity, unlike an #id. */
+.page :is(h2, h3):not(.heroSubtitle, .faq h2, [id="efekty-zabiegu-title"]) {
   font-family: var(--font-geist-sans), Arial, sans-serif;
   font-weight: 500;
   letter-spacing: -0.02em;

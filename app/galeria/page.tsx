@@ -33,7 +33,7 @@ export default function GalleryPage() {
           className={styles.allImages}
           aria-labelledby="all-images-title"
         >
-          <h2 id="all-images-title">Wszystkie prace</h2>
+          <h2 id="all-images-title" className="rule-above">Wszystkie prace</h2>
           <Suspense>
             <GalleryGrid />
           </Suspense>

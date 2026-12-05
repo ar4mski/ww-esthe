@@ -52,7 +52,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 
 **Which typeface:** Montserrat uppercase for short names: page and section titles, treatment, card, step and value titles (training names on `/o-mnie` are treatment names, so they count). Geist in sentence case, through the `.heading-text` class, for titles that are a sentence or question meant to be read, headings inside long-form documents, and small labels and UI chrome:
 - the blog: article title `h1`, featured post title, blog card titles (also on the home page and under related posts), the empty state, article body `h2`/`h3`. Article titles are long questions that would take 3–4 uppercase lines on a card, so blog cards stay Geist next to Montserrat treatment cards on purpose;
-- treatment pages (`/zabiegi/[slug]`): every `h2`/`h3`, including the shared sections on the page (video, "Moje prace"); only the hero headings (treatment name `h1` and the subtitle `h2` "Dla kogo jest zabieg?") and the FAQ title `h2` (as on other pages) are Montserrat. The page has many long content headings (client decision). Set by `.page :is(h2, h3):not(.heroSubtitle, .faq h2)` in `treatment-detail.module.css`;
+- treatment pages (`/zabiegi/[slug]`): every `h2`/`h3`, including the shared video section; only the hero headings (treatment name `h1` and the subtitle `h2` "Dla kogo jest zabieg?"), the "Moje prace" section title and the FAQ title `h2` (as on other pages) are Montserrat. The page has many long content headings (client decision). Set by `.page :is(h2, h3):not(.heroSubtitle, .faq h2, [id="efekty-zabiegu-title"])` in `treatment-detail.module.css`;
 - legal section headings, the FAQ contact `h3`, the "Godziny otwarcia" / "Parking" labels on `/kontakt`, the cookie banner title;
 - the footer group headings reset only `font-family` and keep their own uppercase label style. One serif exception: **Cormorant Garamond** 500 (`--font-serif`, loaded in `components/about-stats.tsx`, so it is preloaded only where the stats render) for the stat numbers of the shared `AboutStats` component (`AboutMe` section on home and contact and the `/o-mnie` hero); don't use it elsewhere. Italic is not used anywhere.
 
@@ -69,7 +69,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 | Body | `1rem` | 1.6 | `--muted` (global `p`) | All paragraphs |
 | Article body | `1.0625rem` | 1.8 | `--accent`, measure `42rem` | Blog posts |
 | Small / meta | `0.85–0.95rem` | 1.5 | `--muted` | Prices, dates, card meta, captions |
-| Label | `0.75rem` | — | uppercase, `0.08em` (or `0.14em`), `--beige` or `--accent` | Category over a card, step subtitle, section and hero eyebrow |
+| Label | `0.75rem` | — | uppercase, `0.08em` (or `0.14em`), `--beige` or `--accent` | Category over a card, section and hero eyebrow |
 | Button / text link | `0.75rem` | — | 700, uppercase, `0.08em` | `.button`, `.text-link` |
 
 On desktop each step of the scale is about 1.2–1.33× the next one (48 / 40 / 32 / 24px); keep that rhythm if a token ever changes. All heading sizes are fluid `clamp()` tokens; never write a new `clamp()` or a fixed `rem` size for a heading. The size follows the role, not the page:
@@ -83,7 +83,8 @@ On desktop each step of the scale is about 1.2–1.33× the next one (48 / 40 / 
 Line height may be adjusted locally for long multi-line titles (not below `1.1` for Montserrat headings; the Geist article title uses `1.05`); the size may not.
 
 ### Text rules
-- **Eyebrow** (`.eyebrow`): a short line above a section heading styled as a Label: `0.75rem`, uppercase, `0.14em`, `--beige`. Write the markup in normal sentence case; uppercase is CSS only. On a dark background or photo, override the colour locally (like the hero's `#fffaf5`).
+- **Eyebrow** (`.eyebrow`): a short line above a section heading styled as a Label: `0.75rem`, uppercase, `0.14em`, `--beige`. Write the markup in normal sentence case; uppercase is CSS only. On a dark background or photo, override the colour locally (like the hero's `#fffaf5`). **Use one only where the heading alone does not say what the section is** (a claim as heading, a brand line in a hero, a bare category name, an error code); never a label that repeats the heading. Kept today: home hero, `AboutMe`, the `/o-mnie` knowledge band, the blog category page, `StatusPage`. `BookingCta` has no eyebrow.
+- **Voucher rule** (client request, from the gift voucher and business card): a horizontal line `1.5rem` long, 1px thick, square ends. Under an eyebrow that is directly followed by an `h1`/`h2` (`.eyebrow:has(+ :is(h1, h2))`): the eyebrow's own colour (`currentColor`), `0.6rem` below the text and `1.1rem` above the heading. Alone above the `h1`/`h2` of a `.section-heading` that has no eyebrow: the heading's own colour (`currentColor`), `1.1rem` above the heading. Left with the text, centred where the text is (`BookingCta`, desktop `/cennik` intro). Elsewhere put the global class on the element instead of redrawing the line in a module: `.rule-above` (line above, e.g. the `BookingCta` heading, `/galeria` "Wszystkie prace", the `FaqSection` title) or `.rule-below` (line under, the `PageHero` eyebrow); to centre the line, set `--rule-inline: auto` next to `text-align: center` (it inherits; never target the pseudo-element from a module); "Przed i po" on `/galeria` has none by client decision. Small labels such as the FAQ contact `h4.eyebrow` get no line.
 - **Readable measure**: headings in `.section-heading` max `38rem`; paragraphs about `28–42rem`; article body `42rem`. Long headings may be capped in `ch` (`13ch`, `14ch`).
 - **Justified text** (client request): only long running text is justified, through the global `.text-justified` class (`text-align: justify` on `p` descendants except `.eyebrow`), on mobile and desktop but not on tablet (640–1023px): two-column text is too narrow there and the gaps get too wide. Put it on the wrapper of that text, never on the global `p` (it would break inherited centring). There is no automatic hyphenation: `hyphens: auto` looks poor in Polish, so the word gaps stretch instead, which reads well only in long text, so keep justified blocks long and wide. The class only affects `p`; list items (`li`), `dd` and headings are never justified. To opt a paragraph out inside a justified wrapper, give it its own `text-align` in the module (a class + `p` selector wins, as on the `/o-mnie` values).
   - **Justified**: only on treatment pages: the intro (`forWho` paragraphs), the description, the recovery paragraphs (the `.text-justified` sections, not the lists in them).
@@ -98,7 +99,7 @@ Every section uses the global classes; don't recreate them in modules.
 
 | Class | What it does |
 | --- | --- |
-| `.section-shell` | Content column `max-width: var(--content-max-width)` (1180px), centred. Padding `2.5rem var(--section-gutter)`. Top padding `1rem` when the section starts with breadcrumbs. |
+| `.section-shell` | Content column `max-width: var(--content-max-width)` (1180px), centred. Padding `2.5rem var(--section-gutter)`, `3.5rem` top and bottom from 1024px. Top padding `1rem` when the section starts with breadcrumbs. |
 | `.section-tinted` | Full-width `--section-tint` band; content stays aligned to the content column. Combine with `.section-shell`. |
 
 Anything that has to line up with the content column outside `.section-shell` (header, footer, hero container, full-width hairlines) uses `--content-max-width`, never a literal `1180px`. Inset to the column with `max(var(--section-gutter), calc((100% - var(--content-max-width)) / 2 + var(--section-gutter)))`.
@@ -108,7 +109,7 @@ Anything that has to line up with the content column outside `.section-shell` (h
 | `.section-heading-row` | Heading and an action (e.g. a `.text-link`) side by side, action bottom-aligned with the description, from 640px; on mobile the action moves below the section content. Rendered by `PageSection` when `action` is passed. |
 
 - Prefer `PageSection` (`components/page-section.tsx`) for a standard section: it renders `.section-shell`, the `.section-heading` header, the eyebrow, the heading (`h2` or `h1`) and `aria-labelledby`.
-- **Section rhythm**: sections sit directly on top of each other with their own `2.5rem` padding. Alternate plain and tinted bands to separate topics; between two plain sections use a hairline if they need separation, not extra padding.
+- **Section rhythm**: sections sit directly on top of each other with their own padding: `2.5rem` on mobile and tablet, `3.5rem` from 1024px (raised on desktop on 5 Dec 2026: the content felt cramped; reduce it locally where a section needs less). Alternate plain and tinted bands to separate topics; between two plain sections the voucher rule above the heading separates them, no hairline. Hairlines stay for lists, dividers in fact columns and frames.
 - Typical page: hero → content sections (plain / tinted alternating) → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. `BookingCta` can stand wherever a booking prompt fits a page; usually it closes it.
 - Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `PageHero`.
 
@@ -135,8 +136,8 @@ The site uses `rem` values on a loose 0.25rem grid. Reuse these steps:
 | `0.75rem` | Button groups, small list gaps |
 | `1rem` | Between paragraphs, `h2` bottom margin, card inner gaps |
 | `1.25–1.5rem` | Card grid gaps, list item padding, `h1` bottom margin |
-| `2–2.5rem` | Column gaps on tablet, section padding, heading → content on mobile |
-| `3–4rem` | Column gaps on desktop, large separations inside a section |
+| `2–2.5rem` | Column gaps on tablet, section padding below 1024px, heading → content on mobile |
+| `3–4rem` | Desktop section padding (`3.5rem`), column gaps on desktop, large separations inside a section |
 
 ## 5. Lines, shapes and depth
 
@@ -171,7 +172,7 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 - Plain links: inherit colour, no underline at rest; hover/focus/current → `--beige` + underline (`--link-underline-thickness`, `--link-underline-offset`). Links inside a sentence are underlined at rest: `.inline-link`, or a module rule in long text (articles, cookie banner).
 
 ### Section header
-Eyebrow (`.eyebrow`) → `h2` → optional description `p`. Left-aligned. Centred only in `BookingCta` and the desktop `/cennik` intro.
+Optional eyebrow (`.eyebrow`) → `h2` → optional description `p`; with no eyebrow the heading carries the voucher rule (§3). Left-aligned. Centred only in `BookingCta` and the desktop `/cennik` intro.
 
 ### Filters and tabs
 Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, active one `--beige` and underlined (`aria-pressed` / `aria-selected`). Use `CategoryFilter` (`components/category-filter.tsx`) for short lists: it shows every category and lets the row wrap. Long lists collapse behind "Więcej..." (2 visible on mobile, 3 on tablet, all on desktop), as in the blog category nav.

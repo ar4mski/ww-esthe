@@ -35,7 +35,9 @@ export const FaqSection = ({
     >
       <header className={styles.intro}>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2 id={titleId}>{title}</h2>
+        <h2 id={titleId} className={eyebrow ? undefined : "rule-above"}>
+          {title}
+        </h2>
         {description && <p>{description}</p>}
       </header>
       <div className={styles.faqList}>

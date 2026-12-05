@@ -55,7 +55,6 @@ export default async function Home() {
 
       <PageSection
         id="popularne-zabiegi"
-        eyebrow="Oferta"
         title="Zabiegi"
         description="Wybrane zabiegi dopasowane do Twoich potrzeb."
         action={
@@ -84,7 +83,6 @@ export default async function Home() {
         id="wizyta-krok-po-kroku"
         className={styles.visitSection}
         headingClassName={styles.visitHeading}
-        eyebrow="Moje podejście"
         title="Twoja wizyta krok po kroku"
         description="Bez pośpiechu i niespodzianek. Zanim zaczniemy, wiesz dokładnie, co Cię czeka."
       >
@@ -93,7 +91,6 @@ export default async function Home() {
 
       <PageSection
         id="homepage-gallery"
-        eyebrow="Efekty"
         title="Moje prace"
         description={`Zobacz efekty zabiegów i poznaj estetykę ${siteConfig.businessName}.`}
       >
@@ -105,7 +102,6 @@ export default async function Home() {
       {latestPosts.length > 0 && (
         <PageSection
           id="homepage-blog"
-          eyebrow="Blog"
           title="Wiedza o pięknie"
           action={
             <Link className="text-link" href="/blog">

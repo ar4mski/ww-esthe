@@ -40,14 +40,6 @@
   }
 }
 
-.eyebrow {
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: block;
-  }
-}
-
 .description {
   margin-bottom: 0;
 }

@@ -107,6 +107,10 @@ a {
   max-width: var(--content-max-width);
   padding: 2.5rem var(--section-gutter);
 
+  @media (min-width: 1024px) {
+    padding-block: 3.5rem;
+  }
+
   /* Sections opening with breadcrumbs sit closer to the header on mobile.
      Lives here, not in breadcrumbs.module.css, because :where() keeps the
      specificity of .section-shell, so it relies on source order: the tablet
@@ -198,6 +202,30 @@ a {
   letter-spacing: 0.14em;
   margin: 0 0 0.85rem;
   text-transform: uppercase;
+}
+
+.eyebrow:has(+ :is(h1, h2)) {
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow:has(+ :is(h1, h2))::after,
+.rule-below::after {
+  border-top: 1px solid currentColor;
+  content: "";
+  display: block;
+  margin-inline: var(--rule-inline, 0);
+  margin-top: 0.6rem;
+  width: 1.5rem;
+}
+
+.section-heading > :is(h1, h2):first-child::before,
+.rule-above::before {
+  border-top: 1px solid currentColor;
+  content: "";
+  display: block;
+  margin-bottom: 1.1rem;
+  margin-inline: var(--rule-inline, 0);
+  width: 1.5rem;
 }
 
 h1,

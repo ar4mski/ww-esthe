@@ -157,7 +157,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           aria-labelledby="related-posts-title"
         >
           <header className="section-heading">
-            <p className="eyebrow">Czytaj dalej</p>
             <h2 id="related-posts-title">Powiązane artykuły</h2>
           </header>
           <PostGrid posts={relatedPosts} />

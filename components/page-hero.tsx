@@ -138,7 +138,7 @@ export const PageHero = ({
 
       <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+          {eyebrow && <p className={`rule-below ${styles.eyebrow}`}>{eyebrow}</p>}
           <h1 id={titleId}>{title}</h1>
           {description && <p className={styles.description}>{description}</p>}
 

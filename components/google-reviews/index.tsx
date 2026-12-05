@@ -89,7 +89,6 @@ export const GoogleReviews = () => {
         id="homepage-reviews"
         className={styles.section}
         headingClassName={styles.heading}
-        eyebrow="Opinie"
         title="Co mówią klientki"
         description={
           <>

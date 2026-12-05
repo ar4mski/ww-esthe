@@ -94,10 +94,3 @@
   }
 }
 
-.stepSubtitle {
-  color: var(--beige);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-}

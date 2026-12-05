@@ -13,7 +13,6 @@ export const VisitStep = ({ step }: VisitStepProps) => (
       <span className={styles.stepLine} />
     </div>
     <div className={styles.stepContent}>
-      <p className={styles.stepSubtitle}>{step.subtitle}</p>
       <h3>{step.title}</h3>
       {step.shortText === step.text ? (
         <p className={styles.stepText}>{step.text}</p>

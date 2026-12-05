@@ -59,6 +59,7 @@
 
 @media (min-width: 1024px) {
   .pageIntro {
+    --rule-inline: auto;
     margin-inline: auto;
     text-align: center;
   }

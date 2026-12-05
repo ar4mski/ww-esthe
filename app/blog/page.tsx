@@ -45,7 +45,6 @@ export default async function BlogPage() {
       {otherPosts.length > 0 && (
         <section className="section-shell" aria-labelledby="latest-posts-title">
           <header className="section-heading">
-            <p className="eyebrow">Czytaj dalej</p>
             <h2 id="latest-posts-title">Najnowsze artykuły</h2>
           </header>
           <PostGrid posts={otherPosts} />

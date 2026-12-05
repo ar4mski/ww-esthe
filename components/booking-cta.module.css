@@ -24,6 +24,7 @@
 }
 
 .cta {
+  --rule-inline: auto;
   position: relative;
   margin: 0 auto;
   max-width: 40rem;
