@@ -39,10 +39,10 @@ export default async function Home() {
       <JsonLd data={getWebSiteJsonLd()} />
       <JsonLd data={getLocalBusinessJsonLd()} />
       <PageHero
+        fullscreen
         eyebrow="Estetyka, która zaczyna się od Ciebie"
         title="Naturalne piękno w dobrych rękach."
         description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
-        desktopImage="/images/heroes/home/desktop.jpg"
         video="/video/hero-home.mp4"
         videoPoster={homeVideoPoster}
         imageAlt={`Portret klientki ${siteConfig.businessName}`}

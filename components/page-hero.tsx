@@ -21,6 +21,8 @@ interface HeroPageProps {
   video?: string;
   videoPoster?: ImageSource;
   blendVideoOnDesktop?: boolean;
+  // Home only: the video fills the screen under a transparent header.
+  fullscreen?: boolean;
   // BookingButton / MessageButton; restyled for the dark overlay from 640px.
   actions?: ReactNode;
   desktopPosition?: string;
@@ -30,6 +32,7 @@ interface HeroPageProps {
 const DESKTOP_MEDIA = "(min-width: 640px)";
 const MOBILE_MEDIA = "(max-width: 639px)";
 const DESKTOP_SIZES = "(min-width: 1024px) 100vw, 40vw";
+const FULLSCREEN_SIZES = "100vw";
 const MOBILE_SIZES = "100vw";
 
 // The desktop backdrop is blurred by 1.25rem, so a 64 px variant is enough.
@@ -60,6 +63,7 @@ export const PageHero = ({
   video,
   videoPoster,
   blendVideoOnDesktop,
+  fullscreen = false,
   actions,
   desktopPosition = "calc(100% - max(2rem, calc((100vw - var(--content-max-width)) / 2 + 2rem))) center",
 }: HeroPageProps) => {
@@ -68,6 +72,7 @@ export const PageHero = ({
   const mobileSrc = videoPoster ?? image;
   if (!mobileSrc) throw new Error("PageHero needs an image or a videoPoster");
   const desktopSrc = videoPoster ?? desktopImage ?? mobileSrc;
+  const desktopSizes = fullscreen ? FULLSCREEN_SIZES : DESKTOP_SIZES;
   // getImageProps can't take `placeholder` (nothing would remove it), so the
   // blur is drawn by CSS behind the opaque photo, which covers it once loaded.
   const blurDataURL =
@@ -75,7 +80,7 @@ export const PageHero = ({
 
   const {
     props: { srcSet: desktopSrcSet },
-  } = getImageProps({ alt, src: desktopSrc, fill: true, sizes: DESKTOP_SIZES });
+  } = getImageProps({ alt, src: desktopSrc, fill: true, sizes: desktopSizes });
   const { props: mobileImageProps } = getImageProps({
     alt,
     src: mobileSrc,
@@ -98,7 +103,7 @@ export const PageHero = ({
   preload(mobileImageProps.src, {
     as: "image",
     imageSrcSet: desktopSrcSet,
-    imageSizes: DESKTOP_SIZES,
+    imageSizes: desktopSizes,
     media: DESKTOP_MEDIA,
     fetchPriority: "high",
   });
@@ -108,7 +113,9 @@ export const PageHero = ({
       id={id}
       className={`${styles.heroSection} ${
         video && blendVideoOnDesktop ? styles.blendedVideoHero : ""
-      }`}
+      } ${fullscreen ? styles.fullscreenHero : ""}`}
+      // SiteHeaderShell turns transparent while this hero is under it.
+      data-header-overlay={fullscreen || undefined}
       aria-labelledby={titleId}
       style={
         {
@@ -122,13 +129,15 @@ export const PageHero = ({
         } as React.CSSProperties
       }
     >
-      <div className={styles.heroBackground} aria-hidden="true" />
+      {!fullscreen && (
+        <div className={styles.heroBackground} aria-hidden="true" />
+      )}
       <div className={styles.heroVisual}>
         <picture>
           <source
             media={DESKTOP_MEDIA}
             srcSet={desktopSrcSet}
-            sizes={DESKTOP_SIZES}
+            sizes={desktopSizes}
           />
           <img {...mobileImageProps} alt={alt} />
         </picture>
@@ -149,6 +158,7 @@ export const PageHero = ({
           )}
         </div>
       </div>
+      {fullscreen && <span className={styles.scrollCue} aria-hidden="true" />}
     </section>
   );
 };

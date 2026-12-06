@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import styles from "./site-header.module.css";
@@ -17,10 +18,39 @@ export const SiteHeaderShell = ({
   children,
   leading,
 }: SiteHeaderShellProps) => {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // null until measured; CSS then assumes "over the hero" if the page has one,
+  // so the header doesn't flash light before hydration.
+  const [isOverHero, setIsOverHero] = useState<boolean | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const collapseRef = useRef(0);
   const lastScrollY = useRef(0);
+
+  // Transparent while a [data-header-overlay] hero (home) is under the header.
+  // The header survives client navigation, so look again on every route.
+  useEffect(() => {
+    const hero = document.querySelector("[data-header-overlay]");
+    if (!hero) return;
+
+    const headerHeight =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--header-height",
+        ),
+      ) || 70;
+    // Below the header's band only, so it turns light as soon as the hero's
+    // bottom edge reaches the header's bottom edge.
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsOverHero(entry.isIntersecting),
+      { rootMargin: `-${headerHeight}px 0px 0px 0px` },
+    );
+    observer.observe(hero);
+    return () => {
+      observer.disconnect();
+      setIsOverHero(null);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -103,6 +133,7 @@ export const SiteHeaderShell = ({
       ref={headerRef}
       className={`${styles.siteHeader} relative flex-wrap`}
       data-menu-open={isMenuOpen}
+      data-over-hero={isMenuOpen ? false : (isOverHero ?? undefined)}
       // Links are server-rendered children, so close the menu on any link click here.
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest("a")) {

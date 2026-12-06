@@ -34,7 +34,7 @@ All colours are CSS variables in `:root` of `app/globals.css`.
 | `--text` | `#f7f4ef` | Text on the `--brown` footer | 6.6 : 1 on footer |
 | `--footer-heading` | `#fffdf9` | Footer headings, footer link hover and focus, text on the primary button | 5.8 : 1 on `--beige` |
 
-Colours in use without a token (see §11): hero brown `#9b7964`, warm white `#fffaf5` (text on hero imagery) and the overlay brown `rgba(42, 29, 22, α)` for darkening photos.
+Colours in use without a token (see §11): hero brown `#9b7964`, warm white `#fffaf5` (text on hero imagery) and the overlay brown `rgba(42, 29, 22, α)` for darkening photos. The full-screen home hero (§7) adds its own: the shade brown `rgb(32 24 18 / α)`, the eyebrow `#f1e8de` and the text shadow `rgb(20 14 10 / α)`; use them only there.
 
 Google Maps attribution is the one place where Google's own look wins over the tokens: the official Google Maps logo is used unchanged (no recolouring, cropping or effects), and its text fallback is `Google Maps` in Roboto/system sans-serif 400, `#5e5e5e`, never uppercase. Don't reuse that grey anywhere else.
 
@@ -79,6 +79,7 @@ On desktop each step of the scale is about 1.2–1.33× the next one (48 / 40 / 
 - Sub-heading inside a section, document or banner (article `h3`, legal sections, cookie banner title, blog card title, step and value titles): `--heading-3-size`.
 - Group heading in a list and treatment card title (`/cennik` categories, treatment grid): `--heading-card-size`.
 - Allowed emphasis: a quote `h2` set at `--heading-1-size` (`/o-mnie`), the hero `h1` at `--heading-display-size`.
+- One exception to the scale: the full-screen home hero `h1` is `clamp(2.1rem, 4.4vw, 3.4rem)` (§7). Don't reuse it.
 
 Line height may be adjusted locally for long multi-line titles (not below `1.1` for Montserrat headings; the Geist article title uses `1.05`); the size may not.
 
@@ -142,7 +143,7 @@ The site uses `rem` values on a loose 0.25rem grid. Reuse these steps:
 ## 5. Lines, shapes and depth
 
 - **Hairlines**: `1px solid var(--line)`. Used for list separators (FAQ, trainings, values, price list), dividing a section from the one above (inset to the content column), vertical dividers in fact columns and info blocks (`border-left` + `padding-left: 1.25rem`), and around the map and treatment images.
-- **Header**: `1px` bottom border in `--beige` that thickens while collapsing.
+- **Header**: `1px` bottom border in `--beige` that thickens while collapsing. It collapses on scroll down and expands near the top and on scroll up. One extra state, **over the hero**: while a section with `data-header-overlay` (only the full-screen home hero) is under the header, `SiteHeaderShell` sets `data-over-hero="true"`, and the background and border turn transparent, the logo white (`filter: brightness(0) invert(1)`), and the nav links, burger and focus ring `#fffaf5`. It switches back to the light header once the hero's bottom edge reaches the header's bottom edge, and at once when the mobile menu opens. Before hydration, CSS (`:root:has([data-header-overlay])`) already shows the transparent state, so it doesn't flash. The switch is a `0.3s ease` colour/filter transition (none with reduced motion).
 - **Radius**: `0` for photos, cards and sections. Controls (buttons) use `--radius-control` (3px). `50%` only for circles.
 - **Circles**: 1px border, content centred. Numbered steps with a `--beige` (or `--brown`) border and the number in the same colour; icon badges `3.5rem` (`4rem` desktop) with a `--line` border and a `--beige` icon.
 - **Shadows**: essentially none. Allowed only on floating layers (open mobile menu `0 0.75rem 1.5rem rgba(32,32,32,.08)`, cookie banner) and a very soft one on featured photos (`0 18px 38px rgba(32,32,32,.05–.08)`).
@@ -211,7 +212,7 @@ No box, border or background: an image on top, text below, aligned to the image 
 - Hover zoom: `transform: scale(var(--image-hover-scale))` over 250ms on gallery and treatment images; a subtle `1.03–1.04` over 500–600ms on blog images.
 
 ### Icons
-lucide-react only, always `className="icon"`, size through `--icon-size` on a parent (default `1.15rem`; `1rem` in dense rows, `1.25–1.5rem` in badges and quotes). Icons are line icons in `currentColor`; accent icons are `--beige`. Brand glyphs come from `components/icons/`.
+lucide-react only, always `className="icon"`, size through `--icon-size` on a parent (default `1.15rem`; `1rem` in dense rows, `1.25–1.5rem` in badges and quotes). Icons are line icons in `currentColor`; accent icons are `--beige`. Brand glyphs come from `components/icons/`. The booking button (`BookingButton`, every page) carries the Booksy "b" (`BooksyIcon`), not a calendar, because bookings go through Booksy. It is filled in `currentColor`, like every brand glyph, and Booksy allows its logo only in one solid colour. Its viewBox spans the glyph's width instead of `-2 -2 28 28`, because the mark is wide and would otherwise look much smaller than lucide icons.
 
 ### Existing building blocks
 `PageHero`, `PageSection`, `BookingCta`, `Carousel`, `Monogram`, `FaqSection`/`FaqItem`, `BookingButton`/`MessageButton`, `ChannelLinks`, `Breadcrumbs`, `CategoryFilter`, `PostGrid`/`BlogCard`/`PostMeta` (`components/blog/`), `TreatmentCard`, `GalleryGrid`/`GalleryPreview`, `Visit`, `GoogleReviews`, `LegalDocument`, `StatusPage`, `BackgroundVideo`, `SiteHeader`, `SiteFooter`. Route-specific ones live in `app/<route>/components/`.
@@ -219,7 +220,8 @@ lucide-react only, always `className="icon"`, size through `--icon-size` on a pa
 ## 7. Hero
 
 Two hero styles exist; a new page should use one of them.
-- **`PageHero`** (home, `/zabiegi`): full-bleed photo or video. Mobile: light warm gradient over the photo, dark text. From 640px: dark-brown overlay (`rgba(42,29,22,…)`) with warm-white `#fffaf5` text; the button colours invert there (primary = `#fffaf5` with `--brown` text, secondary = warm-white outline). Buttons come in through the `actions` prop. Display-size `h1`, uppercase eyebrow, short description.
+- **Full-screen `PageHero`** (`fullscreen`, home only): the video fills exactly one screen (`min-height: 100svh`) and slides under the header (`margin-top: calc(-1 * var(--header-height))`), so the header lies over it (§5). There is no blurred backdrop, side mask or split: one video/poster, `object-fit: cover`, `object-position: center 38%`, `filter: brightness(0.9) saturate(0.9)`. It loops like every `BackgroundVideo`; with reduced motion only the poster shows. The copy sits at the bottom of the content column (padding-bottom `4.5rem`, `5.5rem` from 640px) on two shades of `rgb(32 24 18)`: the approved vertical gradient over the whole hero (50% at the top for the header, clear at 20–32%, then 55% → 92% to the bottom) plus a full-width shade under the copy block itself that rises from 0 to 60% over the space above the eyebrow. The second one keeps the copy above 4.5 : 1 on short screens and with a 4-line `h1`, where the copy rises into the clear band of the first. Text: eyebrow `#f1e8de` 500, `h1` `#fffaf5` at `clamp(2.1rem, 4.4vw, 3.4rem)` and `max-width: 12ch`, description `#fffaf5` (`max-width: 24rem`), all with a soft `rgb(20 14 10)` text shadow. Booking button as a warm-white outline: transparent, `#fffaf5` border and text (full width on phones); hover and focus fill it `#fffaf5` with `--foreground` text; focus ring `#fffaf5`. A decorative scroll cue (1px × `1.6rem`, `rgb(255 250 245 / 70%)`, centred `1.3rem` above the bottom) pulses slowly. This is the only place where text sits on a moving image; the shades make it readable.
+- **`PageHero`** (`/zabiegi`): full-bleed photo or video. Mobile: light warm gradient over the photo, dark text. From 640px: dark-brown overlay (`rgba(42,29,22,…)`) with warm-white `#fffaf5` text; the button colours invert there (primary = `#fffaf5` with `--brown` text, secondary = warm-white outline). Buttons come in through the `actions` prop. Display-size `h1`, uppercase eyebrow, short description.
 - **Editorial split** (`/o-mnie`, treatment pages): text column + photo column on desktop, photo first on mobile. No overlay; the photo fades into the background or sits in a 1px `--line` frame.
 - Pages without a photo (`/galeria`, `/blog`, `/cennik`, `/kontakt`, legal) start with a plain `.section-shell` and a `.section-heading` holding the `h1`, optionally with breadcrumbs above.
 
@@ -238,6 +240,7 @@ Two hero styles exist; a new page should use one of them.
 
 - Durations: `180ms ease` for colour, background and border; `250ms` for image zoom; `340–450ms` for accordions and carousels; `500–600ms` only for slow blog image zoom.
 - Gallery thumbnails may fade-and-rise in on mobile (staggered 70ms); no other entrance animations.
+- The only looping animation is the scroll cue of the full-screen home hero (`2.2s` opacity and height pulse). The header's "over the hero" switch is the one `0.3s` colour transition.
 - Every transition or animation gets a `@media (prefers-reduced-motion: reduce)` override that removes it.
 
 ## 10. Mockups
@@ -259,3 +262,4 @@ For agents designing a page or section before implementation (Claude Design, HTM
 Existing deviations. Don't copy them into new work; fix them only when asked.
 
 - Hero colours `#9b7964`, `#fffaf5` and the overlay brown `rgba(42, 29, 22, α)` have no tokens; `#fffaf5` overlaps with `--text` `#f7f4ef`.
+- The full-screen home hero adds more untokened values (shade brown `rgb(32 24 18)`, eyebrow `#f1e8de`, text shadow `rgb(20 14 10)`, the `h1` `clamp()`, the `0.3s` header switch). This is an approved design exception (5 Dec 2026), kept to that hero.

@@ -12,11 +12,17 @@ Everything still open before and right after the production launch. Remove an it
   - year only (now) or month and year.
 - [ ] **Before/after photos:** `data/before-after.ts` has test lip photos labelled as brow PMU and lip PMU results. Replace them or remove the categories without real photos.
 - [ ] **Copy review:** the home hero text and the `/o-mnie` descriptions.
+- [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` in the `.fullscreenHero` block of `hero-page.module.css`) and re-check text contrast on the lightest frames.
 
 ## Decisions needed
 
 - [ ] **Legal texts after Booksy** (owner/lawyer): `data/legal-content.ts` says visits are booked by phone, e-mail or social media and confirmed by the salon, and the privacy policy lists data recipients (Meta). Check whether online booking through Booksy needs to be added.
 - [ ] **Map on `/kontakt`:** today a plain click-to-load facade. Proposal: a static OpenStreetMap image as the facade background (with "© OpenStreetMap contributors"), plus a "Wyznacz trasę" button (`https://www.google.com/maps/dir/?api=1&destination=…`, from the approved contact page design) instead of "Otwórz w Google Maps".
+
+## Checks needing a real device
+
+- [ ] **Full-screen home hero on iPhone Safari** (device or simulator): no jump when the address bar collapses (`100svh`), the header over the video and the switch to the light header while scrolling.
+- [ ] **Lighthouse mobile on `/`:** the LCP element is still the video poster and not slower than before the full-screen hero.
 
 ## Launch day (Vercel)
 
@@ -44,6 +50,7 @@ Everything still open before and right after the production launch. Remove an it
 - **Home carousel treatment order:** the 4th card (shown only in the carousel, below 1024px) is `treatments[3]` (today "Mezoterapia igłowa i mikroigłowa"). Ask the client whether a hand-picked list is wanted instead.
 - **Blog covers:** the 3 newest posts reuse photos already shown on the home page ("O mnie" portrait, brow and lip treatment covers). The owner will replace them; no code change needed.
 
+- `public/images/heroes/home/desktop.jpg` is unused since the full-screen home hero (the video covers desktop too): delete it, or keep it for a future use.
 - Tests and CI (none today).
 - Video: an AV1/WebM `<source>` before the MP4; a landscape desktop video (720 px stretched to full width is soft).
 - Blurred placeholders for the treatment and blog heroes (needs a build-time `blurDataURL` generator with `sharp` for path-based images).
