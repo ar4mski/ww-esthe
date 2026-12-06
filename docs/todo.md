@@ -50,7 +50,6 @@ Everything still open before and right after the production launch. Remove an it
 - **Home carousel treatment order:** the 4th card (shown only in the carousel, below 1024px) is `treatments[3]` (today "Mezoterapia igłowa i mikroigłowa"). Ask the client whether a hand-picked list is wanted instead.
 - **Blog covers:** the 3 newest posts reuse photos already shown on the home page ("O mnie" portrait, brow and lip treatment covers). The owner will replace them; no code change needed.
 
-- `public/images/heroes/home/desktop.jpg` is unused since the full-screen home hero (the video covers desktop too): delete it, or keep it for a future use.
 - Tests and CI (none today).
 - Video: an AV1/WebM `<source>` before the MP4; a landscape desktop video (720 px stretched to full width is soft).
 - Blurred placeholders for the treatment and blog heroes (needs a build-time `blurDataURL` generator with `sharp` for path-based images).

@@ -35,7 +35,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Path          | Contents                                                                                  |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `app/`        | Routes, root layout, global styles and route-local components (`app/<route>/components/`) |
-| `components/` | Components shared across routes (header, footer, hero, gallery, FAQ, cookie consent, …)   |
+| `components/` | Components shared across routes (header, footer, gallery, FAQ, cookie consent, …)   |
 | `data/`       | Static content and structured data (see below)                                            |
 | `content/`    | Blog articles as `.mdx` files                                                             |
 | `public/`     | Images (`images/`) and videos (`video/`)                                                  |

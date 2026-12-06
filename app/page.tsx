@@ -6,7 +6,6 @@ import { BookingCta } from "@/components/booking-cta";
 import { Carousel } from "@/components/carousel/carousel";
 import { BookingButton } from "@/components/cta-buttons";
 import { JsonLd } from "@/components/json-ld";
-import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { TreatmentCard } from "@/components/treatment-card";
 import { getAllPosts } from "@/data/blog";
@@ -22,6 +21,7 @@ import homeVideoPoster from "@/public/images/heroes/home/video-poster.jpg";
 import { AboutMe } from "@/components/about-me";
 import { GoogleReviews } from "@/components/google-reviews";
 import { Visit } from "@/components/visit";
+import { HomeHero } from "./components/home-hero";
 import { HomeShowcase } from "./components/home-showcase";
 import styles from "./homepage.module.css";
 
@@ -38,14 +38,12 @@ export default async function Home() {
     <>
       <JsonLd data={getWebSiteJsonLd()} />
       <JsonLd data={getLocalBusinessJsonLd()} />
-      <PageHero
-        fullscreen
+      <HomeHero
         eyebrow="Estetyka, która zaczyna się od Ciebie"
         title="Naturalne piękno w dobrych rękach."
         description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
         video="/video/hero-home.mp4"
         videoPoster={homeVideoPoster}
-        imageAlt={`Portret klientki ${siteConfig.businessName}`}
         actions={
           <>
             <BookingButton />

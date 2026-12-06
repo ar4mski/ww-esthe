@@ -34,7 +34,7 @@ All colours are CSS variables in `:root` of `app/globals.css`.
 | `--text` | `#f7f4ef` | Text on the `--brown` footer | 6.6 : 1 on footer |
 | `--footer-heading` | `#fffdf9` | Footer headings, footer link hover and focus, text on the primary button | 5.8 : 1 on `--beige` |
 
-Colours in use without a token (see §11): hero brown `#9b7964`, warm white `#fffaf5` (text on hero imagery) and the overlay brown `rgba(42, 29, 22, α)` for darkening photos. The full-screen home hero (§7) adds its own: the shade brown `rgb(32 24 18 / α)`, the eyebrow `#f1e8de` and the text shadow `rgb(20 14 10 / α)`; use them only there.
+Colours in use without a token (see §11): warm white `#fffaf5` (text on photos and video) and the overlay brown `rgba(42, 29, 22, α)` for darkening photos. The full-screen home hero (§7) adds its own: the shade brown `rgb(32 24 18 / α)`, the eyebrow `#f1e8de` and the text shadow `rgb(20 14 10 / α)`; use them only there.
 
 Google Maps attribution is the one place where Google's own look wins over the tokens: the official Google Maps logo is used unchanged (no recolouring, cropping or effects), and its text fallback is `Google Maps` in Roboto/system sans-serif 400, `#5e5e5e`, never uppercase. Don't reuse that grey anywhere else.
 
@@ -60,7 +60,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 
 | Role | Size | Line height | Other | Where |
 | --- | --- | --- | --- | --- |
-| Display (hero `h1`) | `--heading-display-size` (32 → 48px) | 1.15 | `max-width: 13ch` in `PageHero` | `PageHero`, `/o-mnie` hero |
+| Display (hero `h1`) | `--heading-display-size` (32 → 48px) | 1.15 | — | `/o-mnie` hero |
 | `h1` | `--heading-1-size` (28 → 40px) | 1.15 | Montserrat 300, uppercase | Page titles; large quotes |
 | `h2` | `--heading-2-size` (24 → 32px) | 1.15 | Montserrat 300, uppercase | Section titles |
 | Card title | `--heading-card-size` (18 → 24px) | 1.15 | Same value as `h3`; the roles stay distinct | Treatment cards in a grid |
@@ -74,11 +74,11 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 
 On desktop each step of the scale is about 1.2–1.33× the next one (48 / 40 / 32 / 24px); keep that rhythm if a token ever changes. All heading sizes are fluid `clamp()` tokens; never write a new `clamp()` or a fixed `rem` size for a heading. The size follows the role, not the page:
 
-- Page title `h1` without a photo hero (`/galeria`, `/blog`, `/cennik`, `/kontakt`, blog article, legal pages): `--heading-1-size` (the global `h1`, no override).
+- Page title `h1` without a photo hero (`/zabiegi`, `/galeria`, `/blog`, `/cennik`, `/kontakt`, blog article, legal pages): `--heading-1-size` (the global `h1`, no override).
 - Section `h2`: `--heading-2-size` (global). Article `h2` too.
 - Sub-heading inside a section, document or banner (article `h3`, legal sections, cookie banner title, blog card title, step and value titles): `--heading-3-size`.
 - Group heading in a list and treatment card title (`/cennik` categories, treatment grid): `--heading-card-size`.
-- Allowed emphasis: a quote `h2` set at `--heading-1-size` (`/o-mnie`), the hero `h1` at `--heading-display-size`.
+- Allowed emphasis: a quote `h2` set at `--heading-1-size` (`/o-mnie`), the `/o-mnie` hero `h1` at `--heading-display-size`.
 - One exception to the scale: the full-screen home hero `h1` is `clamp(2.1rem, 4.4vw, 3.4rem)` (§7). Don't reuse it.
 
 Line height may be adjusted locally for long multi-line titles (not below `1.1` for Montserrat headings; the Geist article title uses `1.05`); the size may not.
@@ -112,7 +112,7 @@ Anything that has to line up with the content column outside `.section-shell` (h
 - Prefer `PageSection` (`components/page-section.tsx`) for a standard section: it renders `.section-shell`, the `.section-heading` header, the eyebrow, the heading (`h2` or `h1`) and `aria-labelledby`.
 - **Section rhythm**: sections sit directly on top of each other with their own padding: `2.5rem` on mobile and tablet, `3.5rem` from 1024px (raised on desktop on 5 Dec 2026: the content felt cramped; reduce it locally where a section needs less). Alternate plain and tinted bands to separate topics; between two plain sections the voucher rule above the heading separates them, no hairline. Hairlines stay for lists, dividers in fact columns and frames.
 - Typical page: hero → content sections (plain / tinted alternating) → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. `BookingCta` can stand wherever a booking prompt fits a page; usually it closes it.
-- Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `PageHero`.
+- Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `HomeHero`.
 
 ### Breakpoints and columns
 Only `min-width: 640px` (tablet) and `min-width: 1024px` (desktop). Two documented exceptions:
@@ -205,7 +205,7 @@ No box, border or background: an image on top, text below, aligned to the image 
 ### Imagery
 - Always `next/image`. Photos are warm and natural; never add saturated colour filters.
 - Common aspect ratios: `4 / 5` gallery thumbnails and training media, `5 / 3` treatment and blog cards, `4 / 3` featured posts, `8 / 5` and `5 / 4` treatment detail, `3 / 2` article images. Reuse one of these before inventing a new ratio.
-- Placeholder background while loading: `--line` or `--section-tint`. Hero photos (home, `/zabiegi`, `/o-mnie`) show a blurred version of themselves instead: import the image statically so Next generates its `blurDataURL` (`placeholder="blur"` on `<Image>`; `PageHero` handles it itself).
+- Placeholder background while loading: `--line` or `--section-tint`. Hero photos (home video poster, `/o-mnie`) show a blurred version of themselves instead: import the image statically so Next generates its `blurDataURL` (`placeholder="blur"` on `<Image>`).
 - **Third-party embeds** (the Google map on `/kontakt`) load only on click. Until then the frame shows a facade: `--section-tint` background, a `--beige` icon badge (§5), one short `p` saying where the content comes from, a `.button-secondary` button that loads it and a `.button-link` link to the external page (`MapEmbed`).
 - **Video inside content** (training cards on `/o-mnie`, `TrainingVideo`): a muted, looping, decorative clip in a fixed-ratio frame showing its poster. Without reduced motion it plays by itself on phones while on screen, and from 640px while a mouse hovers over it; a click/tap toggles it, and it pauses when scrolled away. The whole frame is one button (`aria-label` "Odtwórz film" / "Zatrzymaj film", `--focus-offset: -3px`, `--focus-color: #fffaf5`); a `2.75rem` circle in the bottom-right corner shows the state (`0.75rem` inset; on phones, where the media is edge to edge, `--section-gutter` from the right and `1rem` from the bottom): overlay brown at α `0.55` (`0.7` on hover), a `1rem` `#fffaf5` `Play`/`Pause` icon.
 - Hero photos may fade into the page with `mask-image` gradients instead of a hard edge (`/o-mnie` hero).
@@ -215,21 +215,20 @@ No box, border or background: an image on top, text below, aligned to the image 
 lucide-react only, always `className="icon"`, size through `--icon-size` on a parent (default `1.15rem`; `1rem` in dense rows, `1.25–1.5rem` in badges and quotes). Icons are line icons in `currentColor`; accent icons are `--beige`. Brand glyphs come from `components/icons/`. The booking button (`BookingButton`, every page) carries the Booksy "b" (`BooksyIcon`), not a calendar, because bookings go through Booksy. It is filled in `currentColor`, like every brand glyph, and Booksy allows its logo only in one solid colour. Its viewBox spans the glyph's width instead of `-2 -2 28 28`, because the mark is wide and would otherwise look much smaller than lucide icons.
 
 ### Existing building blocks
-`PageHero`, `PageSection`, `BookingCta`, `Carousel`, `Monogram`, `FaqSection`/`FaqItem`, `BookingButton`/`MessageButton`, `ChannelLinks`, `Breadcrumbs`, `CategoryFilter`, `PostGrid`/`BlogCard`/`PostMeta` (`components/blog/`), `TreatmentCard`, `GalleryGrid`/`GalleryPreview`, `Visit`, `GoogleReviews`, `LegalDocument`, `StatusPage`, `BackgroundVideo`, `SiteHeader`, `SiteFooter`. Route-specific ones live in `app/<route>/components/`.
+`PageSection`, `BookingCta`, `Carousel`, `Monogram`, `FaqSection`/`FaqItem`, `BookingButton`/`MessageButton`, `ChannelLinks`, `Breadcrumbs`, `CategoryFilter`, `PostGrid`/`BlogCard`/`PostMeta` (`components/blog/`), `TreatmentCard`, `GalleryGrid`/`GalleryPreview`, `Visit`, `GoogleReviews`, `LegalDocument`, `StatusPage`, `BackgroundVideo`, `SiteHeader`, `SiteFooter`. Route-specific ones live in `app/<route>/components/`.
 
 ## 7. Hero
 
-Two hero styles exist; a new page should use one of them.
-- **Full-screen `PageHero`** (`fullscreen`, home only): the video fills exactly one screen (`min-height: 100svh`) and slides under the header (`margin-top: calc(-1 * var(--header-height))`), so the header lies over it (§5). There is no blurred backdrop, side mask or split: one video/poster, `object-fit: cover`, `object-position: center 38%`, `filter: brightness(0.9) saturate(0.9)`. It loops like every `BackgroundVideo`; with reduced motion only the poster shows. The copy sits at the bottom of the content column (padding-bottom `4.5rem`, `5.5rem` from 640px) on two shades of `rgb(32 24 18)`: the approved vertical gradient over the whole hero (50% at the top for the header, clear at 20–32%, then 55% → 92% to the bottom) plus a full-width shade under the copy block itself that rises from 0 to 60% over the space above the eyebrow. The second one keeps the copy above 4.5 : 1 on short screens and with a 4-line `h1`, where the copy rises into the clear band of the first. Text: eyebrow `#f1e8de` 500, `h1` `#fffaf5` at `clamp(2.1rem, 4.4vw, 3.4rem)` and `max-width: 12ch`, description `#fffaf5` (`max-width: 24rem`), all with a soft `rgb(20 14 10)` text shadow. Booking button as a warm-white outline: transparent, `#fffaf5` border and text (full width on phones); hover and focus fill it `#fffaf5` with `--foreground` text; focus ring `#fffaf5`. A decorative scroll cue (1px × `1.6rem`, `rgb(255 250 245 / 70%)`, centred `1.3rem` above the bottom) pulses slowly. This is the only place where text sits on a moving image; the shades make it readable.
-- **`PageHero`** (`/zabiegi`): full-bleed photo or video. Mobile: light warm gradient over the photo, dark text. From 640px: dark-brown overlay (`rgba(42,29,22,…)`) with warm-white `#fffaf5` text; the button colours invert there (primary = `#fffaf5` with `--brown` text, secondary = warm-white outline). Buttons come in through the `actions` prop. Display-size `h1`, uppercase eyebrow, short description.
+Two hero styles exist. A new page starts with a plain `.section-heading` (last item below) unless a photo hero is asked for.
+- **Full-screen `HomeHero`** (`app/components/home-hero.tsx`, home only; the only video hero): the video fills exactly one screen (`min-height: 100svh`) and slides under the header (`margin-top: calc(-1 * var(--header-height))`), so the header lies over it (§5). There is no blurred backdrop, side mask or split: one video/poster, `object-fit: cover`, `object-position: center 38%`, `filter: brightness(0.9) saturate(0.9)`. It loops like every `BackgroundVideo`; with reduced motion only the poster shows. The copy sits at the bottom of the content column (padding-bottom `4.5rem`, `5.5rem` from 640px) on two shades of `rgb(32 24 18)`: the approved vertical gradient over the whole hero (50% at the top for the header, clear at 20–32%, then 55% → 92% to the bottom) plus a full-width shade under the copy block itself that rises from 0 to 60% over the space above the eyebrow. The second one keeps the copy above 4.5 : 1 on short screens and with a 4-line `h1`, where the copy rises into the clear band of the first. Text: eyebrow `#f1e8de` 500, `h1` `#fffaf5` at `clamp(2.1rem, 4.4vw, 3.4rem)` and `max-width: 12ch`, description `#fffaf5` (`max-width: 24rem`), all with a soft `rgb(20 14 10)` text shadow. Booking button as a warm-white outline: transparent, `#fffaf5` border and text (full width on phones); hover and focus fill it `#fffaf5` with `--foreground` text; focus ring `#fffaf5`. A decorative scroll cue (1px × `1.6rem`, `rgb(255 250 245 / 70%)`, centred `1.3rem` above the bottom) pulses slowly. This is the only place where text sits on a moving image; the shades make it readable.
 - **Editorial split** (`/o-mnie`, treatment pages): text column + photo column on desktop, photo first on mobile. No overlay; the photo fades into the background or sits in a 1px `--line` frame.
-- Pages without a photo (`/galeria`, `/blog`, `/cennik`, `/kontakt`, legal) start with a plain `.section-shell` and a `.section-heading` holding the `h1`, optionally with breadcrumbs above.
+- Pages without a photo (`/zabiegi`, `/galeria`, `/blog`, `/cennik`, `/kontakt`, legal) start with a plain `.section-shell` and a `.section-heading` holding the `h1`, optionally with breadcrumbs above.
 
 ## 8. Interaction states
 
 - **Hover**: colour change to `--beige` (links, text buttons), fill swap (buttons), image zoom (cards). No movement or size change of text and buttons.
 - **Focus**: one global rule in `app/globals.css`: `:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset) }` (2px, `--beige`, 3px). Never write an `outline` in a module; set the variables instead:
-  - `--focus-color` on a dark container (footer → `--footer-heading`, image viewer → `--section-tint`, buttons on the hero photo → `#fffaf5`). Links take it from `--link-hover-color`, so set it on the link itself, not on a parent.
+  - `--focus-color` on a dark container (footer → `--footer-heading`, image viewer → `--section-tint`, buttons on the home hero video → `#fffaf5`). Links take it from `--link-hover-color`, so set it on the link itself, not on a parent.
   - `--focus-offset: -2px`/`-3px` on elements whose outline would overlap a neighbour or get clipped (photo tiles, pager buttons).
   - The only places that draw an outline themselves use the same variables: the stretched link on blog cards (outline on `::after`) and the before/after slider (outline on the handle, not the hidden range input).
   - Never remove focus without a replacement.
@@ -261,5 +260,5 @@ For agents designing a page or section before implementation (Claude Design, HTM
 
 Existing deviations. Don't copy them into new work; fix them only when asked.
 
-- Hero colours `#9b7964`, `#fffaf5` and the overlay brown `rgba(42, 29, 22, α)` have no tokens; `#fffaf5` overlaps with `--text` `#f7f4ef`.
+- The warm white `#fffaf5` and the overlay brown `rgba(42, 29, 22, α)` have no tokens; `#fffaf5` overlaps with `--text` `#f7f4ef`.
 - The full-screen home hero adds more untokened values (shade brown `rgb(32 24 18)`, eyebrow `#f1e8de`, text shadow `rgb(20 14 10)`, the `h1` `clamp()`, the `0.3s` header switch). This is an approved design exception (5 Dec 2026), kept to that hero.
