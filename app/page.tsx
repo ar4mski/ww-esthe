@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BlogCard } from "@/components/blog/blog-card";
 import { BookingCta } from "@/components/booking-cta";
 import { Carousel } from "@/components/carousel/carousel";
+import { CarouselMoreCard } from "@/components/carousel/carousel-more-card";
 import { BookingButton } from "@/components/cta-buttons";
 import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
@@ -56,7 +57,7 @@ export default async function Home() {
         title="Zabiegi"
         description="Wybrane zabiegi dopasowane do Twoich potrzeb."
         action={
-          <Link className="text-link" href="/zabiegi">
+          <Link className={`text-link ${styles.desktopLink}`} href="/zabiegi">
             Poznaj całą ofertę
           </Link>
         }
@@ -69,6 +70,13 @@ export default async function Home() {
               variant="grid"
             />
           ))}
+          <CarouselMoreCard
+            href="/zabiegi"
+            title="Wszystkie zabiegi"
+            text="Stymulatory tkankowe, radiofrekwencja mikroigłowa, laserowe usuwanie makijażu permanentnego i inne zabiegi kosmetologii estetycznej."
+            linkLabel="Poznaj całą ofertę"
+            variant="monogram"
+          />
         </Carousel>
       </PageSection>
 
@@ -102,15 +110,22 @@ export default async function Home() {
           id="homepage-blog"
           title="Wiedza o pięknie"
           action={
-            <Link className="text-link" href="/blog">
+            <Link className={`text-link ${styles.desktopLink}`} href="/blog">
               Wszystkie artykuły
             </Link>
           }
         >
           <Carousel label="Blog" className={styles.blogGrid}>
             {latestPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} compact />
+              <BlogCard key={post.slug} post={post} />
             ))}
+            <CarouselMoreCard
+              href="/blog"
+              title="Wszystkie artykuły"
+              text="Praktyczne porady o pielęgnacji i zabiegach – wszystko, co warto wiedzieć przed wizytą i po niej."
+              linkLabel="Czytaj więcej"
+              variant="minimal"
+            />
           </Carousel>
         </PageSection>
       )}

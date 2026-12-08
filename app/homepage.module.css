@@ -35,6 +35,30 @@
   }
 }
 
+.desktopLink {
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+  }
+}
+
+.grid {
+  @media (min-width: 640px) {
+    > :last-child {
+      grid-row: span 4;
+    }
+  }
+}
+
+.blogGrid {
+  @media (min-width: 640px) {
+    > :last-child {
+      grid-row: span 5;
+    }
+  }
+}
+
 /* Treatments: a carousel below 1024px, three columns above. The fourth
    treatment is shown only in the carousel. */
 .grid {

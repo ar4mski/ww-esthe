@@ -6,17 +6,12 @@ import styles from "./post-grid.module.css";
 type PostGridProps = {
   posts: BlogPostMeta[];
   className?: string;
-  compact?: boolean;
 };
 
-export const PostGrid = ({
-  posts,
-  className,
-  compact = false,
-}: PostGridProps) => (
+export const PostGrid = ({ posts, className }: PostGridProps) => (
   <div className={className ? `${styles.grid} ${className}` : styles.grid}>
     {posts.map((post) => (
-      <BlogCard key={post.slug} post={post} compact={compact} />
+      <BlogCard key={post.slug} post={post} />
     ))}
   </div>
 );

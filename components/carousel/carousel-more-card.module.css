@@ -1,0 +1,121 @@
+/* `a.card` matches the specificity of the global `a:not(.button):hover`, so
+   the whole card keeps its colours and gets no underline. */
+a.card {
+  /* Text stays put on hover; the ring keeps the global accent. */
+  --link-hover-color: var(--foreground);
+  --focus-color: var(--beige);
+  --focus-offset: -2px;
+  --line-width: 1.5rem;
+  --line-hover-width: 2.5rem;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  overflow: hidden;
+  padding: 2rem 1.75rem;
+  position: relative;
+
+  &:is(:hover, :focus-visible, :active) {
+    text-decoration-line: none;
+
+    .line {
+      width: var(--line-hover-width);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--heading-3-size);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.text {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.link {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+.line {
+  border-top: 1px solid currentColor;
+  transition: width 180ms ease;
+  width: var(--line-width);
+}
+
+/* Treatments: the voucher tint with the embossed monogram cropped at the top
+   right corner. Text colours as on .section-tinted (4.5:1 on the tint). */
+.monogram {
+  background: var(--section-tint);
+
+  .link {
+    color: var(--brown);
+  }
+
+  .text {
+    color: var(--accent);
+  }
+
+  > :not(svg) {
+    position: relative;
+    z-index: 1;
+  }
+
+  > svg {
+    aspect-ratio: 174 / 203;
+    color: var(--section-tint);
+    /* Same emboss as BookingCta. */
+    filter: drop-shadow(-1px -1px 0 rgb(255 250 245 / 65%))
+      drop-shadow(1.2px 1.4px 1px rgb(29 29 27 / 20%));
+    height: auto;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate(30%, -26%);
+    width: 240px;
+    z-index: 0;
+  }
+}
+
+/* Blog: no surface, a hairline frame. */
+.minimal {
+  --line-width: 3rem;
+  --line-hover-width: 4.5rem;
+  border: 1px solid var(--line);
+
+  .title {
+    font-size: var(--heading-card-size);
+  }
+
+  .link {
+    color: var(--beige);
+  }
+
+  .text {
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition: none;
+  }
+}
