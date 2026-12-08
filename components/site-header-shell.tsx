@@ -133,7 +133,7 @@ export const SiteHeaderShell = ({
       ref={headerRef}
       className={`${styles.siteHeader} relative flex-wrap`}
       data-menu-open={isMenuOpen}
-      data-over-hero={isMenuOpen ? false : (isOverHero ?? undefined)}
+      data-over-hero={isOverHero ?? undefined}
       // Links are server-rendered children, so close the menu on any link click here.
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest("a")) {

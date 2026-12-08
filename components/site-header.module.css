@@ -17,10 +17,17 @@
   background: var(--background);
   overflow: hidden;
   z-index: 10;
+  /* Animate the hero switch only on scroll (state measured); on a route change
+     the light header would fade out over the hero. */
+  --hero-switch-duration: 0s;
   transition:
     border-bottom-width 80ms linear,
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+    background-color var(--hero-switch-duration) ease,
+    border-color var(--hero-switch-duration) ease;
+
+  &[data-over-hero] {
+    --hero-switch-duration: 0.3s;
+  }
 
   /* Over the full-screen home hero: transparent with a white logo. Until the
      shell has measured (no attribute yet) a page with such a hero starts so. */
@@ -42,11 +49,32 @@
       color: #fffaf5;
     }
 
-    @media (min-width: 800px) {
-      .navList a {
-        --link-hover-color: #fffaf5;
-        color: #fffaf5;
+    .nav {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    &[data-menu-open="true"],
+    &[data-menu-open="true"] .nav {
+      background: rgb(32 24 18 / 70%);
+
+      @media (min-width: 800px) {
+        background: transparent;
       }
+    }
+
+    &[data-menu-open="true"] .nav {
+      box-shadow: 0 1.5rem 2.5rem rgb(32 24 18 / 45%);
+
+      @media (min-width: 800px) {
+        box-shadow: none;
+      }
+    }
+
+    .navList a {
+      --link-hover-color: #fffaf5;
+      color: #fffaf5;
+      transition-duration: var(--hero-switch-duration);
     }
   }
 }
@@ -86,7 +114,7 @@
 .brandLogo {
   display: block;
   height: auto;
-  transition: filter 0.3s ease;
+  transition: filter var(--hero-switch-duration) ease;
   width: 14rem;
 }
 
@@ -106,7 +134,7 @@
   pointer-events: auto;
   position: relative;
   touch-action: manipulation;
-  transition: color 0.3s ease;
+  transition: color var(--hero-switch-duration) ease;
   width: 2.75rem;
   z-index: 1;
 }
@@ -144,7 +172,6 @@
   display: block;
   font-size: 0.9rem;
   padding: 0.25rem 0;
-  transition: color 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
