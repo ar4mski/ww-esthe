@@ -23,7 +23,9 @@
   transition:
     border-bottom-width 80ms linear,
     background-color var(--hero-switch-duration) ease,
-    border-color var(--hero-switch-duration) ease;
+    border-color var(--hero-switch-duration) ease,
+    /* On close, clip only once the menu has faded out (.nav). */
+    overflow 0s 0.3s allow-discrete;
 
   &[data-over-hero] {
     --hero-switch-duration: 0.3s;
@@ -49,25 +51,24 @@
       color: #fffaf5;
     }
 
+    /* Not tied to data-menu-open: on close the menu keeps its dark look
+       while it fades out instead of flashing the light background. */
     .nav {
+      background: rgb(32 24 18 / 92%);
       border-color: transparent;
-      box-shadow: none;
-    }
-
-    &[data-menu-open="true"],
-    &[data-menu-open="true"] .nav {
-      background: rgb(32 24 18 / 70%);
-
-      @media (min-width: 800px) {
-        background: transparent;
-      }
-    }
-
-    &[data-menu-open="true"] .nav {
       box-shadow: 0 1.5rem 2.5rem rgb(32 24 18 / 45%);
 
       @media (min-width: 800px) {
+        background: transparent;
         box-shadow: none;
+      }
+    }
+
+    &[data-menu-open="true"] {
+      background: rgb(32 24 18 / 92%);
+
+      @media (min-width: 800px) {
+        background: transparent;
       }
     }
 
@@ -81,6 +82,7 @@
 
 .siteHeader[data-menu-open="true"] {
   overflow: visible;
+  transition-delay: 0s;
 }
 
 .collapsed .brand,
@@ -153,10 +155,24 @@
   z-index: 2;
   width: 100%;
   text-align: center;
+  opacity: 0;
+  /* Same timing as the header's background, so both change as one. */
+  transition:
+    opacity 0.3s ease,
+    display 0.3s allow-discrete;
 }
 
 .siteHeader[data-menu-open="true"] .nav {
   display: block;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (min-width: 800px) {
+    opacity: calc(1 - var(--collapse));
+  }
 }
 
 .navList {
@@ -178,6 +194,7 @@
   .siteHeader,
   .brandLogo,
   .menuButton,
+  .nav,
   .navList a {
     transition: none;
   }
@@ -204,6 +221,7 @@
     display: block;
     opacity: calc(1 - var(--collapse));
     position: static;
+    transition: none;
     padding: 0;
     background: transparent;
     border: 0;
