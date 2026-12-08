@@ -4,28 +4,34 @@ import { useEffect, useState } from "react";
 
 type BackgroundVideoProps = {
   className: string;
-  mobileOnly?: boolean;
   src: string;
+  // Plays (and downloads) only while this media query matches.
+  media?: string;
+  // Shorthand for `media` limited to phones.
+  mobileOnly?: boolean;
 };
+
+const MOBILE_MEDIA = "(max-width: 639px)";
+const ALL_MEDIA = "all";
 
 // No `poster`: the browser would download the raw file a second time, while the
 // optimized hero image underneath already shows until the first frame plays.
 export const BackgroundVideo = ({
   className,
-  mobileOnly = false,
   src,
+  media,
+  mobileOnly = false,
 }: BackgroundVideoProps) => {
   const [shouldAutoplay, setShouldAutoplay] = useState<boolean | null>(null);
+  const viewportMedia = media ?? (mobileOnly ? MOBILE_MEDIA : ALL_MEDIA);
 
   useEffect(() => {
-    const viewportQuery = window.matchMedia("(max-width: 639px)");
+    const viewportQuery = window.matchMedia(viewportMedia);
     const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: no-preference)",
     );
     const updateAutoplay = () =>
-      setShouldAutoplay(
-        motionQuery.matches && (!mobileOnly || viewportQuery.matches),
-      );
+      setShouldAutoplay(motionQuery.matches && viewportQuery.matches);
 
     updateAutoplay();
     viewportQuery.addEventListener("change", updateAutoplay);
@@ -35,7 +41,7 @@ export const BackgroundVideo = ({
       viewportQuery.removeEventListener("change", updateAutoplay);
       motionQuery.removeEventListener("change", updateAutoplay);
     };
-  }, [mobileOnly]);
+  }, [viewportMedia]);
 
   if (!shouldAutoplay) {
     return null;

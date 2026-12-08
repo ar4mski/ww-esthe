@@ -12,7 +12,8 @@ Everything still open before and right after the production launch. Remove an it
   - year only (now) or month and year.
 - [ ] **Before/after photos:** `data/before-after.ts` has test lip photos labelled as brow PMU and lip PMU results. Replace them or remove the categories without real photos.
 - [ ] **Copy review:** the home hero text and the `/o-mnie` descriptions.
-- [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` in the `.fullscreenHero` block of `hero-page.module.css`) and re-check text contrast on the lightest frames.
+- [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` on `.media` in `app/components/home-hero.module.css`) and re-check text contrast on the lightest frames.
+- [ ] **Horizontal home hero footage for wide screens:** until it exists, landscape screens from 1024px show a CSS background with the cut-out figure (`desktop-cutout.webp`) instead of the vertical video. When it arrives, give `HomeHero` a `desktopVideo` played on `PHOTO_MEDIA` with its own poster, and remove the CSS background, the figure and the wide-screen shade (or keep the figure as a still for reduced motion). Also replace the vertical video with 1080×1920 (an upright iPad shows today's 720p softly).
 
 ## Decisions needed
 
@@ -23,6 +24,7 @@ Everything still open before and right after the production launch. Remove an it
 
 - [ ] **Full-screen home hero on iPhone Safari** (device or simulator): no jump when the address bar collapses (`100svh`), the header over the video and the switch to the light header while scrolling.
 - [ ] **Lighthouse mobile on `/`:** the LCP element is still the video poster and not slower than before the full-screen hero.
+- [ ] **Lighthouse desktop on `/`:** the LCP element is the cut-out figure and not slower than the old poster.
 
 ## Launch day (Vercel)
 

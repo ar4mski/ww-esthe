@@ -1,5 +1,6 @@
 /* The video fills the screen under the transparent header, copy at the bottom
-   on a warm shade. */
+   on a warm shade. Every landscape query below must match PHOTO_MEDIA in
+   home-hero.tsx. */
 .hero {
   background: #2a1d16;
   display: flex;
@@ -12,12 +13,39 @@
   position: relative;
   transform: translateX(-50%);
   width: 100vw;
+
+  @media (orientation: landscape) and (min-width: 1024px) {
+    background: radial-gradient(
+      ellipse 70% 90% at 45% 30%,
+      #7f6e5d 0%,
+      #7b6a59 45%,
+      #6f5e4e 100%
+    );
+    --column-inset: max(
+      var(--section-gutter),
+      calc((100% - var(--content-max-width)) / 2 + var(--section-gutter))
+    );
+    /* 100vw, not 100%: the value also ends up in a height. */
+    --figure-width: min(
+      89svh,
+      calc(
+        min(100vw, var(--content-max-width)) - 2 * var(--section-gutter) - 28rem
+      )
+    );
+    min-height: calc(var(--figure-width) / 0.89); /* figure 1723 × 1936 */
+  }
 }
 
+/* Blurred placeholder comes from home-hero.tsx. */
 .visual {
+  background: var(--hero-blur) center / cover;
   inset: 0;
   overflow: hidden;
   position: absolute;
+
+  @media (orientation: landscape) and (min-width: 1024px) {
+    background: none;
+  }
 }
 
 .media {
@@ -28,9 +56,29 @@
   object-position: center 38%;
   position: absolute;
   width: 100%;
+
+  @media (orientation: landscape) and (min-width: 1024px) {
+    display: none;
+  }
 }
 
-/* Approved for readability; do not lighten. */
+.cutout {
+  display: none;
+
+  @media (orientation: landscape) and (min-width: 1024px) {
+    display: block;
+    filter: brightness(1.08); /* baked into the .hero background colours */
+    height: 100%;
+    pointer-events: none;
+    position: absolute;
+    right: var(--column-inset);
+    top: 0;
+    width: auto;
+  }
+}
+
+/* Approved for readability; do not lighten. Wide screens have their own
+   approved, lighter shade below. */
 .overlay {
   background: linear-gradient(
     to bottom,
@@ -45,6 +93,18 @@
   pointer-events: none;
   position: absolute;
   z-index: 1;
+
+  @media (orientation: landscape) and (min-width: 1024px) {
+    background:
+      linear-gradient(to bottom, rgb(32 24 18 / 32%) 0, rgb(32 24 18 / 0%) 16%),
+      linear-gradient(
+        to top,
+        rgb(32 24 18 / 38%) 0,
+        rgb(32 24 18 / 20%) 30%,
+        rgb(32 24 18 / 0%) 55%
+      ),
+      linear-gradient(to right, rgb(32 24 18 / 18%) 0, rgb(32 24 18 / 0%) 50%);
+  }
 }
 
 .container {
@@ -70,6 +130,10 @@
     transform: translateX(-50%);
     width: 100vw;
     z-index: -1;
+
+    @media (orientation: landscape) and (min-width: 1024px) {
+      content: none;
+    }
   }
 
   @media (min-width: 640px) {

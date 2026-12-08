@@ -17,6 +17,7 @@ import {
   getWebSiteJsonLd,
 } from "@/data/structured-data";
 import { treatments } from "@/data/treatments";
+import homeDesktopCutout from "@/public/images/heroes/home/desktop-cutout.webp";
 import homeVideoPoster from "@/public/images/heroes/home/video-poster.jpg";
 
 import { AboutMe } from "@/components/about-me";
@@ -45,6 +46,7 @@ export default async function Home() {
         description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
         video="/video/hero-home.mp4"
         videoPoster={homeVideoPoster}
+        desktopCutout={homeDesktopCutout}
         actions={
           <>
             <BookingButton />
