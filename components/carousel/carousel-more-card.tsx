@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Monogram } from "@/components/monogram";
@@ -10,6 +11,8 @@ type CarouselMoreCardProps = {
   text: string;
   linkLabel: string;
   variant: "monogram" | "minimal";
+  // Decorative: the link is named by aria-label.
+  image?: string;
 };
 
 export const CarouselMoreCard = ({
@@ -18,6 +21,7 @@ export const CarouselMoreCard = ({
   text,
   linkLabel,
   variant,
+  image,
 }: CarouselMoreCardProps) => (
   <Link
     className={`${styles.card} ${styles[variant]}`}
@@ -25,6 +29,18 @@ export const CarouselMoreCard = ({
     aria-label={`${title}: ${linkLabel}`}
   >
     {variant === "monogram" && <Monogram />}
+    {image && (
+      <div className={styles.media}>
+        <Image
+          className={styles.image}
+          src={image}
+          alt=""
+          width={800}
+          height={600}
+          sizes="(min-width: 640px) 47vw, 90vw"
+        />
+      </div>
+    )}
     <span className={`rule-above ${styles.title}`}>{title}</span>
     <p className={styles.text}>{text}</p>
     <span className={styles.link}>

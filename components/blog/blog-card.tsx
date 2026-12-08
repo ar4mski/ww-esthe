@@ -11,7 +11,7 @@ type BlogCardProps = {
 };
 
 export const BlogCard = ({ post }: BlogCardProps) => (
-  <article className={styles.card}>
+  <Link className={styles.card} href={getBlogPostPath(post.slug)}>
     <div className={styles.media}>
       <Image
         className={styles.image}
@@ -23,12 +23,8 @@ export const BlogCard = ({ post }: BlogCardProps) => (
       />
     </div>
     <p className={styles.category}>{post.category.label}</p>
-    <h3 className={`${styles.title} heading-text`}>
-      <Link className={styles.link} href={getBlogPostPath(post.slug)}>
-        {post.title}
-      </Link>
-    </h3>
+    <h3 className={`${styles.title} heading-text`}>{post.title}</h3>
     <p className={styles.description}>{post.description}</p>
     <PostMeta date={post.date} readingTimeMinutes={post.readingTimeMinutes} />
-  </article>
+  </Link>
 );

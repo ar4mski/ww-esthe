@@ -25,33 +25,25 @@ export const TreatmentCard = ({
       variant === "grid" ? `${styles.item} ${styles.grid}` : styles.item
     }
   >
-    <div className={styles.row}>
-      <Link
-        className={styles.imageLink}
-        href={`/zabiegi/${treatment.slug}`}
-        aria-label={`Zobacz zabieg: ${treatment.title}`}
-      >
-        <div className={styles.imageWrap}>
-          <Image
-            className={styles.image}
-            src={getTreatmentImage(treatment.slug)}
-            alt={treatment.imageAlt}
-            width={720}
-            height={900}
-            sizes={imageSizes[variant]}
-          />
-        </div>
-      </Link>
+    <Link className={styles.row} href={`/zabiegi/${treatment.slug}`}>
+      <div className={styles.imageWrap}>
+        <Image
+          className={styles.image}
+          src={getTreatmentImage(treatment.slug)}
+          alt={treatment.imageAlt}
+          width={720}
+          height={900}
+          sizes={imageSizes[variant]}
+        />
+      </div>
       <div className={styles.copy}>
         <h2>{treatment.title}</h2>
         <p>{treatment.shortDescription}</p>
         <div className={styles.meta}>
           <span>{treatment.price}</span>
-          <Link className={styles.link} href={`/zabiegi/${treatment.slug}`}>
-            Zobacz zabieg
-          </Link>
+          <span className={styles.action}>Zobacz zabieg</span>
         </div>
       </div>
-    </div>
+    </Link>
   </article>
 );

@@ -7,13 +7,15 @@ a.card {
   --focus-offset: -2px;
   --line-width: 1.5rem;
   --line-hover-width: 2.5rem;
+  --padding-block: 2rem;
+  --padding-inline: 1.75rem;
   color: var(--foreground);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 0.9rem;
   overflow: hidden;
-  padding: 2rem 1.75rem;
+  padding: var(--padding-block) var(--padding-inline);
   position: relative;
 
   &:is(:hover, :focus-visible, :active) {
@@ -22,10 +24,35 @@ a.card {
     .line {
       width: var(--line-hover-width);
     }
+
+    .image {
+      transform: scale(1.04);
+    }
   }
 
   @media (min-width: 1024px) {
     display: none;
+  }
+}
+
+/* Edge to edge at the top of the card, the text stays at the bottom. Same
+   ratios and zoom as the neighbouring blog cards, so the image rows line up. */
+.media {
+  margin: calc(-1 * var(--padding-block)) calc(-1 * var(--padding-inline))
+    auto;
+  overflow: hidden;
+}
+
+.image {
+  aspect-ratio: 5 / 3;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  transition: transform 500ms ease;
+  width: 100%;
+
+  @media (min-width: 640px) {
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -115,7 +142,8 @@ a.card {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .line {
+  .line,
+  .image {
     transition: none;
   }
 }

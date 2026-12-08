@@ -125,6 +125,7 @@ export default async function Home() {
               text="Praktyczne porady o pielęgnacji i zabiegach – wszystko, co warto wiedzieć przed wizytą i po niej."
               linkLabel="Czytaj więcej"
               variant="minimal"
+              image="/images/gallery/inne/social-10.jpg"
             />
           </Carousel>
         </PageSection>

@@ -1,14 +1,19 @@
-.card {
+a.card {
+  --link-hover-color: var(--foreground);
+  --focus-color: var(--beige);
   display: flex;
   flex-direction: column;
-  position: relative;
 
-  &:hover .image {
-    transform: scale(1.04);
-  }
+  &:is(:hover, :focus-visible, :active) {
+    text-decoration-line: none;
 
-  &:hover .link {
-    color: var(--beige);
+    .image {
+      transform: scale(1.04);
+    }
+
+    .title {
+      color: var(--beige);
+    }
   }
 
   /* The meta line stays at the bottom of equal-height cards in a carousel. */
@@ -56,17 +61,7 @@
   font-size: var(--heading-3-size);
   line-height: 1.2;
   margin-bottom: 0.75rem;
-}
-
-/* Stretched link: the whole card is clickable without nesting links. */
-.link {
   transition: color 180ms ease;
-
-  &::after {
-    content: "";
-    inset: 0;
-    position: absolute;
-  }
 }
 
 .description {
@@ -76,16 +71,6 @@
   line-clamp: 3;
   margin-bottom: 1.25rem;
   overflow: hidden;
-}
-
-.card a.link:focus-visible {
-  outline: none;
-
-  /* The ring moves to the stretched link area, so it needs room around the image. */
-  &::after {
-    outline: var(--focus-width) solid var(--focus-color);
-    outline-offset: 6px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

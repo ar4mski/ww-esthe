@@ -7,23 +7,26 @@
   gap: 1.5rem;
 }
 
-.imageWrap {
-  overflow: hidden;
-  width: 100%;
-}
+a.row {
+  --link-hover-color: var(--foreground);
+  --focus-color: var(--beige);
 
-.imageLink {
-  color: inherit;
-  display: block;
-  text-decoration: none;
-  width: 100%;
+  &:is(:hover, :focus-visible, :active) {
+    text-decoration-line: none;
 
-  &:hover,
-  &:focus-visible {
     .image {
       transform: scale(var(--image-hover-scale));
     }
+
+    .action {
+      color: var(--beige);
+    }
   }
+}
+
+.imageWrap {
+  overflow: hidden;
+  width: 100%;
 }
 
 .image {
@@ -59,12 +62,13 @@
   }
 }
 
-.link {
+.action {
   color: var(--foreground);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  transition: color 180ms ease;
 }
 
 /* Cards in the home page carousel: equal heights, the meta row at the bottom. */
@@ -76,11 +80,6 @@
   .row {
     flex: 1;
     grid-template-rows: auto 1fr;
-  }
-
-  .imageWrap,
-  .imageLink {
-    width: 100%;
   }
 
   .copy {
@@ -161,7 +160,7 @@
       grid-template-rows: subgrid;
     }
 
-    .imageLink {
+    .imageWrap {
       margin-bottom: 0.75rem;
     }
 
@@ -177,6 +176,11 @@
     &:nth-child(even) {
       .row {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .imageWrap {
+        grid-column: auto;
+        grid-row: auto;
       }
 
       .copy {

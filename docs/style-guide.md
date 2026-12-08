@@ -188,9 +188,9 @@ Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, acti
 No box, border or background: an image on top, text below, aligned to the image edge. The one exception is the carousel end card (see Carousel below).
 - Image: fixed aspect ratio, `object-fit: cover`, hover zoom inside an `overflow: hidden` wrapper.
 - Then a small uppercase category label in `--beige`, the title (`h3` or `--heading-card-size`), 2–3 lines of `--muted` text, and a meta row pinned to the bottom (`margin-top: auto`) with a top hairline.
-- When the whole card is a link, use a stretched `::after` link instead of nesting links (see `components/blog/blog-card`).
+- Every card is one link: the `Link` wraps the image and text (`BlogCard`, `CarouselMoreCard`: the card itself; `TreatmentCard`: the `.row` inside the `article`), never a separate image link and button. Text keeps its colours on hover (`a.<class>` sets `--link-hover-color: var(--foreground)` and removes the underline); the image zooms and one element turns `--beige` (blog title, treatment "Zobacz zabieg"). Focus: the global ring in `--beige`.
 - Blog cards outside the blog (the home page "Blog" section) are the same `BlogCard` as on `/blog`, description included. On the home page the 3 posts sit in a `Carousel` below 1024px.
-- In a multi-column grid, make the card a subgrid (`grid-row: span <number of children>; grid-template-rows: subgrid`) so titles, text and meta of neighbouring cards line up even when a title wraps to more lines. The parent grid then has `row-gap: 0` and the space between card rows comes from the cards' `margin-top` (see `blog-card` and `post-grid`). Wrappers between the card and its content (`treatment-card`: card → row → copy) must be subgrids too, and each subgrid sets `row-gap: 0` because it inherits the parent's row gap.
+- In a multi-column grid, make the card a subgrid (`grid-row: span <number of children>; grid-template-rows: subgrid`) so titles, text and meta of neighbouring cards line up even when a title wraps to more lines. The parent grid then has `row-gap: 0` and the space between card rows comes from the cards' `margin-top` (see `blog-card` and `post-grid`). Wrappers between the card and its content (`treatment-card`: card → row link → copy) must be subgrids too, and each subgrid sets `row-gap: 0` because it inherits the parent's row gap.
 
 ### Carousel
 `Carousel` (`components/carousel/`) turns a row of cards into a horizontal scroller on small screens. Use it for card rows on the home page (treatments, reviews, blog); full lists on their own pages stay grids.
@@ -203,7 +203,7 @@ No box, border or background: an image on top, text below, aligned to the image 
 - Its styles live in the `components` cascade layer, so a section class on the track always overrides them. Set the section's grid only from the breakpoint up.
 - **End card** (`CarouselMoreCard`, `components/carousel/`): the last item of the home treatment and blog carousels, leading to the full list. Below 1024px it replaces the section header's `.text-link` (hidden there by a page class); from 1024px the card is hidden and the link shows. The whole card is one link, with no eyebrow: a title `span` in Montserrat 300 uppercase with the voucher rule above it (`.rule-above`, in the title colour), a `0.95rem` text, and an uppercase `0.75rem`/700 label followed by a 1px line that grows on hover/focus (`180ms`, none with reduced motion), all aligned to the bottom of the card (`padding: 2rem 1.75rem`). It fills the item height (from 640px it spans the same subgrid rows as its neighbours). Two variants:
   - `monogram` (treatments): `--section-tint` background, label `--brown`, text `--accent`, embossed monogram (§5); title `--heading-3-size`, line `1.5rem` → `2.5rem`.
-  - `minimal` (blog): no background, a 1px `--line` frame, label `--beige`, text `--muted`; title `--heading-card-size`, line `3rem` → `4.5rem`.
+  - `minimal` (blog): no background, a 1px `--line` frame, label `--beige`, text `--muted`; title `--heading-card-size`, line `3rem` → `4.5rem`. On top a decorative photo (`image` prop, `gabinet-02.jpg`, empty alt), edge to edge inside the frame, with the blog card ratios (`5 / 3`, `4 / 3` from 640px) and zoom, so its image row lines up with the neighbouring cards.
   - The reviews carousel has no end card.
 
 ### Imagery
@@ -234,7 +234,7 @@ Two hero styles exist. A new page starts with a plain `.section-heading` (last i
 - **Focus**: one global rule in `app/globals.css`: `:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset) }` (2px, `--beige`, 3px). Never write an `outline` in a module; set the variables instead:
   - `--focus-color` on a dark container (footer → `--footer-heading`, image viewer → `--section-tint`, buttons on the home hero video → `#fffaf5`). Links take it from `--link-hover-color`, so set it on the link itself, not on a parent.
   - `--focus-offset: -2px`/`-3px` on elements whose outline would overlap a neighbour or get clipped (photo tiles, pager buttons).
-  - The only places that draw an outline themselves use the same variables: the stretched link on blog cards (outline on `::after`) and the before/after slider (outline on the handle, not the hidden range input).
+  - The only place that draws an outline itself uses the same variables: the before/after slider (outline on the handle, not the hidden range input).
   - Never remove focus without a replacement.
 - **Active / current**: same as hover, plus underline (`aria-current="page"`, `aria-pressed="true"`, `aria-selected="true"`, `data-active="true"`).
 - **Disabled / empty**: a quiet `--muted` message (`BlogEmptyState`), no greyed-out controls.
