@@ -32,9 +32,10 @@
 }
 
 .intro {
-  margin-bottom: 1.5rem;
+  display: none;
 
   @media (min-width: 1024px) {
+    display: block;
     grid-area: intro;
     margin-bottom: 2rem;
   }

@@ -10,7 +10,7 @@ Everything still open before and right after the production launch. Remove an it
   - consent of the models and trainers who appear in the Instagram videos and photo;
   - the IN SKIN video has a burnt-in "SZKOLENIE" caption: keep it or find another clip;
   - year only (now) or month and year.
-- [ ] **Before/after photos:** `data/before-after.ts` has test lip photos labelled as brow PMU and lip PMU results. Replace them or remove the categories without real photos.
+- [ ] **Before/after photos:** `data/before-after.ts` has only the lip modelling category. Add „Makijaż permanentny ust” and „Makijaż permanentny brwi” once real photos are available.
 - [ ] **Copy review:** the home hero text and the `/o-mnie` descriptions.
 - [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` on `.media` in `app/components/home-hero.module.css`) and re-check text contrast on the lightest frames.
 - [ ] **Horizontal home hero footage for wide screens:** until it exists, landscape screens from 1024px show a CSS background with the cut-out figure (`desktop-cutout.webp`) instead of the vertical video. When it arrives, give `HomeHero` a `desktopVideo` played on `PHOTO_MEDIA` with its own poster, and remove the CSS background, the figure and the wide-screen shade (or keep the figure as a still for reduced motion). Also replace the vertical video with 1080×1920 (an upright iPad shows today's 720p softly).
