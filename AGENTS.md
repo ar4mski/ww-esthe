@@ -19,6 +19,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 - `app/` — routes, layouts, global styles, route-local components
 - `components/` — components shared across routes
 - `data/` — static content and structured data
+- `hooks/` — custom React hooks shared across components (`use-<name>.ts`)
 - `public/` — static assets
 
 - Components used by one route live in `app/<route>/components/`. If one becomes shared, move it to top-level `components/` and update imports.

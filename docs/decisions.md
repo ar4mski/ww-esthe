@@ -5,6 +5,7 @@ Choices that shape the code and are not obvious from it. Coding rules live in [A
 ## Architecture
 
 - **Server Components by default; small client islands:** `SiteHeaderShell` (mobile menu, collapsing header), `CopyButton`, `CookieConsent` (`useSyncExternalStore`), `GalleryFilter`/`GalleryViewer`, the `Visit` carousel, `MapEmbed`, `BackgroundVideo`, `TrainingVideo`.
+- **Filters and blog categories scroll sideways on narrow screens** (`.filter-row` + `useFilterRow`), not a dropdown: browsing categories is the point of the gallery, and a dropdown hides the choice behind a tap. No scroll snap: items are short text and snapping makes small swipes jump. The hook sets `data-overflow` on the element directly instead of React state, so scrolling causes no re-renders; it scrolls the active item in with `scrollLeft`, not `scrollIntoView`, which can also scroll the page vertically.
 - **`/galeria` is static:** the category filter lives in the URL and is read with `useSearchParams` inside `<Suspense>`, not through page `searchParams`.
 - **Blog** is MDX in `content/blog`, compiled at build time (`gray-matter` + `next-mdx-remote/rsc`). Invalid frontmatter fails the build.
 - **`BackgroundVideo`** mounts `<video>` only after hydration, because it depends on `matchMedia` and `prefers-reduced-motion`.

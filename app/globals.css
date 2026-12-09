@@ -413,6 +413,60 @@ p {
   }
 }
 
+/* One line of filters that scrolls sideways on narrow screens (gallery filters,
+   blog categories). The fade appears only on a side with hidden items; the
+   side is set by useFilterRow. Positioned so its items' offsetLeft is measured
+   from the row. In the components layer, so modules can add spacing. */
+@layer components {
+  .filter-row {
+    --focus-offset: -2px;
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    margin-right: calc(-1 * var(--section-gutter));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-right: var(--section-gutter);
+    position: relative;
+    scrollbar-width: none;
+    white-space: nowrap;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex: none;
+    }
+
+    &[data-overflow="end"] {
+      mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    }
+
+    &[data-overflow="start"] {
+      mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+    }
+
+    &[data-overflow="both"] {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 3rem,
+        #000 calc(100% - 3rem),
+        transparent
+      );
+    }
+
+    @media (min-width: 1024px) {
+      flex-wrap: wrap;
+      margin-right: 0;
+      mask-image: none;
+      overflow: visible;
+      padding-right: 0;
+      white-space: normal;
+    }
+  }
+}
+
 @media (min-width: 640px) {
   #top {
     padding-top: var(--header-height);

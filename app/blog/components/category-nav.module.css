@@ -9,51 +9,15 @@
 }
 
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin-block: -0.125rem;
+  padding-left: 0;
 }
 
 /* Same understated underline treatment as the gallery filters. */
 .link {
   color: var(--muted);
   display: block;
-  padding: 0.5rem 0;
+  padding: 0.625rem 0;
   transition: color 180ms ease;
-}
-
-.expand {
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  cursor: pointer;
-  font: inherit;
-  padding: 0.5rem 0;
-}
-
-.list[data-expanded="false"] .collapsible {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .list[data-expanded="false"] .tabletVisible {
-    display: list-item;
-  }
-
-  .expandItemMobileOnly {
-    display: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .list[data-expanded="false"] .collapsible {
-    display: list-item;
-  }
-
-  .expandItem {
-    display: none;
-  }
 }

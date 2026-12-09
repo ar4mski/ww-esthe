@@ -176,8 +176,12 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 ### Section header
 Optional eyebrow (`.eyebrow`) → `h2` → optional description `p`; with no eyebrow the heading carries the voucher rule (§3). Left-aligned. Centred only in `BookingCta` and the desktop `/cennik` intro.
 
-### Filters and tabs
-Text buttons in a wrapping row (`gap: 0.25rem 1.25rem`), `--muted` at rest, active one `--beige` and underlined (`aria-pressed` / `aria-selected`). Use `CategoryFilter` (`components/category-filter.tsx`) for short lists: it shows every category and lets the row wrap. Long lists collapse behind "Więcej..." (2 visible on mobile, 3 on tablet, all on desktop), as in the blog category nav.
+### Filters and category lists
+Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--beige` and underlined (`aria-pressed` / `aria-current` / `aria-selected`), no pills or backgrounds. Each item is at least `2.75rem` tall through its vertical padding; the row's negative `margin-block` offsets that, so the text sits where a shorter item would.
+- One pattern, the global `.filter-row` (`app/globals.css`, `@layer components`) driven by `useFilterRow` (`hooks/use-filter-row.ts`), for button filters (`CategoryFilter`, `components/category-filter.tsx`: home "Moje prace", `/galeria`) and link lists (the blog category nav).
+- Below 1024px: one line that never wraps and scrolls sideways (native scroll, no snap, no arrows, hidden scrollbar). It bleeds to the right screen edge by `--section-gutter`, like `Carousel`. A side with hidden items fades out over `3rem` (`mask-image`); no fade when everything fits or at the scrolled end. On load the active item is scrolled fully into view (without moving the page). Focus ring inside the item (`--focus-offset: -2px`).
+- From 1024px: a plain row inside the column that may wrap.
+- Never wrap into several lines below 1024px and never hide items behind "Więcej...". In a module, add only spacing (`margin-block`, `margin-bottom`), never `margin`/`padding` shorthands that would reset the row's right bleed.
 
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for FAQ, values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.
