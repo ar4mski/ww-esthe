@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { cookieConsentContent } from "@/data/cookie-consent";
 import { siteConfig } from "@/data/site-config";
@@ -50,28 +50,69 @@ export function CookieConsent() {
     return () => window.removeEventListener(COOKIE_SETTINGS_OPEN_EVENT, onOpen);
   }, []);
 
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const isVisible = !hasStoredConsent || isReopened;
+
+  // The home hero reads this height to keep its copy above the banner.
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!isVisible || !banner) return;
+
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty(
+        "--consent-banner-height",
+        `${banner.offsetHeight}px`,
+      );
+    });
+    observer.observe(banner);
+
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--consent-banner-height");
+    };
+  }, [isVisible]);
+
   const saveConsent = (consent: CookieConsentState) => {
     storeCookieConsent(consent);
     setIsReopened(false);
   };
 
-  if (hasStoredConsent && !isReopened) return null;
+  if (!isVisible) return null;
+
+  const privacyPolicyLink = (
+    <Link href={siteConfig.legal.privacyPolicyPath}>
+      {cookieConsentContent.privacyPolicyLabel}
+    </Link>
+  );
 
   return (
     <div
       className={styles.banner}
+      ref={bannerRef}
       role="dialog"
       aria-live="polite"
       aria-label={cookieConsentContent.title}
     >
       <div className={styles.content}>
         <h2 className={`${styles.title} heading-text`}>{cookieConsentContent.title}</h2>
-        <p className={styles.description}>
-          {cookieConsentContent.description}{" "}
-          <Link href={siteConfig.legal.privacyPolicyPath}>
-            {cookieConsentContent.privacyPolicyLabel}
-          </Link>
-        </p>
+        {isSettingsOpen ? (
+          <p className={styles.description}>
+            {cookieConsentContent.description} {privacyPolicyLink}
+          </p>
+        ) : (
+          <p className={`${styles.description} ${styles.shortDescription}`}>
+            {cookieConsentContent.shortDescription} {privacyPolicyLink}
+            <span aria-hidden="true"> · </span>
+            <button
+              className={`${styles.textButton} interactive-underline`}
+              type="button"
+              onClick={() => setIsSettingsOpen(true)}
+            >
+              {cookieConsentContent.settingsLabel}
+            </button>
+          </p>
+        )}
 
         {isSettingsOpen && (
           <ul className={styles.categories}>
@@ -102,8 +143,8 @@ export function CookieConsent() {
           </ul>
         )}
 
-        <div className={`button-group ${styles.actions}`}>
-          {isSettingsOpen ? (
+        {isSettingsOpen ? (
+          <div className={`button-group ${styles.actions}`}>
             <button
               className="button button-primary"
               type="button"
@@ -111,32 +152,25 @@ export function CookieConsent() {
             >
               {cookieConsentContent.saveSettingsLabel}
             </button>
-          ) : (
-            <>
-              <button
-                className="button button-primary"
-                type="button"
-                onClick={() => saveConsent(allConsent)}
-              >
-                {cookieConsentContent.acceptAllLabel}
-              </button>
-              <button
-                className="button button-secondary"
-                type="button"
-                onClick={() => saveConsent(noOptionalConsent)}
-              >
-                {cookieConsentContent.rejectAllLabel}
-              </button>
-              <button
-                className="button button-secondary"
-                type="button"
-                onClick={() => setIsSettingsOpen(true)}
-              >
-                {cookieConsentContent.settingsLabel}
-              </button>
-            </>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className={styles.choices}>
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={() => saveConsent(allConsent)}
+            >
+              {cookieConsentContent.acceptAllLabel}
+            </button>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={() => saveConsent(noOptionalConsent)}
+            >
+              {cookieConsentContent.rejectShortLabel}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

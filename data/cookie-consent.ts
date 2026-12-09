@@ -1,10 +1,12 @@
 export const cookieConsentContent = {
   title: "Twoja prywatność",
+  shortDescription:
+    "Pliki cookie są niezbędne do działania strony. Za Twoją zgodą używamy ich też do statystyk (Google Analytics) i wczytujemy zdjęcia autorów opinii z Google.",
   description:
     "Używamy plików cookie, aby strona działała poprawnie oraz — za Twoją zgodą — do analizy ruchu na stronie (np. Google Analytics) oraz wczytywania treści z serwerów Google (zdjęcia autorów opinii). Możesz zaakceptować wszystkie pliki cookie, odrzucić opcjonalne albo dostosować swój wybór.",
   privacyPolicyLabel: "Polityka prywatności",
   acceptAllLabel: "Akceptuj wszystkie",
-  rejectAllLabel: "Odrzuć opcjonalne",
+  rejectShortLabel: "Tylko niezbędne",
   settingsLabel: "Ustawienia",
   saveSettingsLabel: "Zapisz wybór",
   reopenLabel: "Ustawienia cookies",

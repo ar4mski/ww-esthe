@@ -110,7 +110,9 @@
 .container {
   margin: 0 auto;
   max-width: var(--content-max-width);
-  padding: calc(var(--header-height) + 2rem) var(--section-gutter) 4.5rem;
+  /* The cookie banner sets this height while it is open. */
+  padding: calc(var(--header-height) + 2rem) var(--section-gutter)
+    calc(4.5rem + var(--consent-banner-height, 0px));
   position: relative;
   width: 100%;
   z-index: 2;
@@ -137,7 +139,7 @@
   }
 
   @media (min-width: 640px) {
-    padding-bottom: 5.5rem;
+    padding-bottom: calc(5.5rem + var(--consent-banner-height, 0px));
   }
 }
 
@@ -203,7 +205,7 @@
 .scrollCue {
   animation: scroll-cue 2.2s ease-in-out infinite;
   background: rgb(255 250 245 / 70%);
-  bottom: 1.3rem;
+  bottom: calc(1.3rem + var(--consent-banner-height, 0px));
   height: 1.6rem;
   left: 50%;
   position: absolute;

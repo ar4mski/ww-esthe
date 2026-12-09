@@ -18,6 +18,7 @@ Everything still open before and right after the production launch. Remove an it
 ## Decisions needed
 
 - [ ] **Legal texts after Booksy** (owner/lawyer): `data/legal-content.ts` says visits are booked by phone, e-mail or social media and confirmed by the salon, and the privacy policy lists data recipients (Meta). Check whether online booking through Booksy needs to be added.
+- [ ] **New cookie banner texts** (owner/lawyer): approve `shortDescription` ("Pliki cookie są niezbędne do działania strony. Za Twoją zgodą używamy ich też do statystyk (Google Analytics) i wczytujemy zdjęcia autorów opinii z Google.") and the "Tylko niezbędne" button label (`rejectShortLabel`) in `data/cookie-consent.ts`.
 - [ ] **Map on `/kontakt`:** today a plain click-to-load facade. Proposal: a static OpenStreetMap image as the facade background (with "© OpenStreetMap contributors"), plus a "Wyznacz trasę" button (`https://www.google.com/maps/dir/?api=1&destination=…`, from the approved contact page design) instead of "Otwórz w Google Maps".
 
 ## Checks needing a real device
