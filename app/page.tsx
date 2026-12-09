@@ -100,7 +100,7 @@ export default async function Home() {
       <PageSection
         id="homepage-gallery"
         title="Moje prace"
-        description={`Zobacz efekty zabiegów i poznaj estetykę ${siteConfig.businessName}.`}
+        description="Zobacz efekty zabiegów i poznaj moją estetykę."
       >
         <HomeShowcase />
       </PageSection>

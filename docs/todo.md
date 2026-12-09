@@ -9,7 +9,8 @@ Everything still open before and right after the production launch. Remove an it
   - the date of the Oliwia Prabucka training; the spelling "Grochulska" and the date (7–10 Nov 2022);
   - consent of the models and trainers who appear in the Instagram videos and photo;
   - the IN SKIN video has a burnt-in "SZKOLENIE" caption: keep it or find another clip;
-  - year only (now) or month and year.
+  - year only (now) or month and year;
+  - two trainings in one card (as IN SKIN today) or a separate card for each featured training.
 - [ ] **Before/after photos:** `data/before-after.ts` has only the lip modelling category. Add „Makijaż permanentny ust” and „Makijaż permanentny brwi” once real photos are available.
 - [ ] **Copy review:** the home hero text and the `/o-mnie` descriptions.
 - [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` on `.media` in `app/components/home-hero.module.css`) and re-check text contrast on the lightest frames.
@@ -41,7 +42,7 @@ Everything still open before and right after the production launch. Remove an it
 - [ ] **Google Business Profile:** finish the address verification. The name must be exactly "Wiktoria Warylak Esthe" (`siteConfig.businessName`), address and phone identical to the site and the JSON-LD; no keywords in the name.
 - [ ] **Google reviews** (code is done, the section is hidden until `GOOGLE_PLACE_ID` is set):
   - Owner collects reviews with the "Poproś o opinie" link/QR from all clients, with no reward; turn the section on at 3+ reviews with text.
-  - Google Cloud: project with billing, enable Places API (New), API key restricted to it, quota "Place Details requests per day" = 30, budget alert at 10 PLN, find the place ID (see `docs/design/google-reviews/HANDOFF.md` §2).
+  - Google Cloud: project with billing, enable Places API (New), API key restricted to it, quota "Place Details requests per day" = 30, budget alert at 10 PLN, find the place ID.
   - Vercel **Production only**: `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID`; redeploy.
   - On launch day: bump `legalLastUpdated` in `data/legal-content.ts`, have a lawyer check the privacy policy and terms wording, add `https://warylakesthe.pl` to the Business Profile.
 - [ ] **Home page end:** the home page ends with the blog section and the footer, with the booking band mid-page. Compare `booking_click` from `booking-cta` and `footer` in GA; move or repeat the band only if few bookings come from the end of the page.
