@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: siteConfig.businessName,
   description: siteConfig.description,
+  formatDetection: { address: false },
   icons: {
     icon: "/images/branding/favicon.svg",
     apple: "/apple-icon.png",

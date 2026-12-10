@@ -121,7 +121,7 @@ Anything that has to line up with the content column outside `.section-shell` (h
 Only `min-width: 640px` (tablet) and `min-width: 1024px` (desktop). Three documented exceptions:
 - The full-screen home hero (temporary, until horizontal footage): cut-out figure or video depends on `(orientation: landscape) and (min-width: 1024px)`, and its JS uses the complement `(orientation: portrait), (max-width: 1023px)` for the video and the poster preload (§7).
 - The site header: the desktop nav appears at `min-width: 800px`, because all links fit in one row only from that width.
-- The Google reviews section on the home page: the reviews stay a carousel at every width, one review per view (a centred quote in a `44rem` column under a column-wide hairline, with the page counter). Its rating number also has one-off sizes (`3.5rem` / `3.25rem` from 640px / `3.75rem` from 1024px, `--font-display` 300).
+- The Google reviews section on the home page: the reviews stay a carousel at every width, one review per view (a centred quote in a `44rem` column under a column-wide hairline, with the page counter). Its rating number also has one-off sizes (`3.5rem` / `5rem` from 640px, `--font-display` 300); from 640px it sits level with the top of the heading block, with `1.5rem` stars and a `1rem` count.
 
 | | Mobile < 640 | Tablet ≥ 640 | Desktop ≥ 1024 |
 | --- | --- | --- | --- |

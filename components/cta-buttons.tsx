@@ -22,7 +22,7 @@ export const BookingButton = ({
 );
 
 export const MessageButton = ({
-  children = "Zapytaj o zabieg",
+  children = "Napisz do mnie",
   className = "",
 }: CtaButtonProps) => (
   <a

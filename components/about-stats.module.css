@@ -3,6 +3,11 @@
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
+  text-align: center;
+
+  @media (min-width: 640px) {
+    text-align: left;
+  }
 
   dt {
     color: var(--beige);
