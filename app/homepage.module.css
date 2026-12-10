@@ -2,10 +2,15 @@
   display: grid;
   grid-template-areas:
     "heading"
-    "steps";
+    "steps"
+    "action";
 
   & > ol {
     grid-area: steps;
+  }
+
+  & > p {
+    grid-area: action;
   }
 
   @media (min-width: 640px) {
@@ -37,6 +42,12 @@
 
   @media (min-width: 640px) {
     margin-bottom: 0;
+  }
+
+  @media (min-width: 1024px) {
+    --rule-inline: auto;
+    margin-inline: auto;
+    text-align: center;
   }
 }
 

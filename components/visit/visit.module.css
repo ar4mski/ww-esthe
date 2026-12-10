@@ -73,25 +73,14 @@
   h3 {
     margin-bottom: 0.5rem;
   }
-
 }
 
 .stepText {
   margin-bottom: 0;
 }
 
-.stepTextShort {
-  @media (min-width: 1024px) {
-    display: none;
-  }
-}
-
-.stepTextFull {
+.visitAction {
   display: none;
-
-  @media (min-width: 1024px) {
-    display: block;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -99,26 +88,52 @@
     column-gap: 2rem;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    row-gap: 0;
   }
 
   .visitStep,
   .visitStep:not(:last-child) {
     --step-gap: 0;
-    flex-direction: column;
-    gap: 1.5rem;
+    display: grid;
+    gap: 0;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .visitStep:first-child .stepNumber {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: var(--surface);
   }
 
   .stepMarker {
-    flex-direction: row;
-  }
-
-  .visitStep:not(:last-child) .stepMarker {
-    margin-right: -2rem;
+    justify-content: center;
+    position: relative;
+    width: 100%;
   }
 
   .stepLine {
     height: 1px;
-    width: auto;
+    left: calc(50% + var(--step-circle-size) / 2);
+    position: absolute;
+    top: 50%;
+    width: calc(100% + 2rem - var(--step-circle-size));
+  }
+
+  .stepContent {
+    display: contents;
+
+    h3 {
+      margin: 1.5rem 0 0.5rem;
+    }
+  }
+
+  .visitAction {
+    display: block;
+    margin: 2.5rem 0 0;
+    text-align: center;
   }
 }
-
