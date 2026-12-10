@@ -134,7 +134,11 @@
 }
 
 .wide {
-  padding-top: 1.5rem;
+  padding-top: var(--phone-top-gap, 1.5rem);
+
+  :global(.section-tinted) + & {
+    --phone-top-gap: 0;
+  }
 
   @media (min-width: 640px) {
     padding-top: 2.5rem;
