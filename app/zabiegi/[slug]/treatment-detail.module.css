@@ -38,7 +38,6 @@
   display: grid;
   gap: 2rem;
   padding-bottom: 0;
-  padding-top: 1.25rem;
   row-gap: 0;
 }
 
@@ -95,7 +94,6 @@
 
   .heroTitle {
     font-size: var(--heading-1-size);
-    margin-bottom: 1.75rem;
   }
 
   .heroSubtitle {
@@ -109,7 +107,7 @@
    all four above the description from 640px, the recovery numbers in "Po
    zabiegu". Two classes, so they win over the component's own rules. */
 .heroCopy .mobileHeroFacts {
-  margin: 1rem 0 1.25rem;
+  margin: 1.5rem 0;
 }
 
 .copyContent .descriptionFacts {
@@ -201,12 +199,11 @@
 }
 
 .afterGroup {
-  padding-bottom: 3rem;
-  padding-top: 4rem;
+  padding-block: 3rem;
 
   @media (min-width: 1024px) {
     padding-bottom: 4rem;
-    padding-top: 6rem;
+    padding-top: 5rem;
   }
 }
 
@@ -314,7 +311,7 @@
 .contraindications {
   column-gap: 2rem;
   font-size: 0.92rem;
-  row-gap: 0.45rem;
+  row-gap: 0.5rem;
 
   @media (min-width: 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,8 +334,11 @@
   .hero {
     column-gap: 3rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-bottom: 2.5rem;
-    padding-top: 2.5rem;
+    padding-block: 2.5rem;
+
+    @media (min-width: 1024px) {
+      padding-block: 3.5rem;
+    }
   }
 
   .heroCopy {
@@ -381,6 +381,6 @@
     display: grid;
     grid-column: 1 / -1;
     grid-row: 1;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
   }
 }

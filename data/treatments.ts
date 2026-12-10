@@ -22,6 +22,8 @@ export type Treatment = {
   price: string;
   recoveryTime: string;
   sessionCount: string;
+  /** Short line under the session count, e.g. when a touch-up follows. */
+  sessionNote?: string;
   /** Short form, e.g. "4-5 tyg."; shown in the "Po zabiegu" numbers row. */
   finalEffectTime?: string;
   imageAlt: string;
@@ -304,7 +306,8 @@ export const treatments: Treatment[] = [
     duration: "2-3 godziny",
     price: "800 zł",
     recoveryTime: "7-14 dni",
-    sessionCount: "2 (z dopigmentowaniem po 4-6 tygodniach)",
+    sessionCount: "2",
+    sessionNote: "dopigmentowanie po 4-6 tyg.",
     imageAlt: "Makijaż permanentny ust.",
     forWho: {
       heading: "Dla kogo jest zabieg?",
@@ -936,6 +939,8 @@ export type TreatmentFact = {
   value: string;
   /** A sentence rather than a number: set smaller. */
   long?: boolean;
+  /** Extra line in small print under the label. */
+  note?: string;
 };
 
 const factLabels = {
@@ -962,7 +967,10 @@ const getSessionLabel = (count: number) => {
   return isFew ? "zabiegi" : "zabiegów";
 };
 
-const getSessionFact = (sessionCount: string): TreatmentFact => {
+const getSessionFact = (
+  sessionCount: string,
+  sessionNote?: string,
+): TreatmentFact => {
   const match = sessionCount.match(/^\d+(?:-(\d+))?$/);
 
   if (!match) {
@@ -972,6 +980,7 @@ const getSessionFact = (sessionCount: string): TreatmentFact => {
   return {
     label: getSessionLabel(Number(match[1] ?? sessionCount)),
     value: sessionCount,
+    note: sessionNote,
   };
 };
 
@@ -980,6 +989,7 @@ export const getTreatmentFacts = ({
   duration,
   recoveryTime,
   sessionCount,
+  sessionNote,
   finalEffectTime,
 }: Treatment) => ({
   price: { label: factLabels.price, value: price },
@@ -988,7 +998,7 @@ export const getTreatmentFacts = ({
   finalEffectTime: finalEffectTime
     ? { label: factLabels.finalEffectTime, value: finalEffectTime }
     : undefined,
-  sessionCount: getSessionFact(sessionCount),
+  sessionCount: getSessionFact(sessionCount, sessionNote),
 });
 
 export function getTreatment(slug: string) {

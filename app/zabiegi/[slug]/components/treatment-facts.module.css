@@ -3,14 +3,33 @@
   display: grid;
   gap: 2rem;
   grid-auto-flow: column;
-  justify-content: space-between;
+  justify-content: space-evenly;
   margin: 0;
   padding: 1.5rem 0;
   text-align: center;
 
-  /* Two items would sit at the far edges; spread them evenly instead. */
-  &:has(> :nth-child(2):last-child) {
-    justify-content: space-evenly;
+  /* A phone row fits two items; the rest show from 640px. */
+  > :nth-child(n + 3) {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    > :nth-child(n + 3) {
+      display: block;
+    }
+
+    &:has(> :nth-child(3)) {
+      justify-content: space-between;
+    }
+  }
+
+  /* Side padding equal to the gap, so the outer spaces match the inner ones. */
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+
+    &:has(> :nth-child(3)) {
+      justify-content: space-evenly;
+    }
   }
 
   dt {
@@ -32,5 +51,11 @@
     color: var(--muted);
     font-size: 0.85rem;
     margin: 0.5rem 0 0;
+  }
+
+  .note {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
   }
 }
