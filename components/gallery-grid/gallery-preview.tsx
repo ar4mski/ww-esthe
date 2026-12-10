@@ -20,8 +20,7 @@ const variants = {
   default: { className: styles.photos, sizes: defaultSizes },
   bleed: {
     className: `${styles.photos} ${styles.photosBleed}`,
-    sizes:
-      "(min-width: 1024px) min(12.5vw, 240px), (min-width: 640px) 25vw, 50vw",
+    sizes: "(min-width: 640px) min(25vw, 295px), 50vw",
   },
   "bleed-until-desktop": {
     className: `${styles.photos} ${styles.photosBleedUntilDesktop}`,

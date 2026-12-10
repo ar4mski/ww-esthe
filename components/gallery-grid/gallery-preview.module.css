@@ -84,9 +84,10 @@
 
 .photosBleed {
   @media (min-width: 1024px) {
-    grid-auto-columns: calc((100% - 7 * 2px) / 8);
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    justify-content: center;
+    width: min(100vw, var(--content-max-width));
+
+    .photo {
+      aspect-ratio: 1;
+    }
   }
 }
