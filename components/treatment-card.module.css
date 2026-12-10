@@ -105,7 +105,7 @@ a.row {
   .item {
     padding-block: 2.5rem;
 
-    & + .item {
+    & + .item:not(.grid) {
       border-top: 1px solid var(--line);
     }
   }

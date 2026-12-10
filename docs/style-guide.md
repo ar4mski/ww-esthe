@@ -35,7 +35,6 @@ All colours are CSS variables in `:root` of `app/globals.css`.
 | `--footer-heading` | `#fffdf9` | Footer headings, footer link hover and focus, text on the primary button | 5.8 : 1 on `--beige` |
 
 Colours in use without a token (see §11): warm white `#fffaf5` (text on photos and video) and the overlay brown `rgba(42, 29, 22, α)` for darkening photos. The full-screen home hero (§7) adds its own: the shade brown `rgb(32 24 18 / α)`, the eyebrow `#f1e8de`, the text shadow `rgb(20 14 10 / α)` and, on wide landscape screens, the wall background `#7f6e5d` / `#7b6a59` / `#6f5e4e`; use them only there.
-
 Google Maps attribution is the one place where Google's own look wins over the tokens: the official Google Maps logo is used unchanged (no recolouring, cropping or effects), and its text fallback is `Google Maps` in Roboto/system sans-serif 400, `#5e5e5e`, never uppercase. Don't reuse that grey anywhere else.
 
 Inside `.section-tinted` (and the map facade) `--muted` is redefined as `--accent`, `--line` becomes a 14% `--foreground` mix, and eyebrows, link hover, `.button-secondary` and `.button-link` use `--brown`: `--muted` (3.65 : 1) and `--beige` (3.72 : 1) fail 4.5 : 1 as small text on `#d5cdc2`. `--beige` stays fine for icons, borders and the focus ring (3 : 1). Put no other `--beige` text on the tint; use `--brown`.
@@ -199,6 +198,7 @@ Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--bei
 
 ### Cards
 No box, border or background: an image on top, text below, aligned to the image edge. The one exception is the carousel end card (see Carousel below).
+- **`/zabiegi` grid**: the promoted treatments first under the label "Najczęściej wybierane" (an `.eyebrow`; the list is `featuredTreatmentSlugs` in `data/treatments.ts`), a column-wide `--line` hairline, then the other treatments under the label "Poznaj też" (an inviting label, not "Pozostałe zabiegi", which would make them sound like leftovers). Both labels sit `1.25rem` above their grid. All cards are the same plain grid cards (the label and the order set the featured group apart, no frame or fill), in the same grid (1 column; 3 columns from 640px, column gap `1.25rem`, `1.5rem` from 1024px; between card rows `2.5rem`, `3rem` from 1024px). At 640–1023px the card titles are hyphenated (`hyphens: auto`), because a long word ("Radiofrekwencja") is wider than a third of a small tablet.
 - Image: fixed aspect ratio, `object-fit: cover`, hover zoom inside an `overflow: hidden` wrapper.
 - Then a small uppercase category label in `--beige`, the title (`h3` or `--heading-card-size`), 2–3 lines of `--muted` text, and a meta row pinned to the bottom (`margin-top: auto`) with a top hairline.
 - Every card is one link: the `Link` wraps the image and text (`BlogCard`, `CarouselMoreCard`: the card itself; `TreatmentCard`: the `.row` inside the `article`), never a separate image link and button. Text keeps its colours on hover (`a.<class>` sets `--link-hover-color: var(--foreground)` and removes the underline); the image zooms and one element turns `--beige` (blog title, treatment "Zobacz zabieg"). Focus: the global ring in `--beige`.

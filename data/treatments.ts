@@ -995,6 +995,13 @@ export function getTreatment(slug: string) {
   return treatments.find((treatment) => treatment.slug === slug);
 }
 
+// Promoted first on /zabiegi, in this order (client decision 10 Dec 2026).
+export const featuredTreatmentSlugs = [
+  "modelowanie-ust",
+  "makijaz-permanentny-brwi",
+  "makijaz-permanentny-ust",
+];
+
 export function getTreatmentImage(slug: string) {
   return treatmentImages[slug] ?? "/images/heroes/fallback.jpg";
 }

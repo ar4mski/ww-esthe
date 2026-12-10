@@ -24,12 +24,14 @@ Everything still open before and right after the production launch. Remove an it
 
 - [ ] **Legal texts after Booksy** (owner/lawyer): `data/legal-content.ts` says visits are booked by phone, e-mail or social media and confirmed by the salon, and the privacy policy lists data recipients (Meta). Check whether online booking through Booksy needs to be added.
 - [ ] **New cookie banner texts** (owner/lawyer): approve `shortDescription` ("Pliki cookie są niezbędne do działania strony. Za Twoją zgodą używamy ich też do statystyk (Google Analytics) i wczytujemy zdjęcia autorów opinii z Google.") and the "Tylko niezbędne" button label (`rejectShortLabel`) in `data/cookie-consent.ts`.
+- [ ] **"Najczęściej wybierane" and "Poznaj też" on `/zabiegi`** (owner): approve the labels above the featured and the other treatments (new copy from the redesign, `app/zabiegi/page.tsx`) and the choice of the three featured treatments (`featuredTreatmentSlugs` in `data/treatments.ts`).
 - [ ] **Map on `/kontakt`:** today a plain click-to-load facade. Proposal: a static OpenStreetMap image as the facade background (with "© OpenStreetMap contributors"), plus a "Wyznacz trasę" button (`https://www.google.com/maps/dir/?api=1&destination=…`, from the approved contact page design) instead of "Otwórz w Google Maps".
 
 ## Checks needing a real device
 
 - [ ] **Home page on Windows (scrollbar that takes up width):** the "Moje prace" photos and the About photo break out with `100vw`; check there is no horizontal scrollbar (macOS overlay scrollbars hide the problem).
 
+- [ ] **`/zabiegi` on a small tablet (640–767px):** three card columns are ~180px wide there; the titles are hyphenated and the price and "Zobacz zabieg" wrap to two lines. Check that it reads well on a real device; if not, consider 2 columns until ~768px (needs a breakpoint exception) or a smaller card title on tablet.
 - [ ] **Full-screen home hero on iPhone Safari** (device or simulator): no jump when the address bar collapses (`100svh`), the header over the video and the switch to the light header while scrolling.
 - [ ] **Lighthouse mobile on `/`:** the LCP element is still the video poster and not slower than before the full-screen hero.
 - [ ] **Lighthouse desktop on `/`:** the LCP element is the cut-out figure and not slower than the old poster.
