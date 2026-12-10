@@ -13,7 +13,7 @@ export const TreatmentShowcase = ({
   galleryHref,
 }: TreatmentShowcaseProps) => (
   <>
-    <GalleryPreview photos={photos} />
+    <GalleryPreview photos={photos} variant="bleed-until-desktop" />
     {galleryHref ? (
       <Link className="text-link" href={galleryHref}>
         Zobacz więcej

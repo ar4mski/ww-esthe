@@ -1,0 +1,9 @@
+/* Edge-to-edge photos below 1024px get more space above; on desktop they sit
+   in the column with the standard section padding. */
+.section {
+  padding-top: 4rem;
+
+  @media (min-width: 1024px) {
+    padding-top: 3.5rem;
+  }
+}

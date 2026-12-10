@@ -10,12 +10,23 @@ import { GalleryViewer } from "./gallery-viewer";
 
 type GalleryPreviewProps = {
   photos: ShowcasePhoto[];
-  variant?: "default" | "bleed";
+  /** "bleed-until-desktop": edge to edge below 1024px, in the column above. */
+  variant?: "default" | "bleed" | "bleed-until-desktop";
 };
 
-const photoSizes = {
-  default: "(min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw",
-  bleed: "(min-width: 1024px) min(12.5vw, 240px), (min-width: 640px) 25vw, 50vw",
+const defaultSizes = "(min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw";
+
+const variants = {
+  default: { className: styles.photos, sizes: defaultSizes },
+  bleed: {
+    className: `${styles.photos} ${styles.photosBleed}`,
+    sizes:
+      "(min-width: 1024px) min(12.5vw, 240px), (min-width: 640px) 25vw, 50vw",
+  },
+  "bleed-until-desktop": {
+    className: `${styles.photos} ${styles.photosBleedUntilDesktop}`,
+    sizes: defaultSizes,
+  },
 };
 
 export const GalleryPreview = ({
@@ -23,16 +34,11 @@ export const GalleryPreview = ({
   variant = "default",
 }: GalleryPreviewProps) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const { className, sizes } = variants[variant];
 
   return (
     <>
-      <ul
-        className={
-          variant === "bleed"
-            ? `${styles.photos} ${styles.photosBleed}`
-            : styles.photos
-        }
-      >
+      <ul className={className}>
         {photos.map(({ src, alt }, index) => (
           <li className={styles.photo} key={src}>
             <button
@@ -46,7 +52,7 @@ export const GalleryPreview = ({
                 src={src}
                 alt={alt}
                 fill
-                sizes={photoSizes[variant]}
+                sizes={sizes}
               />
             </button>
           </li>

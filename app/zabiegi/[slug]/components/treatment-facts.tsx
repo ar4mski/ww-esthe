@@ -1,32 +1,30 @@
-import type { LucideIcon } from "lucide-react";
+import { serifFont } from "@/components/serif-font";
+import type { TreatmentFact } from "@/data/treatments";
 
-type TreatmentFact = {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-};
+import styles from "./treatment-facts.module.css";
 
 type TreatmentFactsProps = {
-  className: string;
   facts: TreatmentFact[];
+  className?: string;
   id?: string;
   label?: string;
 };
 
 export const TreatmentFacts = ({
-  className,
   facts,
+  className = "",
   id,
   label = "Informacje o zabiegu",
 }: TreatmentFactsProps) => (
-  <dl id={id} className={className} aria-label={label}>
-    {facts.map(({ icon: Icon, label: factLabel, value }) => (
+  <dl
+    id={id}
+    className={`${styles.facts} ${serifFont.variable} ${className}`}
+    aria-label={label}
+  >
+    {facts.map(({ label: factLabel, value, long }) => (
       <div key={factLabel}>
-        <dt>
-          <Icon className="icon" aria-hidden="true" />
-          {factLabel}
-        </dt>
-        <dd>{value}</dd>
+        <dt className={long ? styles.longValue : undefined}>{value}</dt>
+        <dd>{factLabel}</dd>
       </div>
     ))}
   </dl>

@@ -32,6 +32,7 @@ export default function ContactPage() {
       <AboutMe
         title="Poznajmy się bliżej."
         text="Wierzę, że najlepsze efekty zaczynają się od uważnej rozmowy, zaufania i dobrze dobranego planu."
+        wide
       />
     </>
   );

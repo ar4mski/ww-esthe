@@ -22,6 +22,8 @@ export type Treatment = {
   price: string;
   recoveryTime: string;
   sessionCount: string;
+  /** Short form, e.g. "4-5 tyg."; shown in the "Po zabiegu" numbers row. */
+  finalEffectTime?: string;
   imageAlt: string;
   /** Page title for search results; defaults to "{title} w Szczecinie". */
   seoTitle?: string;
@@ -84,7 +86,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 48 godzin przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
         "Na kilka dni przed zabiegiem należy unikać intensywnego opalania oraz korzystania z solarium.",
@@ -117,12 +119,12 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Bezpośrednio po zabiegu skóra w okolicy brwi może być lekko zaczerwieniona, podrażniona lub obrzęknięta, a pigment może wydawać się znacznie intensywniejszy niż kolor docelowy.",
         "W kolejnych dniach rozpoczyna się proces regeneracji i delikatnego złuszczania naskórka. Kolor stopniowo się rozjaśnia, a jego ostateczny wygląd stabilizuje się wraz z zakończeniem procesu gojenia. Czas i sposób gojenia mogą różnić się w zależności od rodzaju skóry oraz indywidualnych predyspozycji.",
       ],
-      symptomsHeading: "Do najczęstszych objawów pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Delikatny obrzęk.",
         "Zaczerwienienie skóry.",
@@ -183,6 +185,7 @@ export const treatments: Treatment[] = [
     price: "700 zł",
     recoveryTime: "2-7 dni",
     sessionCount: "1",
+    finalEffectTime: "4-5 tyg.",
     imageAlt: "Zdjęcie ust związane z zabiegiem modelowania.",
     seoTitle: "Powiększanie i modelowanie ust w Szczecinie",
     forWho: {
@@ -203,7 +206,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       ordered: true,
       items: [
         "Na 2-3 dni przed zabiegiem zadbaj o regularne picie wody — około 2-3 litrów dziennie.",
@@ -239,13 +242,13 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Techniki iniekcji stosowane podczas zabiegu nie są mocno traumatyczne dla tkanek. Po zabiegu może jednak wystąpić przejściowy obrzęk i tkliwość.",
         "Preparat stabilizuje się w tkankach w kolejnych tygodniach, dlatego efekt końcowy oceniamy po około 4-5 tygodniach od zabiegu.",
         "Do około 2 tygodni mogą być wyczuwalne niewielkie nierówności lub zgrubienia, które w większości przypadków ustępują samoistnie.",
       ],
-      symptomsHeading: "Do najczęstszych objawów pozabiegowych należą",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "opuchlizna,",
         "siniaki,",
@@ -319,10 +322,10 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 72 godziny przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
-        "2 dni przed zabiegiem zaleca sie przyjąć Heviran w dawce ??",
+        "2 dni przed zabiegiem zaleca sie przyjąć Heviran w dawce 400mg",
         "Przez kilka dni przed zabiegiem należy zadbać o odpowiednie nawodnienie organizmu.",
         "Na kilka dni przed pigmentacją należy unikać intensywnego opalania oraz korzystania z solarium.",
         "W dniu zabiegu zaleca się ograniczenie kawy i napojów energetycznych.",
@@ -352,12 +355,12 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Bezpośrednio po zabiegu usta mogą być lekko opuchnięte, zaczerwienione i bardziej intensywne. W kolejnych dniach pigment stopniowo blednie, a na powierzchni ust może pojawić się delikatne złuszczanie.",
         "Proces gojenia trwa zazwyczaj kilka dni, natomiast pełna stabilizacja koloru może trwać do miesiąca. Ostateczny rezultat może różnić się u poszczególnych osób i zależy m.in. od rodzaju skóry, zastosowanego pigmentu oraz indywidualnych procesów regeneracyjnych.",
       ],
-      symptomsHeading: "Do najczęstszych objawów pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Obrzęk ust.",
         "Zaczerwienienie.",
@@ -438,7 +441,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 72 godziny przed zabiegiem należy unikać alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
         "Od zakończenia antybiotykoterapii powinny upłynąć co najmniej 2 tygodnie.",
@@ -473,12 +476,12 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Bezpośrednio po zabiegu skóra może być zaczerwieniona, lekko obrzęknięta i bardziej wrażliwa. W przypadku mezoterapii igłowej mogą pojawić się niewielkie ślady po wkłuciach, natomiast po mezoterapii mikroigłowej typowe jest przejściowe zaczerwienienie oraz uczucie ciepła lub pieczenia skóry.",
         "Czas regeneracji zależy od zastosowanej metody, intensywności zabiegu, rodzaju preparatu oraz indywidualnych właściwości skóry. Efekty terapii mogą pojawiać się stopniowo wraz z zachodzącymi procesami regeneracyjnymi.",
       ],
-      symptomsHeading: "Do najczęstszych objawów pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Zaczerwienienie skóry.",
         "Delikatny obrzęk.",
@@ -556,7 +559,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 72 godziny przed zabiegiem należy unikać leków przeciwbólowych i przeciwzapalnych z grupy NLPZ oraz preparatów wpływających na krzepliwość krwi. Należy również zrezygnować ze spożywania alkoholu.",
         "Od zakończenia antybiotykoterapii powinny upłynąć co najmniej 2 tygodnie.",
@@ -589,11 +592,11 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Czas utrzymywania się efektów może być różny u poszczególnych osób. Wpływ na rezultat mają m.in. rodzaj i kondycja skóry, zastosowany preparat, jego ilość i technika podania, a także indywidualne predyspozycje oraz styl życia.",
       ],
-      symptomsHeading: "Do najczęstszych reakcji pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Delikatny obrzęk.",
         "Zaczerwienienie skóry.",
@@ -671,7 +674,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 72 godziny przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
         "Od zakończenia antybiotykoterapii powinny upłynąć co najmniej 2 tygodnie.",
@@ -706,12 +709,12 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Bezpośrednio po zabiegu skóra może być zaczerwieniona, lekko obrzęknięta i bardziej wrażliwa. Może pojawić się również uczucie ciepła, pieczenia lub napięcia.",
         "W kolejnych dniach może wystąpić delikatne złuszczanie naskórka. Czas regeneracji zależy m.in. od intensywności zabiegu, zastosowanych parametrów oraz indywidualnych właściwości skóry. Efekty przebudowy skóry pojawiają się stopniowo wraz z zachodzącymi procesami regeneracyjnymi.",
       ],
-      symptomsHeading: "Do najczęstszych objawów pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Zaczerwienienie skóry.",
         "Delikatny obrzęk.",
@@ -794,7 +797,7 @@ export const treatments: Treatment[] = [
       ],
     },
     preparation: {
-      heading: "Przygotowanie do zabiegu",
+      heading: "Przygotowanie",
       items: [
         "Na minimum 2–4 tygodnie przed zabiegiem należy unikać intensywnego opalania oraz korzystania z solarium.",
         "Skóra w miejscu zabiegowym powinna być zdrowa, bez ran, podrażnień i aktywnych stanów zapalnych.",
@@ -826,7 +829,7 @@ export const treatments: Treatment[] = [
       ],
     },
     recovery: {
-      heading: "Reakcje pozabiegowe i czas rekonwalescencji",
+      heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Bezpośrednio po zabiegu w okolicy brwi może pojawić się zaczerwienienie, niewielki obrzęk oraz uczucie ciepła lub pieczenia. W zależności od reakcji skóry może wystąpić również przejściowe zbielenie obszaru poddanego działaniu lasera.",
         "W kolejnych dniach może pojawić się delikatne złuszczanie naskórka, niewielkie strupki lub przejściowa zmiana zabarwienia skóry. Są to możliwe reakcje związane z procesem regeneracji.",
@@ -834,7 +837,7 @@ export const treatments: Treatment[] = [
         "Czas regeneracji jest indywidualny i zależy od reakcji skóry, parametrów zabiegu oraz charakterystyki pigmentu.",
         "W przypadku nasilającego się bólu, objawów infekcji, zaburzeń widzenia lub innych niepokojących objawów należy skontaktować się z lekarzem.",
       ],
-      symptomsHeading: "Do najczęstszych reakcji pozabiegowych należą:",
+      symptomsHeading: "Najczęstsze objawy",
       symptoms: [
         "Zaczerwienienie skóry.",
         "Delikatny obrzęk.",
@@ -911,6 +914,81 @@ export const treatments: Treatment[] = [
   }
 
   return 0;
+});
+
+export const treatmentPageContent = {
+  before: {
+    eyebrow: "Przed zabiegiem",
+    title: "Jak się przygotować i kiedy zabieg nie jest dla Ciebie",
+    note: {
+      question: "Nie wiesz, czy coś Cię dotyczy?",
+      text: "Zapytaj przed wizytą – omówimy to spokojnie na konsultacji.",
+    },
+  },
+  after: {
+    eyebrow: "Po zabiegu",
+    title: "Gojenie i pielęgnacja",
+  },
+};
+
+export type TreatmentFact = {
+  label: string;
+  value: string;
+  /** A sentence rather than a number: set smaller. */
+  long?: boolean;
+};
+
+const factLabels = {
+  price: "cena",
+  duration: "czas trwania",
+  recoveryTime: "rekonwalescencji",
+  finalEffectTime: "do efektu końcowego",
+  sessionCount: "liczba zabiegów",
+};
+
+// "1-3" agrees with its upper bound: "1-3 zabiegi", "3-6 zabiegów".
+const getSessionLabel = (count: number) => {
+  if (count === 1) {
+    return "zabieg";
+  }
+
+  const lastDigit = count % 10;
+  const lastTwoDigits = count % 100;
+  const isFew =
+    lastDigit >= 2 &&
+    lastDigit <= 4 &&
+    (lastTwoDigits < 12 || lastTwoDigits > 14);
+
+  return isFew ? "zabiegi" : "zabiegów";
+};
+
+const getSessionFact = (sessionCount: string): TreatmentFact => {
+  const match = sessionCount.match(/^\d+(?:-(\d+))?$/);
+
+  if (!match) {
+    return { label: factLabels.sessionCount, value: sessionCount, long: true };
+  }
+
+  return {
+    label: getSessionLabel(Number(match[1] ?? sessionCount)),
+    value: sessionCount,
+  };
+};
+
+export const getTreatmentFacts = ({
+  price,
+  duration,
+  recoveryTime,
+  sessionCount,
+  finalEffectTime,
+}: Treatment) => ({
+  price: { label: factLabels.price, value: price },
+  duration: { label: factLabels.duration, value: duration },
+  recoveryTime: { label: factLabels.recoveryTime, value: recoveryTime },
+  finalEffectTime: finalEffectTime
+    ? { label: factLabels.finalEffectTime, value: finalEffectTime }
+    : undefined,
+  sessionCount: getSessionFact(sessionCount),
 });
 
 export function getTreatment(slug: string) {

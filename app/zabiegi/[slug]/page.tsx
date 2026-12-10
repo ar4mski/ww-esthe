@@ -1,9 +1,9 @@
-import { Banknote, Clock, HeartPulse, Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { BackgroundVideoSection } from "@/components/background-video-section";
+import { BookingCta } from "@/components/booking-cta";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BookingButton, MessageButton } from "@/components/cta-buttons";
 import { FaqSection } from "@/components/faq-section";
@@ -13,7 +13,13 @@ import { PageSection } from "@/components/page-section";
 import { createPageMetadata, getOgImage } from "@/data/page-metadata";
 import { getTreatmentJsonLd } from "@/data/structured-data";
 import { getTreatmentShowcase } from "@/data/treatment-showcase";
-import { getTreatment, getTreatmentImage, treatments } from "@/data/treatments";
+import {
+  getTreatment,
+  getTreatmentFacts,
+  getTreatmentImage,
+  treatmentPageContent,
+  treatments,
+} from "@/data/treatments";
 import { TreatmentFacts } from "./components/treatment-facts";
 import { TreatmentShowcase } from "./components/treatment-showcase";
 import styles from "./treatment-detail.module.css";
@@ -36,17 +42,22 @@ const galleryLinks: Record<string, { category: GalleryCategory }> = {
 
 type SectionItemsProps = {
   items: string[];
+  className?: string;
   ordered?: boolean;
 };
 
-const SectionItems = ({ items, ordered = false }: SectionItemsProps) => {
+const SectionItems = ({
+  items,
+  className = "",
+  ordered = false,
+}: SectionItemsProps) => {
   const List = ordered ? "ol" : "ul";
 
   return (
     <List
       className={`${styles.list} ${
         ordered ? styles.orderedList : styles.unorderedList
-      }`}
+      } ${className}`}
     >
       {items.map((item) => (
         <li key={item}>{item}</li>
@@ -85,25 +96,17 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     notFound();
   }
 
+  const { before, after } = treatmentPageContent;
   const galleryLink = galleryLinks[treatment.slug];
   const showcase = getTreatmentShowcase(treatment.slug);
-  const basicFacts = [
-    { icon: Banknote, label: "Cena", value: treatment.price },
-    { icon: Clock, label: "Czas trwania", value: treatment.duration },
+  const facts = getTreatmentFacts(treatment);
+  const basicFacts = [facts.price, facts.duration];
+  const allFacts = [...basicFacts, facts.recoveryTime, facts.sessionCount];
+  const recoveryFacts = [
+    facts.recoveryTime,
+    ...(facts.finalEffectTime ? [facts.finalEffectTime] : []),
+    facts.sessionCount,
   ];
-  const additionalFacts = [
-    {
-      icon: HeartPulse,
-      label: "Rekonwalescencja",
-      value: treatment.recoveryTime,
-    },
-    {
-      icon: Layers,
-      label: "Liczba zabiegów",
-      value: treatment.sessionCount,
-    },
-  ];
-  const allFacts = [...basicFacts, ...additionalFacts];
 
   return (
     <article className={styles.page}>
@@ -125,7 +128,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
           </div>
           <TreatmentFacts
             id="informacje"
-            className={`${styles.heroFacts} ${styles.mobileHeroFacts} ${styles.anchorSection}`}
+            className={`${styles.mobileHeroFacts} ${styles.anchorSection}`}
             facts={basicFacts}
             label="Cena i czas trwania zabiegu"
           />
@@ -161,10 +164,10 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
 
       <section
         id="opis-zabiegu"
-        className={`${styles.content} ${styles.copyContent} ${styles.mobileNoDivider} ${styles.anchorSection} section-shell text-justified`}
+        className={`${styles.content} ${styles.copyContent} ${styles.anchorSection} section-shell text-justified`}
       >
         <TreatmentFacts
-          className={`${styles.heroFacts} ${styles.desktopHeroFacts} ${styles.anchorSection}`}
+          className={styles.descriptionFacts}
           facts={allFacts}
         />
         <h2>{treatment.description.heading}</h2>
@@ -190,7 +193,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
       {showcase && (
         <PageSection
           id="efekty-zabiegu"
-          className={`${styles.content} ${styles.anchorSection}`}
+          className={`${styles.divider} ${styles.gallerySection} ${styles.anchorSection}`}
           title="Moje prace"
           description="Zobacz wybrane efekty mojej pracy i przekonaj się, jak zabieg może podkreślić Twoje naturalne piękno."
         >
@@ -205,76 +208,86 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
         </PageSection>
       )}
 
-      <section
-        id="przygotowanie-do-zabiegu"
-        className={`${styles.content} ${styles.listContent} ${styles.anchorSection} section-shell text-justified`}
+      <PageSection
+        id="przed-zabiegiem"
+        className={`${styles.group} ${styles.beforeGroup} section-surface`}
+        eyebrow={before.eyebrow}
+        title={before.title}
       >
-        <div>
-          <h2>{treatment.preparation.heading}</h2>
-          <SectionItems
-            items={treatment.preparation.items}
-            ordered={treatment.preparation.ordered}
-          />
+        <div className={styles.groupColumns}>
+          <div id="przygotowanie-do-zabiegu" className={styles.anchorSection}>
+            <h3 className={styles.groupHeading}>
+              {treatment.preparation.heading}
+            </h3>
+            <SectionItems
+              items={treatment.preparation.items}
+              ordered={treatment.preparation.ordered}
+            />
+          </div>
+          <div id="przeciwwskazania" className={styles.anchorSection}>
+            <h3 className={styles.groupHeading}>
+              {treatment.contraindications.heading}
+            </h3>
+            <SectionItems
+              className={styles.contraindications}
+              items={treatment.contraindications.items}
+            />
+            <aside className={styles.note}>
+              <p className={styles.noteQuestion}>{before.note.question}</p>
+              <p className={styles.noteText}>{before.note.text}</p>
+              <MessageButton className={styles.noteButton} />
+            </aside>
+          </div>
         </div>
-      </section>
+      </PageSection>
 
-      <section
-        id="przeciwwskazania"
-        className={`${styles.content} ${styles.listContent} ${styles.anchorSection} section-shell text-justified`}
+      <PageSection
+        id="po-zabiegu"
+        className={`${styles.group} ${styles.afterGroup}`}
+        eyebrow={after.eyebrow}
+        title={after.title}
       >
-        <div>
-          <h2>{treatment.contraindications.heading}</h2>
-          <SectionItems items={treatment.contraindications.items} />
-        </div>
-      </section>
-
-      <section
-        id="reakcje-pozabiegowe"
-        className={`${styles.content} ${styles.listContent} ${styles.anchorSection} section-shell text-justified`}
-      >
-        <div>
-          <h2>{treatment.recovery.heading}</h2>
-          <div className={styles.recoveryParagraphs}>
+        <TreatmentFacts
+          className={styles.recoveryFacts}
+          facts={recoveryFacts}
+          label="Gojenie i liczba zabiegów"
+        />
+        <div className={styles.groupColumns}>
+          <div
+            id="reakcje-pozabiegowe"
+            className={`${styles.anchorSection} text-justified`}
+          >
+            <h3 className={styles.groupHeading}>
+              {treatment.recovery.heading}
+            </h3>
             {treatment.recovery.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-          </div>
-          <TreatmentFacts
-            className={`${styles.heroFacts} ${styles.mobileHeroFacts}`}
-            facts={additionalFacts}
-            label="Rekonwalescencja i liczba zabiegów"
-          />
-          <section
-            className={styles.recoverySymptoms}
-            aria-labelledby="objawy-pozabiegowe"
-          >
-            <h3
-              className={styles.recoverySymptomsHeading}
+            <h4
               id="objawy-pozabiegowe"
+              className={`eyebrow ${styles.symptomsLabel} ${styles.anchorSection}`}
             >
               {treatment.recovery.symptomsHeading}
-            </h3>
+            </h4>
             <SectionItems items={treatment.recovery.symptoms} />
-          </section>
+          </div>
+          <div id="zalecenia-pozabiegowe" className={styles.anchorSection}>
+            <h3 className={styles.groupHeading}>
+              {treatment.aftercare.heading}
+            </h3>
+            <SectionItems items={treatment.aftercare.items} />
+          </div>
         </div>
-      </section>
-
-      <section
-        id="zalecenia-pozabiegowe"
-        className={`${styles.content} ${styles.listContent} ${styles.anchorSection} section-shell text-justified`}
-      >
-        <div>
-          <h2>{treatment.aftercare.heading}</h2>
-          <SectionItems items={treatment.aftercare.items} />
-        </div>
-      </section>
+      </PageSection>
 
       <FaqSection
-        className={`${styles.faq} section-tinted`}
+        className={`${styles.faq} ${styles.divider}`}
         faqs={treatment.faqs}
         id="faq"
         title="Najczęściej zadawane pytania"
       />
+
+      <BookingCta />
     </article>
   );
 }

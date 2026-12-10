@@ -25,8 +25,11 @@
   }
 }
 
+/* Hairlines only between questions, none above the first or below the last. */
 .faqList {
-  border-top: 1px solid var(--line);
+  > :last-child {
+    border-bottom: 0;
+  }
 
   @media (min-width: 1024px) {
     grid-area: faq;

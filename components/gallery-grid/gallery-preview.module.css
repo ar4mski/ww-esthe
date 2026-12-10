@@ -57,7 +57,8 @@
   }
 }
 
-.photosBleed {
+.photosBleed,
+.photosBleedUntilDesktop {
   gap: 2px;
   margin-left: 50%;
   transform: translateX(-50%);
@@ -66,7 +67,22 @@
   .photo {
     border: 0;
   }
+}
 
+.photosBleedUntilDesktop {
+  @media (min-width: 1024px) {
+    gap: 0.5rem;
+    margin-left: 0;
+    transform: none;
+    width: auto;
+
+    .photo {
+      border: 1px solid var(--line);
+    }
+  }
+}
+
+.photosBleed {
   @media (min-width: 1024px) {
     grid-auto-columns: calc((100% - 7 * 2px) / 8);
     grid-auto-flow: column;
