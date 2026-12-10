@@ -53,6 +53,26 @@
     }
   }
 
+  .status {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    .indicator {
+      flex: 1;
+      margin-top: 0;
+    }
+  }
+
+  .counter {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
   /* From 1024px the track is a plain block and the section's grid, passed as
      `className`, takes over (not with until="never"). */
   .carousel[data-until="desktop"] {
@@ -67,7 +87,8 @@
         scroll-snap-type: none;
       }
 
-      .indicator {
+      .indicator,
+      .status {
         display: none;
       }
     }

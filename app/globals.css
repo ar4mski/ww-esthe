@@ -171,6 +171,20 @@ a {
   }
 }
 
+.section-surface {
+  --section-background: var(--surface);
+  max-width: none;
+  background: var(--section-background);
+  padding-left: max(
+    var(--section-gutter),
+    calc((100% - var(--content-max-width)) / 2 + var(--section-gutter))
+  );
+  padding-right: max(
+    var(--section-gutter),
+    calc((100% - var(--content-max-width)) / 2 + var(--section-gutter))
+  );
+}
+
 /* Long body copy is justified (client request). Put the class on the wrapper
    of the running text. :where() leaves only the class's specificity, so a
    module can opt a paragraph out (centred or short text) with its own rule.

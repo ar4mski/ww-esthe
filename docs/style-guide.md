@@ -24,7 +24,7 @@ All colours are CSS variables in `:root` of `app/globals.css`.
 | --- | --- | --- | --- |
 | `--background` | `#f3f3f1` | Page background, header, menu panel | — |
 | `--section-tint` | `#d5cdc2` | Tinted bands (`.section-tinted`; the gift-voucher colour), image placeholders | — |
-| `--surface` | `#ffffff` | Text on a hovered secondary button, cookie banner, photo tile backgrounds | — |
+| `--surface` | `#ffffff` | White band (`.section-surface`), text on a hovered secondary button, cookie banner, photo tile backgrounds | — |
 | `--foreground` | `#202020` | Headings, primary text, links at rest | 14.7 : 1 |
 | `--accent` | `#444444` | Eyebrows, lead paragraphs, article body | 8.8 : 1 |
 | `--muted` | `#666666` | Body paragraphs (global `p`), meta lines, inactive filters | 5.2 : 1 (4.75 on tint) |
@@ -54,7 +54,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 - the blog: article title `h1`, featured post title, blog card titles (also on the home page and under related posts), the empty state, article body `h2`/`h3`. Article titles are long questions that would take 3–4 uppercase lines on a card, so blog cards stay Geist next to Montserrat treatment cards on purpose;
 - treatment pages (`/zabiegi/[slug]`): every `h2`/`h3`, including the shared video section; only the hero headings (treatment name `h1` and the subtitle `h2` "Dla kogo jest zabieg?"), the "Moje prace" section title and the FAQ title `h2` (as on other pages) are Montserrat. The page has many long content headings (client decision). Set by `.page :is(h2, h3):not(.heroSubtitle, .faq h2, [id="efekty-zabiegu-title"])` in `treatment-detail.module.css`;
 - legal section headings, the FAQ contact `h3`, the "Godziny otwarcia" / "Parking" labels on `/kontakt`, the cookie banner title;
-- the footer group headings reset only `font-family` and keep their own uppercase label style. One serif exception: **Cormorant Garamond** 500 (`--font-serif`, loaded in `components/about-stats.tsx`, so it is preloaded only where the stats render) for the stat numbers of the shared `AboutStats` component (`AboutMe` section on home and contact and the `/o-mnie` hero); don't use it elsewhere. Italic is not used anywhere.
+- the footer group headings reset only `font-family` and keep their own uppercase label style. One Montserrat exception the other way: the home review quote (`GoogleReviews`) is Montserrat 300 in sentence case (not uppercase) at `--heading-2-size`, line height `1.35`, `--foreground`, centred, because it is read as a large quote, one at a time; don't use Montserrat for other running text. One serif exception: **Cormorant Garamond** 500 (`--font-serif`, loaded in `components/about-stats.tsx`, so it is preloaded only where the stats render) for the stat numbers of the shared `AboutStats` component (`AboutMe` section on home and contact and the `/o-mnie` hero); don't use it elsewhere. Italic is not used anywhere.
 
 ### Scale
 
@@ -102,6 +102,7 @@ Every section uses the global classes; don't recreate them in modules.
 | --- | --- |
 | `.section-shell` | Content column `max-width: var(--content-max-width)` (1180px), centred. Padding `2.5rem var(--section-gutter)`, `3.5rem` top and bottom from 1024px. Top padding `1rem` when the section starts with breadcrumbs. |
 | `.section-tinted` | Full-width `--section-tint` band; content stays aligned to the content column. Combine with `.section-shell`. |
+| `.section-surface` | Full-width white (`--surface`) band, same column logic as `.section-tinted`, no colour overrides (every text and line colour has more contrast on white). Sets `--section-background` for children that mask a line with the band colour (the `Visit` circles: `var(--section-background, var(--background))`). One per page, for a process or steps section (home "Twoja wizyta krok po kroku"); the tinted band stays for the booking prompt and FAQ. |
 
 Anything that has to line up with the content column outside `.section-shell` (header, footer, hero container, full-width hairlines) uses `--content-max-width`, never a literal `1180px`. Inset to the column with `max(var(--section-gutter), calc((100% - var(--content-max-width)) / 2 + var(--section-gutter)))`.
 
@@ -112,19 +113,21 @@ Anything that has to line up with the content column outside `.section-shell` (h
 - Prefer `PageSection` (`components/page-section.tsx`) for a standard section: it renders `.section-shell`, the `.section-heading` header, the eyebrow, the heading (`h2` or `h1`) and `aria-labelledby`.
 - **Section rhythm**: sections sit directly on top of each other with their own padding: `2.5rem` on mobile and tablet, `3.5rem` from 1024px (raised on desktop on 5 Dec 2026: the content felt cramped; reduce it locally where a section needs less). Alternate plain and tinted bands to separate topics; between two plain sections the voucher rule above the heading separates them, no hairline. Hairlines stay for lists, dividers in fact columns and frames.
 - Typical page: hero → content sections (plain / tinted alternating) → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. `BookingCta` can stand wherever a booking prompt fits a page; usually it closes it.
-- Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `HomeHero`.
+- Full-bleed content (hero imagery) breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`, as in `HomeHero` and the `bleed` `GalleryPreview` (there `min(100vw, 1920px)`).
+- **Home page rhythm** (Edytorial, 10 Dec 2026): hero → Zabiegi → O mnie (`wide`, `1.5rem` more on top on phones) → Twoja wizyta (`.section-surface`) → Moje prace (`bleed`, top padding `4rem`, `6rem` from 1024px) → Co mówią klientki → Wiedza o pięknie → `BookingCta`. Filters, headings, "Zobacz więcej" and all text stay in the content column; only the photos break out.
 
 ### Breakpoints and columns
 Only `min-width: 640px` (tablet) and `min-width: 1024px` (desktop). Three documented exceptions:
 - The full-screen home hero (temporary, until horizontal footage): cut-out figure or video depends on `(orientation: landscape) and (min-width: 1024px)`, and its JS uses the complement `(orientation: portrait), (max-width: 1023px)` for the video and the poster preload (§7).
 - The site header: the desktop nav appears at `min-width: 800px`, because all links fit in one row only from that width.
-- The Google reviews section on the home page: the reviews stay a carousel at every width (five reviews: one card on phones, two from 640px, three from 1024px). Its rating number also has one-off sizes (`3.5rem` / `3.25rem` from 640px / `3.75rem` from 1024px, `--font-display` 300).
+- The Google reviews section on the home page: the reviews stay a carousel at every width, one review per view (a centred quote in a `44rem` column under a column-wide hairline, with the page counter). Its rating number also has one-off sizes (`3.5rem` / `3.25rem` from 640px / `3.75rem` from 1024px, `--font-display` 300).
 
 | | Mobile < 640 | Tablet ≥ 640 | Desktop ≥ 1024 |
 | --- | --- | --- | --- |
 | Side gutter (`--section-gutter`) | `1.25rem` | `2rem` | `2rem` (content max `--content-max-width`) |
 | Typical card grid | 1 column (or list rows) | 2–3 columns | 3 columns |
 | Photo grid | 2–3 columns, gap `0.15–0.25rem` | 4 columns, gap `0.5rem` | 4 columns |
+| Photo strip, edge to edge (`GalleryPreview variant="bleed"`, home only) | 2 columns, gap `2px`, no tile border | 4 columns, gap `2px` | one row of 8 (eighths, a shorter row centred), max `1920px` |
 | Two-part section (text + media/list) | stacked | stacked or 2 equal columns | 2 columns: `2fr 3fr`, `1fr 1fr` or `4fr 6fr`, column gap `4rem` |
 
 Use `minmax(0, 1fr)` in grid tracks and `min-width: 0` on flex/grid text children so long Polish words don't overflow. Where a block only changes position across breakpoints, use grid areas and keep one DOM element.
@@ -186,7 +189,7 @@ Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--bei
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for FAQ, values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a `▾` marker that rotates.
-- **Numbered steps**: `<ol>` with circles carrying the number (see §5).
+- **Numbered steps**: `<ol>` with circles carrying the number (see §5). `Visit` is a vertical list with the line running down between the circles below 1024px, and from 1024px a horizontal timeline: four columns (gap `2rem`), heading above, each line running right through the gap to the next circle and stopping after the last step.
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem` ("Organizator · Rok"). Blog `PostMeta` (date and reading time only) marks each item with a decorative `1rem` icon (`CalendarDays`, `Clock`) instead of the dot. The article author is shown at the end of the post, in the article footer ("Tekst: …").
 
 ### Cards
@@ -200,10 +203,11 @@ No box, border or background: an image on top, text below, aligned to the image 
 ### Carousel
 `Carousel` (`components/carousel/`) turns a row of cards into a horizontal scroller on small screens. Use it for card rows on the home page (treatments, reviews, blog); full lists on their own pages stay grids.
 - Native horizontal scroll with `scroll-snap` to the left content edge; no arrows, dots, autoplay or looping ("light and premium", client decision).
+- Optional page counter (`counter`, reviews only): "1 / 5" after the indicator in one row (`gap: 1rem`), `0.75rem`, `--muted`, `0.08em`, tabular numbers; decorative like the indicator (`aria-hidden`).
 - Item width: `90%` of the content column on mobile (a peek of the next card), `47%` from 640px (two cards and an edge of the third). Gap `1.25rem`. The track bleeds to the right screen edge by `--section-gutter`, so the peek is not cut off.
 - Items stretch to equal heights; the meta row stays at the bottom of the card.
 - Under the track a segmented 1px line, one segment per item: `--line`, the active one `--foreground` (`180ms` colour transition, none with reduced motion). Decorative (`aria-hidden`).
-- `until="desktop"` (default): a carousel below 1024px. `until="never"`: a carousel at every width (reviews). From the breakpoint the section's own grid, passed as `className`, takes over.
+- `until="desktop"` (default): a carousel below 1024px. `until="never"`: a carousel at every width (reviews, item width `100%`: one review per view; items share the tallest one's height, so a shorter review is centred vertically). From the breakpoint the section's own grid, passed as `className`, takes over.
 - The track is a focusable named region (`tabindex="0"`, `aria-label`), so arrow keys scroll it; a `ul` track keeps its list semantics.
 - Its styles live in the `components` cascade layer, so a section class on the track always overrides them. Set the section's grid only from the breakpoint up.
 - **End card** (`CarouselMoreCard`, `components/carousel/`): the last item of the home treatment and blog carousels, leading to the full list. Below 1024px it replaces the section header's `.text-link` (hidden there by a page class); from 1024px the card is hidden and the link shows. The whole card is one link, with no eyebrow: a title `span` in Montserrat 300 uppercase with the voucher rule above it (`.rule-above`, in the title colour), a `0.95rem` text, and an uppercase `0.75rem`/700 label followed by a 1px line that grows on hover/focus (`180ms`, none with reduced motion), all aligned to the bottom of the card (`padding: 2rem 1.75rem`). It fills the item height (from 640px it spans the same subgrid rows as its neighbours). Two variants:
@@ -217,7 +221,9 @@ No box, border or background: an image on top, text below, aligned to the image 
 - Placeholder background while loading: `--line` or `--section-tint`. Hero photos (home video poster, `/o-mnie`) show a blurred version of themselves instead: import the image statically so Next generates its `blurDataURL` (`placeholder="blur"` on `<Image>`; with `getImageProps` and `<picture>`, as in `HomeHero`, the `blurDataURL` goes into a CSS custom property drawn as the container's background).
 - **Third-party embeds** (the Google map on `/kontakt`) load only on click. Until then the frame shows a facade: `--section-tint` background, a `--beige` icon badge (§5), one short `p` saying where the content comes from, a `.button-secondary` button that loads it and a `.button-link` link to the external page (`MapEmbed`).
 - **Video inside content** (training cards on `/o-mnie`, `TrainingVideo`): a muted, looping, decorative clip in a fixed-ratio frame showing its poster. Without reduced motion it plays by itself on phones while on screen, and from 640px while a mouse hovers over it; a click/tap toggles it, and it pauses when scrolled away. The whole frame is one button (`aria-label` "Odtwórz film" / "Zatrzymaj film", `--focus-offset: -3px`, `--focus-color: #fffaf5`); a `2.75rem` circle in the bottom-right corner shows the state (`0.75rem` inset; on phones, where the media is edge to edge, `--section-gutter` from the right and `1rem` from the bottom): overlay brown at α `0.55` (`0.7` on hover), a `1rem` `#fffaf5` `Play`/`Pause` icon.
-- Hero photos may fade into the page with `mask-image` gradients instead of a hard edge (`/o-mnie` hero).
+- Hero photos may fade into the page with `mask-image` gradients instead of a hard edge (`/o-mnie` hero, `AboutMe`).
+- **`AboutMe wide`** (home only): from 1024px a `6fr 5fr` grid (gap `4rem`), the photo `45rem` tall, running past the column to the screen edge but at most `12rem` past it, soft on every edge and strongest towards the text, with the text centred vertically against it. Without `wide` (`/kontakt`) it stays in the column.
+- Photo tiles (`GalleryPreview`): the focus ring is inset (`--focus-offset: -3px`) and painted over the photo (the button isolates, the image sits at `z-index: -1`), so it shows on tiles that touch the screen edge.
 - Hover zoom: `transform: scale(var(--image-hover-scale))` over 250ms on gallery and treatment images; a subtle `1.03–1.04` over 500–600ms on blog images.
 
 ### Icons

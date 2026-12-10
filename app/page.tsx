@@ -85,11 +85,12 @@ export default async function Home() {
       <AboutMe
         title="Estetyka poparta wiedzą medyczną."
         text="Certyfikowane szkolenia z zabiegów makijażu permanentnego, modelowania ust, stymulatorów tkankowych i wielu innych."
+        wide
       />
 
       <PageSection
         id="wizyta-krok-po-kroku"
-        className={styles.visitSection}
+        className={`section-surface ${styles.visitSection}`}
         headingClassName={styles.visitHeading}
         title="Twoja wizyta krok po kroku"
         description="Bez pośpiechu i niespodzianek. Zanim zaczniemy, wiesz dokładnie, co Cię czeka."
@@ -99,6 +100,7 @@ export default async function Home() {
 
       <PageSection
         id="homepage-gallery"
+        className={styles.gallerySection}
         title="Moje prace"
         description="Zobacz efekty zabiegów i poznaj moją estetykę."
       >

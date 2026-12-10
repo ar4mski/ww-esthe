@@ -131,6 +131,7 @@ export const GoogleReviews = () => {
             label="Opinie"
             until="never"
             className={styles.list}
+            counter
           >
             {data.reviews.map((review) => (
               <ReviewItem

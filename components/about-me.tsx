@@ -7,17 +7,26 @@ import styles from "./about-me.module.css";
 type AboutMeProps = {
   title: string;
   text: string;
+  wide?: boolean;
 };
 
-export const AboutMe = ({ title, text }: AboutMeProps) => (
-  <section id="o-mnie" className={styles.about} aria-labelledby="o-mnie-title">
+export const AboutMe = ({ title, text, wide = false }: AboutMeProps) => (
+  <section
+    id="o-mnie"
+    className={wide ? `${styles.about} ${styles.wide}` : styles.about}
+    aria-labelledby="o-mnie-title"
+  >
     <div className={styles.visual}>
       <Image
         className={styles.image}
         src="/images/heroes/about/hero.jpg"
         alt="Wiktoria Warylak siedząca na jasnej sofie w gabinecie"
         fill
-        sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
+        sizes={
+          wide
+            ? "(min-width: 1024px) 760px, (min-width: 640px) 50vw, 100vw"
+            : "(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
+        }
       />
     </div>
 

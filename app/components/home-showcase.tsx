@@ -12,7 +12,7 @@ import {
 } from "@/components/gallery-grid/gallery-items";
 import { GalleryPreview } from "@/components/gallery-grid/gallery-preview";
 
-const SHOWCASE_PHOTO_COUNT = 4;
+const SHOWCASE_PHOTO_COUNT = 8;
 const showcaseCategories = galleryCategories.filter(({ id }) => id !== "inne");
 
 export const HomeShowcase = () => {
@@ -33,7 +33,7 @@ export const HomeShowcase = () => {
         label="Kategorie galerii"
         onChange={setActiveCategory}
       />
-      <GalleryPreview key={activeCategory} photos={photos} />
+      <GalleryPreview key={activeCategory} photos={photos} variant="bleed" />
       <Link
         className="text-link"
         href={

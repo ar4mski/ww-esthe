@@ -16,13 +16,19 @@ Everything still open before and right after the production launch. Remove an it
 - [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` on `.media` in `app/components/home-hero.module.css`) and re-check text contrast on the lightest frames.
 - [ ] **Horizontal home hero footage for wide screens:** until it exists, landscape screens from 1024px show a CSS background with the cut-out figure (`desktop-cutout.webp`) instead of the vertical video. When it arrives, give `HomeHero` a `desktopVideo` played on `PHOTO_MEDIA` with its own poster, and remove the CSS background, the figure and the wide-screen shade (or keep the figure as a still for reduced motion). Also replace the vertical video with 1080×1920 (an upright iPad shows today's 720p softly).
 
+- [ ] **"Moje prace" on the home page, 4 more photos** (`homeShowcaseItems` in `components/gallery-grid/gallery-items.ts`): the owner picks them; for now brows 09 and 10, lip modelling 02 and permanent lips 03.
+
 ## Decisions needed
+
+- [ ] **Full-bleed gallery and wide About on other pages:** `GalleryPreview variant="bleed"` and `AboutMe wide` are used only on the home page; decide whether /kontakt and treatment pages get them.
 
 - [ ] **Legal texts after Booksy** (owner/lawyer): `data/legal-content.ts` says visits are booked by phone, e-mail or social media and confirmed by the salon, and the privacy policy lists data recipients (Meta). Check whether online booking through Booksy needs to be added.
 - [ ] **New cookie banner texts** (owner/lawyer): approve `shortDescription` ("Pliki cookie są niezbędne do działania strony. Za Twoją zgodą używamy ich też do statystyk (Google Analytics) i wczytujemy zdjęcia autorów opinii z Google.") and the "Tylko niezbędne" button label (`rejectShortLabel`) in `data/cookie-consent.ts`.
 - [ ] **Map on `/kontakt`:** today a plain click-to-load facade. Proposal: a static OpenStreetMap image as the facade background (with "© OpenStreetMap contributors"), plus a "Wyznacz trasę" button (`https://www.google.com/maps/dir/?api=1&destination=…`, from the approved contact page design) instead of "Otwórz w Google Maps".
 
 ## Checks needing a real device
+
+- [ ] **Home page on Windows (scrollbar that takes up width):** the "Moje prace" photos and the About photo break out with `100vw`; check there is no horizontal scrollbar (macOS overlay scrollbars hide the problem).
 
 - [ ] **Full-screen home hero on iPhone Safari** (device or simulator): no jump when the address bar collapses (`100svh`), the header over the video and the switch to the light header while scrolling.
 - [ ] **Lighthouse mobile on `/`:** the LCP element is still the video poster and not slower than before the full-screen hero.

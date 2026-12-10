@@ -10,14 +10,29 @@ import { GalleryViewer } from "./gallery-viewer";
 
 type GalleryPreviewProps = {
   photos: ShowcasePhoto[];
+  variant?: "default" | "bleed";
 };
 
-export const GalleryPreview = ({ photos }: GalleryPreviewProps) => {
+const photoSizes = {
+  default: "(min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw",
+  bleed: "(min-width: 1024px) min(12.5vw, 240px), (min-width: 640px) 25vw, 50vw",
+};
+
+export const GalleryPreview = ({
+  photos,
+  variant = "default",
+}: GalleryPreviewProps) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
     <>
-      <ul className={styles.photos}>
+      <ul
+        className={
+          variant === "bleed"
+            ? `${styles.photos} ${styles.photosBleed}`
+            : styles.photos
+        }
+      >
         {photos.map(({ src, alt }, index) => (
           <li className={styles.photo} key={src}>
             <button
@@ -31,7 +46,7 @@ export const GalleryPreview = ({ photos }: GalleryPreviewProps) => {
                 src={src}
                 alt={alt}
                 fill
-                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw"
+                sizes={photoSizes[variant]}
               />
             </button>
           </li>

@@ -46,7 +46,7 @@
 
 .stepNumber {
   align-items: center;
-  background: var(--background);
+  background: var(--section-background, var(--background));
   border: 1px solid var(--beige);
   border-radius: 50%;
   color: var(--beige);
@@ -91,6 +91,34 @@
 
   @media (min-width: 1024px) {
     display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .visitSteps {
+    column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .visitStep,
+  .visitStep:not(:last-child) {
+    --step-gap: 0;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stepMarker {
+    flex-direction: row;
+  }
+
+  .visitStep:not(:last-child) .stepMarker {
+    margin-right: -2rem;
+  }
+
+  .stepLine {
+    height: 1px;
+    width: auto;
   }
 }
 

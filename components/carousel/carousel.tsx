@@ -15,6 +15,7 @@ type CarouselProps = {
   label: string;
   as?: "div" | "ul";
   className?: string;
+  counter?: boolean;
   until?: "desktop" | "never";
 };
 
@@ -32,6 +33,7 @@ export const Carousel = ({
   label,
   as: Track = "div",
   className,
+  counter = false,
   until = "desktop",
 }: CarouselProps) => {
   const count = Children.count(children);
@@ -46,6 +48,14 @@ export const Carousel = ({
     );
   };
 
+  const indicator = (
+    <div className={styles.indicator} aria-hidden="true">
+      {Array.from({ length: count }, (_, index) => (
+        <span key={index} data-active={index === activeIndex} />
+      ))}
+    </div>
+  );
+
   return (
     <div className={styles.carousel} data-until={until}>
       <Track
@@ -58,13 +68,17 @@ export const Carousel = ({
       >
         {children}
       </Track>
-      {count > 1 && (
-        <div className={styles.indicator} aria-hidden="true">
-          {Array.from({ length: count }, (_, index) => (
-            <span key={index} data-active={index === activeIndex} />
-          ))}
-        </div>
-      )}
+      {count > 1 &&
+        (counter ? (
+          <div className={styles.status} aria-hidden="true">
+            {indicator}
+            <span className={styles.counter}>
+              {activeIndex + 1} / {count}
+            </span>
+          </div>
+        ) : (
+          indicator
+        ))}
     </div>
   );
 };

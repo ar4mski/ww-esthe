@@ -322,4 +322,20 @@ export const homeShowcaseItems = [
     src: "/images/gallery/makijaz-permanentny-brwi/07.jpg",
     alt: "Efekt pudrowych brwi",
   },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/09.jpg",
+    alt: "Ciemne brwi po makijażu permanentnym, brunetka z zamkniętymi oczami",
+  },
+  {
+    src: "/images/gallery/modelowanie-ust/02.jpg",
+    alt: "Usta po modelowaniu kwasem hialuronowym, zbliżenie na uśmiechniętą twarz",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-ust/03.jpg",
+    alt: "Usta w ciepłym różu po makijażu permanentnym, portret brunetki",
+  },
+  {
+    src: "/images/gallery/makijaz-permanentny-brwi/10.jpg",
+    alt: "Ciepłe, rudobrązowe brwi po makijażu permanentnym, zbliżenie na twarz",
+  },
 ];
