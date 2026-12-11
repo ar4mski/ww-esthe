@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run content:pull",
     "dev": "next dev",
-    "local-demo": "next build && next start --hostname 0.0.0.0 --port 3000",
+    "local-demo": "npm run build && next start --hostname 0.0.0.0 --port 3000",
+    "prebuild": "npm run content:pull",
     "build": "next build",
+    "content:pull": "node --env-file-if-exists=.env.local scripts/fetch-content.mjs",
     "start": "next start",
     "lint": "eslint",
     "optimize-images": "node scripts/optimize-images.mjs"

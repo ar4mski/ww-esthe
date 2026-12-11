@@ -19,6 +19,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 - `app/` — routes, layouts, global styles, route-local components
 - `components/` — components shared across routes
 - `data/` — static content and structured data
+- `content/blog/` — generated, not in git: blog posts copied from the private `ww-esthe-content` repo by `npm run content:pull`. Edit posts in that repo, never here.
 - `hooks/` — custom React hooks shared across components (`use-<name>.ts`)
 - `public/` — static assets
 
