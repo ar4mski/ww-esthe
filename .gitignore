@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# blog posts, fetched from the private ww-esthe-content repo (npm run content:pull)
+/content/blog/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

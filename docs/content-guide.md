@@ -12,10 +12,13 @@ Instructions for adding a new treatment and a blog post. The remaining data (con
 
 ## New blog post
 
-1. Create `content/blog/<slug>.mdx`; the file name becomes the address `/blog/<slug>`. The frontmatter template is in the [README](../README.md#editing-content); `category` must match a label from `blogCategories` in `data/blog.ts`.
-2. Cover (`coverImage`): an existing photo from `public/images/` or a new one (prepared like a treatment cover above).
+Posts live in the private `ww-esthe-content` repository, not here (see the [README](../README.md#blog-content)).
+
+1. Create `blog/<slug>.mdx` in `ww-esthe-content`; the file name becomes the address `/blog/<slug>`. The frontmatter template and writing rules are in that repository's README; `category` must match a label from `blogCategories` in `data/blog.ts`.
+2. Cover (`coverImage`): an existing photo from `public/images/` or a new one, added in this repository (prepared like a treatment cover above) and deployed before or together with the post.
 3. Open Graph image: if the cover already has a crop in `public/images/og/` (e.g. a treatment cover), nothing needs to be done. For a new photo, prepare a crop under the same path with the `og/` prefix.
-4. Run `npm run build`; invalid frontmatter aborts the build with a readable message.
+4. In this repository run `npm run content:pull` and `npm run build`; invalid frontmatter aborts the build with a readable message. Posts dated in the future are validated too, but stay hidden until their date.
+5. Push to `master` in `ww-esthe-content`; the site rebuilds automatically.
 
 ## Open Graph image
 

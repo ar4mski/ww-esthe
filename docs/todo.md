@@ -40,6 +40,7 @@ Everything still open before and right after the production launch. Remove an it
 
 ## Launch day (Vercel)
 
+- [ ] `CONTENT_TOKEN` (Production and Preview) is set and the content repository's `VERCEL_DEPLOY_HOOK_URL` points at this project; the token expires a year after creation, so keep a calendar reminder to replace it.
 - [ ] Environment variables for **Production only**, never Preview (template: `.env.example`): `NEXT_PUBLIC_SITE_URL=https://warylakesthe.pl`, `ALLOW_INDEXING=true`, `NEXT_PUBLIC_GA_ID`. Remove `GOOGLE_REVIEWS_MOCK` (it is ignored once indexing is on, but should not linger).
 - [ ] Redirect the `vercel.app` domain and `www`/non-`www` to the canonical domain.
 - [ ] Google Search Console: verify the domain and submit `/sitemap.xml`.

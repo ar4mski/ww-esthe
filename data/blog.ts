@@ -5,6 +5,7 @@ import { cache } from "react";
 import matter from "gray-matter";
 
 const BLOG_DIRECTORY = path.join(process.cwd(), "content", "blog");
+const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
 const WORDS_PER_MINUTE = 200;
 const RELATED_POSTS_LIMIT = 3;
 
@@ -123,7 +124,16 @@ const parsePost = (source: string, file: string): BlogPost => {
   };
 };
 
-/** All articles, newest first. */
+// en-CA formats dates as YYYY-MM-DD, so they compare with post dates as strings.
+const getTodayIsoDate = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: PUBLISHING_TIME_ZONE }).format(
+    new Date(),
+  );
+
+/**
+ * Published articles, newest first. Posts dated in the future stay hidden
+ * until a build on or after their date (the content repo rebuilds the site daily).
+ */
 export const getAllPosts = cache(async (): Promise<BlogPost[]> => {
   const files = (await readdir(BLOG_DIRECTORY)).filter((file) =>
     file.endsWith(".mdx"),
@@ -133,8 +143,11 @@ export const getAllPosts = cache(async (): Promise<BlogPost[]> => {
       parsePost(await readFile(path.join(BLOG_DIRECTORY, file), "utf8"), file),
     ),
   );
+  const today = getTodayIsoDate();
 
-  return posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts
+    .filter((post) => post.date <= today)
+    .sort((a, b) => b.date.localeCompare(a.date));
 });
 
 export const getPostBySlug = async (slug: string) =>
