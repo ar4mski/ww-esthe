@@ -5,9 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import styles from "./site-header.module.css";
 
-// Scroll distance (px) needed to go from fully expanded to fully collapsed.
-const COLLAPSE_SCROLL_DISTANCE = 160;
-const EXPAND_NEAR_TOP_THRESHOLD = 16;
+// Smaller scroll movements are ignored, so a trackpad's jitter doesn't toggle the header.
+const SCROLL_TOLERANCE = 8;
 
 type SiteHeaderShellProps = {
   children: ReactNode;
@@ -24,8 +23,6 @@ export const SiteHeaderShell = ({
   // so the header doesn't flash light before hydration.
   const [isOverHero, setIsOverHero] = useState<boolean | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const collapseRef = useRef(0);
-  const lastScrollY = useRef(0);
 
   // Transparent while a [data-header-overlay] hero (home) is under the header.
   // The header survives client navigation, so look again on every route.
@@ -56,61 +53,45 @@ export const SiteHeaderShell = ({
     const header = headerRef.current;
     if (!header) return;
 
-    const applyCollapse = (value: number) => {
-      header.style.setProperty("--collapse", String(value));
-      header.classList.toggle(styles.collapsed, value >= 0.99);
+    // Set directly on the element, so scrolling causes no re-renders.
+    const setHidden = (isHidden: boolean) => {
+      header.dataset.hidden = String(isHidden);
     };
 
-    lastScrollY.current = window.scrollY;
-    let ticking = false;
+    if (isMenuOpen) {
+      setHidden(false);
+      return;
+    }
 
-    const updateCollapse = () => {
-      const currentScrollY = window.scrollY;
-      if (isMenuOpen) {
-        lastScrollY.current = currentScrollY;
-        ticking = false;
+    let lastScrollY = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const scrollY = window.scrollY;
+
+      if (scrollY <= header.offsetHeight) {
+        setHidden(false);
+        lastScrollY = scrollY;
         return;
       }
 
-      const delta = currentScrollY - lastScrollY.current;
+      const delta = scrollY - lastScrollY;
+      if (Math.abs(delta) < SCROLL_TOLERANCE) return;
 
-      // Tie the collapse progress directly to how far/fast the user scrolls.
-      const nextValue =
-        currentScrollY <= EXPAND_NEAR_TOP_THRESHOLD
-          ? 0
-          : Math.min(
-              1,
-              Math.max(
-                0,
-                collapseRef.current + delta / COLLAPSE_SCROLL_DISTANCE,
-              ),
-            );
-
-      collapseRef.current = nextValue;
-      applyCollapse(nextValue);
-      lastScrollY.current = currentScrollY;
-      ticking = false;
+      setHidden(delta > 0);
+      lastScrollY = scrollY;
     };
 
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateCollapse);
-        ticking = true;
-      }
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isMenuOpen]);
-
-  // Keep the header expanded while the mobile menu is open.
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header || !isMenuOpen) return;
-
-    collapseRef.current = 0;
-    header.style.setProperty("--collapse", "0");
-    header.classList.remove(styles.collapsed);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, [isMenuOpen]);
 
   useEffect(() => {
@@ -118,7 +99,11 @@ export const SiteHeaderShell = ({
 
     const handleOutsidePointerDown = (event: PointerEvent) => {
       const header = headerRef.current;
-      if (header && event.target instanceof Node && !header.contains(event.target)) {
+      if (
+        header &&
+        event.target instanceof Node &&
+        !header.contains(event.target)
+      ) {
         setIsMenuOpen(false);
       }
     };

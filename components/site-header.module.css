@@ -1,7 +1,6 @@
 .siteHeader {
-  --collapse: 0;
   align-items: center;
-  border-bottom: calc(1px + (0.2rem - 1px) * var(--collapse)) solid var(--beige);
+  border-bottom: 1px solid var(--beige);
   display: flex;
   gap: 1.5rem;
   justify-content: space-between;
@@ -12,7 +11,7 @@
   position: fixed;
   right: 0;
   top: 0;
-  height: calc(var(--header-height) * (1 - var(--collapse)));
+  height: var(--header-height);
   width: 100%;
   background: var(--background);
   overflow: hidden;
@@ -21,7 +20,8 @@
      the light header would fade out over the hero. */
   --hero-switch-duration: 0s;
   transition:
-    border-bottom-width 80ms linear,
+    transform 0.25s ease,
+    border-bottom-width 0.25s ease,
     background-color var(--hero-switch-duration) ease,
     border-color var(--hero-switch-duration) ease,
     /* On close, clip only once the menu has faded out (.nav). */
@@ -29,6 +29,14 @@
 
   &[data-over-hero] {
     --hero-switch-duration: 0.3s;
+  }
+
+  /* Comes back while the keyboard focus is inside, so Tab never lands off screen. */
+  &[data-hidden="true"]:not(:has(:focus-visible)) {
+    /* The thickened bottom border stays on screen as a thin accent bar. */
+    --hidden-bar-width: 2px;
+    border-bottom-width: var(--hidden-bar-width);
+    transform: translateY(calc(-100% + var(--hidden-bar-width)));
   }
 
   /* Over the full-screen home hero: transparent with a white logo. Until the
@@ -85,12 +93,6 @@
   transition-delay: 0s;
 }
 
-.collapsed .brand,
-.collapsed .menuButton,
-.collapsed .nav {
-  pointer-events: none;
-}
-
 .skipLink {
   background: var(--foreground);
   color: var(--surface);
@@ -109,7 +111,6 @@
 .brand {
   align-items: center;
   display: flex;
-  opacity: calc(1 - var(--collapse));
   white-space: nowrap;
 }
 
@@ -131,7 +132,6 @@
   height: 2.75rem;
   justify-content: center;
   margin-right: -0.75rem;
-  opacity: calc(1 - var(--collapse));
   padding: 0;
   pointer-events: auto;
   position: relative;
@@ -168,10 +168,6 @@
 
   @starting-style {
     opacity: 0;
-  }
-
-  @media (min-width: 800px) {
-    opacity: calc(1 - var(--collapse));
   }
 }
 
@@ -219,7 +215,7 @@
 
   .nav {
     display: block;
-    opacity: calc(1 - var(--collapse));
+    opacity: 1;
     position: static;
     transition: none;
     padding: 0;
