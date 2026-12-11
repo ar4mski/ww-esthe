@@ -85,6 +85,7 @@ Line height may be adjusted locally for long multi-line titles (not below `1.1` 
 ### Text rules
 - **Eyebrow** (`.eyebrow`): a short line above a section heading styled as a Label: `0.75rem`, uppercase, `0.14em`, `--beige`. Write the markup in normal sentence case; uppercase is CSS only. On a dark background or photo, override the colour locally (like the hero's `#fffaf5`). **Use one only where the heading alone does not say what the section is** (a claim as heading, a brand line in a hero, a bare category name, an error code); never a label that repeats the heading. Kept today: home hero, `AboutMe`, the `/o-mnie` knowledge band, the blog category page, `StatusPage`. `BookingCta` has no eyebrow.
 - **Voucher rule** (client request, from the gift voucher and business card): a horizontal line `1.5rem` long, 1px thick, square ends. Under an eyebrow that is directly followed by an `h1`/`h2` (`.eyebrow:has(+ :is(h1, h2))`): the eyebrow's own colour (`currentColor`), `0.6rem` below the text and `1.1rem` above the heading. Alone above the `h1`/`h2` of a `.section-heading` that has no eyebrow: the heading's own colour (`currentColor`), `1.1rem` above the heading. Left with the text, centred where the text is (`BookingCta`, desktop `/cennik` intro, desktop home "Twoja wizyta krok po kroku"). Elsewhere put the global class on the element instead of redrawing the line in a module: `.rule-above` (line above, e.g. the `BookingCta` heading, `/galeria` "Wszystkie prace", the `FaqSection` title, the carousel end card title) or `.rule-below` (line under, the `PageHero` eyebrow); to centre the line, set `--rule-inline: auto` next to `text-align: center` (it inherits; never target the pseudo-element from a module); "Przed i po" on `/galeria` has none by client decision. Small labels such as the FAQ contact `h4.eyebrow` get no line.
+- **Balanced headings**: `h1` and `h2` have `text-wrap: balance` (`globals.css`), so a long uppercase heading breaks into even lines instead of leaving one word alone ("Twoja wizyta / krok po kroku"). Browsers without support ignore it.
 - **Readable measure**: headings in `.section-heading` max `38rem`; paragraphs about `28–42rem`; article body `42rem`. Long headings may be capped in `ch` (`13ch`, `14ch`).
 - **Justified text** (client request): only long running text is justified, through the global `.text-justified` class (`text-align: justify` on `p` descendants except `.eyebrow`), on mobile and desktop but not on tablet (640–1023px): two-column text is too narrow there and the gaps get too wide. Put it on the wrapper of that text, never on the global `p` (it would break inherited centring). There is no automatic hyphenation: `hyphens: auto` looks poor in Polish, so the word gaps stretch instead, which reads well only in long text, so keep justified blocks long and wide. The class only affects `p`; list items (`li`), `dd` and headings are never justified. To opt a paragraph out inside a justified wrapper, give it its own `text-align` in the module (a class + `p` selector wins, as on the `/o-mnie` values).
   - **Justified**: only on treatment pages: the intro (`forWho` paragraphs), the description, the recovery paragraphs (the `.text-justified` blocks, not the lists in them).
@@ -169,12 +170,26 @@ Reuse before building. If a pattern below fits, use it as is.
 
 Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" under a grid, a link below a button pair), a plain `<a>` (navigation in content, lists of contact channels), `.interactive-underline` (text buttons: filters, tabs).
 
-- Booking: always `BookingButton`, questions: always `MessageButton` (`components/cta-buttons.tsx`). They point to `siteConfig.bookingUrl` (Booksy) and `siteConfig.messageUrl` (Instagram DM) and keep analytics working. "Umów konsultację" is not used.
+- Booking: always `BookingButton`, questions: always `MessageButton` (`components/cta-buttons.tsx`). They point to `siteConfig.bookingUrl` (Booksy) and `siteConfig.messageUrl` (Instagram DM) and keep analytics working. "Umów konsultację" appears only as the text link under the `Visit` timeline.
 - Only a secondary button stands next to a primary one; never two primary buttons. A link never shares a row with buttons: it goes on its own line below the pair.
 - Every button group (a pair, or a button with a `.button-link`) is wrapped in `.button-group` (`globals.css`), primary first: a full-width column with centred labels on mobile, a row from 640px. Add `.button-group-center` to centre the row (`BookingCta`). The module only adds context (`margin-top`, `grid-area`). The same gap on every page; don't add a wider column gap.
 - External links (`target="_blank"`) always use `rel="noopener noreferrer"`.
 - The full list of channels (Instagram, WhatsApp, Messenger, phone, e-mail) appears only as links with icons: `ChannelLinks` on `/kontakt` and in the footer. The FAQ contact block (below the questions on mobile and tablet, left column on desktop) pairs a vertical `ChannelLinks` ("Zapytaj") with a `BookingLink` to Booksy ("Zarezerwuj").
 - Touch targets: at least `2.75rem` (44px) high.
+
+**CTA icons**: the icon names the place the link opens, not the action.
+
+| Link opens | Icon | Where |
+| --- | --- | --- |
+| Booksy (`siteConfig.bookingUrl`) | `BooksyIcon` | buttons, footer "Rezerwacja online", FAQ "Booksy", any booking link |
+| Instagram DM (`siteConfig.messageUrl`) | `InstagramIcon` | "Napisz do mnie", "Zapytaj o ten zabieg", contact card "Napisz", footer |
+| WhatsApp / Messenger | `WhatsAppIcon` / `MessengerIcon` | channel links, footer |
+| phone (`tel:`) | lucide `Phone` | contact, footer |
+| e-mail | lucide `Mail` | contact, footer |
+| Google Maps (`mapsUrl`) | lucide `Navigation` (directions) / `MapPin` (address) | contact card "Trasa" / address lines |
+| a page of this site | no icon | text links ("Zobacz więcej", "Poznaj całą ofertę", "Umów konsultację") |
+
+Calendar and clock icons only mark dates and times (blog post meta, "Godziny otwarcia"): information, not links.
 - Plain links: inherit colour, no underline at rest; hover/focus/current → `--beige` + underline (`--link-underline-thickness`, `--link-underline-offset`). Links inside a sentence are underlined at rest: `.inline-link`, or a module rule in long text (articles, cookie banner).
 
 ### Question note
@@ -193,7 +208,7 @@ Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--bei
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a `▾` marker that rotates. Hairlines only between the questions: none above the first or below the last (10 Dec 2026).
-- **Numbered steps**: `<ol>` with circles carrying the number (see §5). `Visit` is a vertical list with the line running down between the circles below 1024px, and from 1024px a centred horizontal timeline: centred heading above, four columns (gap `2rem`), each circle in the middle of its column, the line running from one circle's edge to the next and stopping after the last step; number, title and text of all steps share three grid rows (`subgrid`), so the texts start level when a title wraps; the centred text link "Umów konsultację" (Booksy, new tab) under it. Every width shows the same short step texts.
+- **Numbered steps**: `<ol>` with circles carrying the number (see §5). `Visit` is a vertical list with the line running down between the circles below 1024px, and from 1024px a centred horizontal timeline: centred heading above, four columns (gap `2rem`), each circle in the middle of its column, the line running from one circle's edge to the next and stopping after the last step; number, title and text of all steps share three grid rows (`subgrid`), so the texts start level when a title wraps; the centred text link "Umów konsultację" (Booksy, new tab) under it. Below 1024px the same link sits left-aligned under the list (`2rem` above). The first circle is filled `--brown` with `--surface` text at every width. Every width shows the same short step texts.
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem` ("Organizator · Rok"). Blog `PostMeta` (date and reading time only) marks each item with a decorative `1rem` icon (`CalendarDays`, `Clock`) instead of the dot. The article author is shown at the end of the post, in the article footer ("Tekst: …").
 
 ### Cards
@@ -207,11 +222,14 @@ No box, border or background: an image on top, text below, aligned to the image 
 
 ### Carousel
 `Carousel` (`components/carousel/`) turns a row of cards into a horizontal scroller on small screens. Use it for card rows on the home page (treatments, reviews, blog); full lists on their own pages stay grids.
-- Native horizontal scroll with `scroll-snap` to the left content edge; no arrows, dots, autoplay or looping ("light and premium", client decision).
-- Optional page counter (`counter`, reviews only): "1 / 5" after the indicator in one row (`gap: 1rem`), `0.75rem`, `--muted`, `0.08em`, tabular numbers; decorative like the indicator (`aria-hidden`).
+- Native horizontal scroll with `scroll-snap` to the left content edge; no arrows, dots, autoplay or looping ("light and premium", client decision). The one exception is the `counter` carousel (reviews), below.
+- Optional page counter (`counter`, reviews only): "1 / 5" after the indicator in one row (`gap: 1rem`), `0.75rem`, `--muted`, `0.08em`, tabular numbers, `aria-hidden`. In this mode the carousel is controllable without swiping, because one review per view gave a mouse no way to the next one:
+  - The segments are buttons in a group (`aria-label` "Opinie: wybierz", each "3 z 5", `aria-current` on the active one) with a `2.75rem` hit area and the same 1px line in `::before`, `--muted` on hover; `.status` `margin-top` is reduced by the hit area so the line stays where it was.
+  - From 1024px two arrow buttons (lucide `ArrowLeft`/`ArrowRight`, `2.75rem`, no border, `--foreground`, `--beige` on hover/focus, like the `/galeria` pager) follow the counter; they wrap from the last item to the first. Below 1024px phones and tablets swipe.
+  - `ArrowLeft`/`ArrowRight` on the focused track move one item. Every move uses `scrollTo` on the track (`auto` with reduced motion), never `scrollIntoView`.
 - Item width: `90%` of the content column on mobile (a peek of the next card), `47%` from 640px (two cards and an edge of the third). Gap `1.25rem`. The track bleeds to the right screen edge by `--section-gutter`, so the peek is not cut off.
 - Items stretch to equal heights; the meta row stays at the bottom of the card.
-- Under the track a segmented 1px line, one segment per item: `--line`, the active one `--foreground` (`180ms` colour transition, none with reduced motion). Decorative (`aria-hidden`).
+- Under the track a segmented 1px line, one segment per item: `--line`, the active one `--foreground` (`180ms` colour transition, none with reduced motion). Decorative (`aria-hidden`), except with `counter`.
 - `until="desktop"` (default): a carousel below 1024px. `until="never"`: a carousel at every width (reviews, item width `100%`: one review per view; items share the tallest one's height, so a shorter review is centred vertically). From the breakpoint the section's own grid, passed as `className`, takes over.
 - The track is a focusable named region (`tabindex="0"`, `aria-label`), so arrow keys scroll it; a `ul` track keeps its list semantics.
 - Its styles live in the `components` cascade layer, so a section class on the track always overrides them. Set the section's grid only from the breakpoint up.

@@ -1,10 +1,15 @@
 import { footerNavigation } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
-import { CalendarDays, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsButton } from "./cookie-consent/cookie-settings-button";
-import { InstagramIcon, MessengerIcon, WhatsAppIcon } from "./icons";
+import {
+  BooksyIcon,
+  InstagramIcon,
+  MessengerIcon,
+  WhatsAppIcon,
+} from "./icons";
 
 import styles from "./site-footer.module.css";
 
@@ -23,8 +28,8 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <CalendarDays className="icon" />
-              Rezerwacja online
+              <BooksyIcon className="icon" />
+              Booksy
             </a>
             <a
               className={styles.footerItem}

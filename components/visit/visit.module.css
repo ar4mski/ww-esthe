@@ -10,6 +10,12 @@
   --step-gap: 1.875rem;
   gap: 1.125rem;
 
+  &:first-child .stepNumber {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: var(--surface);
+  }
+
   &:last-child {
     --step-gap: 0;
 
@@ -80,7 +86,16 @@
 }
 
 .visitAction {
-  display: none;
+  margin: 2rem 0 0;
+
+  /* Under the list on phones and tablets; .text-link centres itself. */
+  & > :global(.text-link) {
+    margin: 0;
+
+    @media (min-width: 1024px) {
+      margin-inline: auto;
+    }
+  }
 }
 
 @media (min-width: 1024px) {
@@ -101,12 +116,6 @@
     grid-template-rows: subgrid;
     justify-items: center;
     text-align: center;
-  }
-
-  .visitStep:first-child .stepNumber {
-    background: var(--brown);
-    border-color: var(--brown);
-    color: var(--surface);
   }
 
   .stepMarker {
@@ -132,8 +141,6 @@
   }
 
   .visitAction {
-    display: block;
-    margin: 2.5rem 0 0;
-    text-align: center;
+    margin-top: 2.5rem;
   }
 }

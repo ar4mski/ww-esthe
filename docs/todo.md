@@ -56,6 +56,7 @@ Everything still open before and right after the production launch. Remove an it
   - Vercel **Production only**: `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID`; redeploy.
   - On launch day: bump `legalLastUpdated` in `data/legal-content.ts`, have a lawyer check the privacy policy and terms wording, add `https://warylakesthe.pl` to the Business Profile.
 - [ ] **Home page end:** the home page ends with the blog section and the footer, with the booking band mid-page. Compare `booking_click` from `booking-cta` and `footer` in GA; move or repeat the band only if few bookings come from the end of the page.
+- [ ] **Booking button in the header** (review 3, F10, deferred by Adam on 11 Dec 2026): the header has no booking button; decide after launch, with the `booking_click` data, whether to add one.
 - [ ] **Search Console:** watch CTR and queries per page and adjust titles and descriptions.
 - [ ] **Blog:** add `updatedDate` on significant edits; consider an author box with qualifications (E-E-A-T for aesthetic medicine).
 

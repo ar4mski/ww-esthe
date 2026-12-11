@@ -113,6 +113,7 @@ export default async function Home() {
         <PageSection
           id="homepage-blog"
           title="Wiedza o pięknie"
+          description="Piszę o tym, o co najczęściej pytacie mnie w gabinecie: jak się przygotować, czego się spodziewać i jak dbać o efekt."
           action={
             <Link className={`text-link ${styles.desktopLink}`} href="/blog">
               Wszystkie artykuły

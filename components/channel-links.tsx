@@ -1,6 +1,9 @@
-import { CalendarDays } from "lucide-react";
-
-import { InstagramIcon, MessengerIcon, WhatsAppIcon } from "@/components/icons";
+import {
+  BooksyIcon,
+  InstagramIcon,
+  MessengerIcon,
+  WhatsAppIcon,
+} from "@/components/icons";
 import { siteConfig } from "@/data/site-config";
 
 import styles from "./channel-links.module.css";
@@ -47,7 +50,7 @@ export const BookingLink = () => (
     rel="noopener noreferrer"
     aria-label="Zarezerwuj wizytę w Booksy"
   >
-    <CalendarDays className="icon" />
+    <BooksyIcon className="icon" />
     Booksy
   </a>
 );
