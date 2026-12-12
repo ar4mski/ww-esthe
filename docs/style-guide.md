@@ -175,7 +175,7 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 - Every button group (a pair, or a button with a `.button-link`) is wrapped in `.button-group` (`globals.css`), primary first: a full-width column with centred labels on mobile, a row from 640px. Add `.button-group-center` to centre the row (`BookingCta`). The module only adds context (`margin-top`, `grid-area`). The same gap on every page; don't add a wider column gap.
 - External links (`target="_blank"`) always use `rel="noopener noreferrer"`.
 - The full list of channels (Instagram, WhatsApp, Messenger, phone, e-mail) appears only as links with icons: `ChannelLinks` on `/kontakt` and in the footer. The FAQ contact block (below the questions on mobile and tablet, left column on desktop) pairs a vertical `ChannelLinks` ("Zapytaj") with a `BookingLink` to Booksy ("Zarezerwuj").
-- Touch targets: at least `2.75rem` (44px) high.
+- Touch targets: at least `2.75rem` (44px) high. For a text link, reach it with vertical padding `calc((2.75rem - 1lh) / 2)` and take the extra space out of the container (header nav and mobile menu links: no list gap, menu panel padding `0.75rem` on top and bottom), so the layout doesn't loosen. Footer links are still below it (open decision in `docs/todo.md`).
 
 **CTA icons**: the icon names the place the link opens, not the action.
 
@@ -212,7 +212,7 @@ Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--bei
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem` ("Organizator · Rok"). Blog `PostMeta` (date and reading time only) marks each item with a decorative `1rem` icon (`CalendarDays`, `Clock`) instead of the dot. The article author is shown at the end of the post, in the article footer ("Tekst: …").
 
 ### Cards
-No box, border or background: an image on top, text below, aligned to the image edge. The one exception is the carousel end card (see Carousel below).
+No box, border or background: an image on top, text below, aligned to the image edge, `1.25rem` from the image in every card (`TreatmentCard` grid variant, `BlogCard`). The one exception is the carousel end card (see Carousel below).
 - **`/zabiegi` grid**: the promoted treatments first under the label "Najczęściej wybierane" (an `.eyebrow`; the list is `featuredTreatmentSlugs` in `data/treatments.ts`), a column-wide `--line` hairline, then the other treatments under the label "Poznaj też" (an inviting label, not "Pozostałe zabiegi", which would make them sound like leftovers). Both labels sit `1.25rem` above their grid. All cards are the same plain grid cards (the label and the order set the featured group apart, no frame or fill), in the same grid (1 column; 3 columns from 640px, column gap `1.25rem`, `1.5rem` from 1024px; between card rows `2.5rem`, `3rem` from 1024px). At 640–1023px the card titles are hyphenated (`hyphens: auto`), because a long word ("Radiofrekwencja") is wider than a third of a small tablet.
 - Image: fixed aspect ratio, `object-fit: cover`, hover zoom inside an `overflow: hidden` wrapper.
 - Then a small uppercase category label in `--beige`, the title (`h3` or `--heading-card-size`), 2–3 lines of `--muted` text, and a meta row pinned to the bottom (`margin-top: auto`) with a top hairline.

@@ -79,6 +79,7 @@ a.row {
 
   .row {
     flex: 1;
+    gap: 1.25rem;
     grid-template-rows: auto 1fr;
   }
 
@@ -160,7 +161,7 @@ a.row {
     }
 
     .imageWrap {
-      margin-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
     }
 
     .copy {

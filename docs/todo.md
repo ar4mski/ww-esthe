@@ -33,14 +33,11 @@ Everything still open before and right after the production launch. Remove an it
 From [the spacing audit](design/spacing-audit/REPORT.md) (11 Dec 2026); IDs refer to its findings table.
 
 - [ ] **Decisions first** (each has a recommendation in the report):
-  - S5 card image → text: 1.25rem in `TreatmentCard` as in `BlogCard`.
   - S14 `/o-mnie` hero desktop padding: 3.5rem, or a guide line for the tighter hero.
   - S16 legal pages: h1 inside `.section-heading`; `p + p` 1rem or a documented 0.75rem.
   - S21 footer touch targets: raise to 44px or document the exception.
   - S22 card grid gaps (PostGrid's 1.5 / 2rem everywhere) and S23 text → button group (2rem).
   - Treatment description on phones: voucher rule on its h2, or "no rule, it continues the hero" in the guide.
-- [ ] **CSS bugs:** S18 `CarouselMoreCard minimal` line width (specificity), S11 dead `GoogleReviews` declarations, S19 `row-gap: 0` on the `BlogCard` subgrid, S17 phone hero facts row (40 below instead of 24).
-- [ ] **Touch targets without visible change (S21):** mobile menu links `min-height: 2.75rem` with list gap 0; desktop nav vertical padding up to 44px.
 - [ ] **Same role, one value:** S9 Visit heading → steps (36 below 1024), S10 h2 → paragraph overrides (20 → 16).
 - [ ] **No visual change:** S12 literal gutters → `var(--section-gutter)`, S13 `AddressSection` → `.section-shell`, S20 dead CSS (separate commit), S24 off-scale values (round where it moves ≤2px).
 - [ ] **Guide updates:** `AboutMe wide` 6.5rem from 1024 (S15), drop the reviews hairline mention, FAQ answer indent.

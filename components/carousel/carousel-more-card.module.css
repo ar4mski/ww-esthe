@@ -122,8 +122,9 @@ a.card {
   }
 }
 
-/* Blog: no surface, a hairline frame. */
-.minimal {
+/* Blog: no surface, a hairline frame. `a.minimal` so its line widths win
+   over the defaults on `a.card`. */
+a.minimal {
   --line-width: 3rem;
   --line-hover-width: 4.5rem;
   border: 1px solid var(--line);

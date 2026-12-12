@@ -22,11 +22,13 @@ a.card {
   }
 
   /* One parent grid row per child (5), so titles, descriptions and meta lines
-     of neighbouring cards start at the same height. */
+     of neighbouring cards start at the same height. Subgrids inherit the
+     parent's row gap, hence row-gap: 0. */
   @media (min-width: 640px) {
     display: grid;
     grid-row: span 5;
     grid-template-rows: subgrid;
+    row-gap: 0;
   }
 }
 
