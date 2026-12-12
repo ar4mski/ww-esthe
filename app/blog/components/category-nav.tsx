@@ -14,7 +14,7 @@ export const CategoryNav = ({
   categories,
   activeCategory,
 }: CategoryNavProps) => (
-  <nav className={styles.nav} aria-label="Kategorie bloga">
+  <nav aria-label="Kategorie bloga">
     <CategoryNavList>
       <li>
         <Link

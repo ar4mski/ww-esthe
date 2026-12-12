@@ -1,16 +1,5 @@
-.nav {
-  margin-bottom: 2.5rem;
-}
-
-/* Filters belong to the page heading, so they sit closer than the default
-   heading spacing. */
-:global(.section-heading):has(+ .nav) {
-  margin-bottom: 1.5rem;
-}
-
 .list {
   list-style: none;
-  margin-block: -0.125rem;
   padding-left: 0;
 }
 
@@ -18,6 +7,6 @@
 .link {
   color: var(--muted);
   display: block;
-  padding: 0.625rem 0;
+  padding: var(--filter-item-padding) 0;
   transition: color 180ms ease;
 }

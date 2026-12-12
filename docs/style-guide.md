@@ -100,7 +100,7 @@ Every section uses the global classes; don't recreate them in modules.
 
 | Class | What it does |
 | --- | --- |
-| `.section-shell` | Content column `max-width: var(--content-max-width)` (1180px), centred. Padding `2.5rem var(--section-gutter)`, `3.5rem` top and bottom from 1024px. Top padding `1rem` when the section starts with breadcrumbs. |
+| `.section-shell` | Content column `max-width: var(--content-max-width)` (1180px), centred. Padding `2.5rem var(--section-gutter)`, `3.5rem` top and bottom from 1024px. Top padding `1rem` below 640px when the section starts with breadcrumbs. |
 | `.section-tinted` | Full-width `--section-tint` band; content stays aligned to the content column. Combine with `.section-shell`. |
 | `.section-surface` | Full-width white (`--surface`) band, same column logic as `.section-tinted`, no colour overrides (every text and line colour has more contrast on white). Sets `--section-background` for children that mask a line with the band colour (the `Visit` circles: `var(--section-background, var(--background))`). One per page, for a process or steps section (home "Twoja wizyta krok po kroku", treatment "Przed zabiegiem"); the tinted band stays for the booking prompt and FAQ. |
 
@@ -199,11 +199,11 @@ A quiet prompt under a long list, treatment pages only for now (under the contra
 Optional eyebrow (`.eyebrow`) → `h2` → optional description `p`; with no eyebrow the heading carries the voucher rule (§3). Left-aligned. Centred only in `BookingCta` and the desktop `/cennik` intro.
 
 ### Filters and category lists
-Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--beige` and underlined (`aria-pressed` / `aria-current` / `aria-selected`), no pills or backgrounds. Each item is at least `2.75rem` tall through its vertical padding; the row's negative `margin-block` offsets that, so the text sits where a shorter item would.
+Text items in one row (`gap: 1.25rem`), `--muted` at rest, the active one `--beige` and underlined (`aria-pressed` / `aria-current` / `aria-selected`), no pills or backgrounds. Each item is `2.75rem` tall through its vertical padding (`padding-block: var(--filter-item-padding)`, `0.625rem`). The spacing lives in `.filter-row` itself (`margin-block: -0.125rem 1.5rem`), and the heading or `.section-heading` directly above a row (or above a `nav` holding it) gets `margin-bottom: 1.5rem`, because the filters belong to it. Result on every filter: about `33px` from the heading text to the filter text and `36px` from the filter text to the content.
 - One pattern, the global `.filter-row` (`app/globals.css`, `@layer components`) driven by `useFilterRow` (`hooks/use-filter-row.ts`), for button filters (`CategoryFilter`, `components/category-filter.tsx`: home "Moje prace", `/galeria`) and link lists (the blog category nav).
 - Below 1024px: one line that never wraps and scrolls sideways (native scroll, no snap, no arrows, hidden scrollbar). It bleeds to the right screen edge by `--section-gutter`, like `Carousel`. A side with hidden items fades out over `3rem` (`mask-image`); no fade when everything fits or at the scrolled end. On load the active item is scrolled fully into view (without moving the page). Focus ring inside the item (`--focus-offset: -2px`).
 - From 1024px: a plain row inside the column that may wrap.
-- Never wrap into several lines below 1024px and never hide items behind "Więcej...". In a module, add only spacing (`margin-block`, `margin-bottom`), never `margin`/`padding` shorthands that would reset the row's right bleed.
+- Never wrap into several lines below 1024px and never hide items behind "Więcej...". Don't add spacing to a row in a module; if one ever needs it, use only `margin-block` / `margin-bottom`, never `margin`/`padding` shorthands that would reset the row's right bleed.
 
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Used for values, trainings on `/o-mnie` (rows on tablet and the "Pozostałe szkolenia" list), price rows.

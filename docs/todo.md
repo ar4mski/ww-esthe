@@ -33,8 +33,6 @@ Everything still open before and right after the production launch. Remove an it
 From [the spacing audit](design/spacing-audit/REPORT.md) (11 Dec 2026); IDs refer to its findings table.
 
 - [ ] **Decisions first** (each has a recommendation in the report):
-  - S2 breadcrumb top padding: 1rem below 640px only, 2.5 / 3.5rem from 640 / 1024; then drop the article override, fix the `globals.css` comment and the guide's table row.
-  - S3 filter row: filter → content ≈34 on both filters; heading → filter ≈33 everywhere, ideally by moving the item metrics into `.filter-row`.
   - S5 card image → text: 1.25rem in `TreatmentCard` as in `BlogCard`.
   - S14 `/o-mnie` hero desktop padding: 3.5rem, or a guide line for the tighter hero.
   - S16 legal pages: h1 inside `.section-heading`; `p + p` 1rem or a documented 0.75rem.

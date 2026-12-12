@@ -111,12 +111,19 @@ a {
     padding-block: 3.5rem;
   }
 
-  /* Sections opening with breadcrumbs sit closer to the header on mobile.
+  /* Sections opening with breadcrumbs sit closer to the header on phones only.
      Lives here, not in breadcrumbs.module.css, because :where() keeps the
-     specificity of .section-shell, so it relies on source order: the tablet
-     rule below and page-level overrides still win. */
+     specificity of .section-shell, so page-level overrides still win. */
   &:where(:has([data-breadcrumbs])) {
     padding-top: 1rem;
+
+    @media (min-width: 640px) {
+      padding-top: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      padding-top: 3.5rem;
+    }
   }
 
   /* Mobile: lets .section-heading-row move its action below the content. */
@@ -432,15 +439,25 @@ p {
   }
 }
 
+/* Filters belong to the heading above them, so they sit closer than the
+   default heading spacing. */
+:is(.section-heading, h2):has(+ .filter-row, + nav > .filter-row) {
+  margin-bottom: 1.5rem;
+}
+
 /* One line of filters that scrolls sideways on narrow screens (gallery filters,
    blog categories). The fade appears only on a side with hidden items; the
    side is set by useFilterRow. Positioned so its items' offsetLeft is measured
-   from the row. In the components layer, so modules can add spacing. */
+   from the row. Items take padding-block: var(--filter-item-padding) to reach
+   the touch target height; the negative top margin offsets part of it. In the
+   components layer, so modules can add spacing. */
 @layer components {
   .filter-row {
+    --filter-item-padding: 0.625rem;
     --focus-offset: -2px;
     display: flex;
     gap: 0.25rem 1.25rem;
+    margin-block: -0.125rem 1.5rem;
     margin-right: calc(-1 * var(--section-gutter));
     overflow-x: auto;
     overscroll-behavior-x: contain;
