@@ -86,7 +86,6 @@ a.row {
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    padding: 0 0.25rem;
 
     h2 {
       font-size: var(--heading-card-size);

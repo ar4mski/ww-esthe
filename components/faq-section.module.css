@@ -27,12 +27,26 @@
 
 /* Hairlines only between questions, none above the first or below the last. */
 .faqList {
+  > :first-child {
+    padding-top: 0;
+  }
+
   > :last-child {
     border-bottom: 0;
   }
 
+  /* Side by side, the first question's top padding aligns it with the h2 and
+     the last one ends the section at the shell padding. */
   @media (min-width: 1024px) {
     grid-area: faq;
+
+    > :first-child {
+      padding-top: 1.15rem;
+    }
+
+    > :last-child {
+      padding-bottom: 0;
+    }
   }
 }
 
@@ -67,6 +81,9 @@
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   margin-top: 1.5rem;
   padding-top: 1.5rem;
+  /* The last link's touch target reaches below its text; the section ends
+     at the text, like the others. */
+  margin-bottom: calc((1lh - 2.75rem) / 2);
 
   h4 {
     font-weight: 400;

@@ -28,6 +28,27 @@ Everything still open before and right after the production launch. Remove an it
 - [ ] **"Najczęściej wybierane" and "Poznaj też" on `/zabiegi`** (owner): approve the labels above the featured and the other treatments (new copy from the redesign, `app/zabiegi/page.tsx`) and the choice of the three featured treatments (`featuredTreatmentSlugs` in `data/treatments.ts`).
 - [ ] **Google map on `/kontakt` without consent** (owner/lawyer): the map now loads with the page for everyone (owner decision, 10 Dec 2026), so Google gets the IP and may set cookies before any consent. Check the new privacy policy paragraph ("Na stronie Kontakt pokazujemy osadzoną mapę Google Maps…", `data/legal-content.ts`), its basis (legitimate interest, art. 6 ust. 1 lit. f RODO) and whether Google's cookies without consent are acceptable under the Polish telecom law; also whether the terms section "Treści z Google Maps" (it names only the reviews section) should mention the map.
 
+## Spacing audit follow-ups
+
+From [the spacing audit](design/spacing-audit/REPORT.md) (11 Dec 2026); IDs refer to its findings table.
+
+- [ ] **Decisions first** (each has a recommendation in the report):
+  - S2 breadcrumb top padding: 1rem below 640px only, 2.5 / 3.5rem from 640 / 1024; then drop the article override, fix the `globals.css` comment and the guide's table row.
+  - S3 filter row: filter → content ≈34 on both filters; heading → filter ≈33 everywhere, ideally by moving the item metrics into `.filter-row`.
+  - S5 card image → text: 1.25rem in `TreatmentCard` as in `BlogCard`.
+  - S14 `/o-mnie` hero desktop padding: 3.5rem, or a guide line for the tighter hero.
+  - S16 legal pages: h1 inside `.section-heading`; `p + p` 1rem or a documented 0.75rem.
+  - S21 footer touch targets: raise to 44px or document the exception.
+  - S22 card grid gaps (PostGrid's 1.5 / 2rem everywhere) and S23 text → button group (2rem).
+  - Treatment description on phones: voucher rule on its h2, or "no rule, it continues the hero" in the guide.
+- [ ] **CSS bugs:** S18 `CarouselMoreCard minimal` line width (specificity), S11 dead `GoogleReviews` declarations, S19 `row-gap: 0` on the `BlogCard` subgrid, S17 phone hero facts row (40 below instead of 24).
+- [ ] **Touch targets without visible change (S21):** mobile menu links `min-height: 2.75rem` with list gap 0; desktop nav vertical padding up to 44px.
+- [ ] **Same role, one value:** S9 Visit heading → steps (36 below 1024), S10 h2 → paragraph overrides (20 → 16).
+- [ ] **No visual change:** S12 literal gutters → `var(--section-gutter)`, S13 `AddressSection` → `.section-shell`, S20 dead CSS (separate commit), S24 off-scale values (round where it moves ≤2px).
+- [ ] **Guide updates:** `AboutMe wide` 6.5rem from 1024 (S15), drop the reviews hairline mention, FAQ answer indent.
+- [ ] **S25** `/galeria` doubled separator (hairline + voucher rule): even out or drop the hairline.
+- [ ] **Treatment hero at 640px:** the button group wraps into two ragged buttons and the breadcrumbs wrap; check and fix.
+
 ## Checks needing a real device
 
 - [ ] **Home page on Windows (scrollbar that takes up width):** the "Moje prace" photos and the About photo break out with `100vw`; check there is no horizontal scrollbar (macOS overlay scrollbars hide the problem).

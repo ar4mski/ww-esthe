@@ -3,6 +3,20 @@
   overflow: hidden;
 }
 
+/* From 640px the monogram leaves the flow and the band opens with the rule,
+   2rem below the shell padding (.cta), so the section above gets the same
+   2rem to keep the space symmetric around the band edge. */
+:global(.section-shell):has(+ .band),
+:global(article):has(+ .band) > :global(.section-shell):last-child {
+  @media (min-width: 640px) {
+    padding-bottom: calc(2.5rem + 2rem);
+  }
+
+  @media (min-width: 1024px) {
+    padding-bottom: calc(3.5rem + 2rem);
+  }
+}
+
 .monogram {
   display: block;
   margin: 0 auto 1.5rem;
