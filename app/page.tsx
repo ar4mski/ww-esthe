@@ -17,7 +17,7 @@ import {
   getWebSiteJsonLd,
 } from "@/data/structured-data";
 import { treatments } from "@/data/treatments";
-import homeDesktopCutout from "@/public/images/heroes/home/desktop-cutout.webp";
+import homeDesktopVideoPoster from "@/public/images/heroes/home/desktop-video-poster.jpg";
 import homeVideoPoster from "@/public/images/heroes/home/video-poster.jpg";
 
 import { AboutMe } from "@/components/about-me";
@@ -44,9 +44,11 @@ export default async function Home() {
         eyebrow="Estetyka, która zaczyna się od Ciebie"
         title="Naturalne piękno w dobrych rękach."
         description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
-        video="/video/hero-home.mp4"
+        video="/video/hero-home-720.mp4"
+        videoLarge="/video/hero-home-1080.mp4"
+        desktopVideo="/video/hero-home-desktop.mp4"
         videoPoster={homeVideoPoster}
-        desktopCutout={homeDesktopCutout}
+        desktopVideoPoster={homeDesktopVideoPoster}
         actions={
           <>
             <BookingButton />

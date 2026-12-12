@@ -16,8 +16,7 @@ Everything still open before and right after the production launch. Remove an it
 - [ ] **Visit step 1 text** (`data/visit-steps.ts`): the shorter „Rozmawiamy o Twoich oczekiwaniach. Konsultacja trwa 15–30 minut i jest częścią każdej wizyty.” (shown at every width) needs the owner's approval.
 - [ ] **Treatment page group copy** (`treatmentPageContent` in `data/treatments.ts`, same on every treatment): the headings "Przed zabiegiem" / „Jak się przygotować i kiedy zabieg nie jest dla Ciebie”, "Po zabiegu" / „Gojenie i pielęgnacja” and the note „Nie wiesz, czy coś Cię dotyczy?” / „Zapytaj przed wizytą – omówimy to spokojnie na konsultacji.”
 - [ ] **Time to the final effect** (`finalEffectTime` in `data/treatments.ts`, short form such as "4-5 tyg."): filled only for lip modelling; the owner provides it for the other treatments (until then their "Po zabiegu" numbers row shows two items).
-- [ ] **New home hero footage** (today's `/video/hero-home.mp4` is a placeholder): replace the file and `public/images/heroes/home/video-poster.jpg` (its first frame, or a calm still from the same shoot; the loop should have no visible jump), run `npm run optimize-images`, tune `object-position` (`center 38%` on `.media` in `app/components/home-hero.module.css`) and re-check text contrast on the lightest frames.
-- [ ] **Horizontal home hero footage for wide screens:** until it exists, landscape screens from 1024px show a CSS background with the cut-out figure (`desktop-cutout.webp`) instead of the vertical video. When it arrives, give `HomeHero` a `desktopVideo` played on `PHOTO_MEDIA` with its own poster, and remove the CSS background, the figure and the wide-screen shade (or keep the figure as a still for reduced motion). Also replace the vertical video with 1080×1920 (an upright iPad shows today's 720p softly).
+- [ ] **Home hero video, after deploy:** re-check text contrast on the lightest frames of both edits (phone and 1440 × 900), and confirm the consent of the client shown in the close-ups.
 
 - [ ] **"Moje prace" on the home page, 4 more photos** (`homeShowcaseItems` in `components/gallery-grid/gallery-items.ts`): the owner picks them; for now brows 09 and 10, lip modelling 02 and permanent lips 03.
 
@@ -36,7 +35,7 @@ Everything still open before and right after the production launch. Remove an it
 - [ ] **`/kontakt` map on a phone:** the live map fills the width under the header; check on iPhone Safari and Android Chrome that a swipe over it still scrolls the page (Google's embed asks for two fingers) and that the card below gives enough room to scroll past it.
 - [ ] **Full-screen home hero on iPhone Safari** (device or simulator): no jump when the address bar collapses (`100svh`), the header over the video and the switch to the light header while scrolling.
 - [ ] **Lighthouse mobile on `/`:** the LCP element is still the video poster and not slower than before the full-screen hero.
-- [ ] **Lighthouse desktop on `/`:** the LCP element is the cut-out figure and not slower than the old poster.
+- [ ] **Lighthouse desktop on `/`:** the LCP element is the horizontal video's poster and not slower than the old poster.
 
 ## Launch day (Vercel)
 

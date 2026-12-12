@@ -2,27 +2,31 @@ import { getImageProps, type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { preload } from "react-dom";
 
-import { BackgroundVideo } from "@/components/background-video";
-
+import { HeroVideo, type HeroVideoSource } from "./hero-video";
 import styles from "./home-hero.module.css";
 
 interface HomeHeroProps {
   title: string;
+  // Vertical footage: phones, portrait tablets and narrow windows.
   video: string;
-  // Shown until the video plays, and instead of it with reduced motion.
+  // The same file at 1080 × 1920 for portrait tablets; phones keep `video`.
+  videoLarge: string;
+  // Horizontal footage: landscape screens from 1024px.
+  desktopVideo: string;
+  // First frames of the two edits: shown until the video plays, and instead
+  // of it with reduced motion.
   videoPoster: StaticImageData;
-  // Temporary, on wide landscape screens until horizontal footage exists.
-  desktopCutout: StaticImageData;
+  desktopVideoPoster: StaticImageData;
   eyebrow?: string;
   description?: string;
   actions?: ReactNode;
 }
 
-// The CSS module repeats PHOTO_MEDIA; keep them in sync.
-const PHOTO_MEDIA = "(orientation: landscape) and (min-width: 1024px)";
+// The CSS module repeats DESKTOP_MEDIA; keep them in sync.
+const DESKTOP_MEDIA = "(orientation: landscape) and (min-width: 1024px)";
 const VIDEO_MEDIA = "(orientation: portrait), (max-width: 1023px)";
+const PHONE_MEDIA = "(max-width: 639px)";
 const POSTER_SIZES = "100vw";
-const CUTOUT_SIZES = "89vh";
 // Keeps the other screen's image from downloading.
 const TRANSPARENT_PIXEL =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -30,51 +34,52 @@ const TRANSPARENT_PIXEL =
 export const HomeHero = ({
   title,
   video,
+  videoLarge,
+  desktopVideo,
   videoPoster,
-  desktopCutout,
+  desktopVideoPoster,
   eyebrow,
   description,
   actions,
 }: HomeHeroProps) => {
-  const { props: posterProps } = getImageProps({
-    alt: "",
-    src: videoPoster,
-    fill: true,
-    sizes: POSTER_SIZES,
-    loading: "eager",
-    fetchPriority: "high",
-    className: styles.media,
-  });
-  const { props: cutoutProps } = getImageProps({
-    alt: "",
-    src: desktopCutout,
-    sizes: CUTOUT_SIZES,
-    loading: "eager",
-    fetchPriority: "high",
-    className: styles.cutout,
-  });
+  const posters = [
+    { image: videoPoster, media: VIDEO_MEDIA, other: DESKTOP_MEDIA },
+    { image: desktopVideoPoster, media: DESKTOP_MEDIA, other: VIDEO_MEDIA },
+  ].map(({ image, media, other }) => {
+    const { props } = getImageProps({
+      alt: "",
+      src: image,
+      fill: true,
+      sizes: POSTER_SIZES,
+      loading: "eager",
+      fetchPriority: "high",
+      className: styles.media,
+    });
 
-  // One preload per screen, so each downloads only the image it shows.
-  preload(posterProps.src, {
-    as: "image",
-    imageSrcSet: posterProps.srcSet,
-    imageSizes: POSTER_SIZES,
-    media: VIDEO_MEDIA,
-    fetchPriority: "high",
-  });
-  preload(cutoutProps.src, {
-    as: "image",
-    imageSrcSet: cutoutProps.srcSet,
-    imageSizes: CUTOUT_SIZES,
-    media: PHOTO_MEDIA,
-    fetchPriority: "high",
+    // One preload per screen, so each downloads only the image it shows.
+    preload(props.src, {
+      as: "image",
+      imageSrcSet: props.srcSet,
+      imageSizes: POSTER_SIZES,
+      media,
+      fetchPriority: "high",
+    });
+
+    return { props, other };
   });
 
   // getImageProps can't take `placeholder`, so CSS draws the blur behind the
   // opaque image, which covers it once loaded.
   const blurStyle: CSSProperties & Record<`--${string}`, string> = {
     "--hero-blur": `url("${videoPoster.blurDataURL}")`,
+    "--hero-blur-desktop": `url("${desktopVideoPoster.blurDataURL}")`,
   };
+  // The first matching source plays.
+  const videoSources: HeroVideoSource[] = [
+    { src: video, media: PHONE_MEDIA },
+    { src: videoLarge, media: VIDEO_MEDIA },
+    { src: desktopVideo, media: DESKTOP_MEDIA },
+  ];
 
   return (
     <section
@@ -84,19 +89,12 @@ export const HomeHero = ({
       aria-labelledby="hero-title"
     >
       <div className={styles.visual} style={blurStyle}>
-        <picture>
-          <source media={PHOTO_MEDIA} srcSet={TRANSPARENT_PIXEL} />
-          <img {...posterProps} alt="" />
-        </picture>
-        <picture>
-          <source media={VIDEO_MEDIA} srcSet={TRANSPARENT_PIXEL} />
-          <img {...cutoutProps} alt="" />
-        </picture>
-        <BackgroundVideo
-          className={styles.media}
-          src={video}
-          media={VIDEO_MEDIA}
-        />
+        {posters.map(({ props, other }) => (
+          <picture key={props.src}>
+            <source media={other} srcSet={TRANSPARENT_PIXEL} />
+            <img {...props} alt="" />
+          </picture>
+        ))}
       </div>
       <div className={styles.overlay} aria-hidden="true" />
 
@@ -112,6 +110,13 @@ export const HomeHero = ({
         </div>
       </div>
       <span className={styles.scrollCue} aria-hidden="true" />
+      {/* After the copy, so the pause button follows the booking button in
+          the tab order; z-index puts the video under the shades. */}
+      <HeroVideo
+        sources={videoSources}
+        className={styles.media}
+        toggleClassName={styles.videoToggle}
+      />
     </section>
   );
 };
