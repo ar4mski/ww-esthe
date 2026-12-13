@@ -3,6 +3,7 @@
 The single source of truth for how the site looks. Read it before designing a mockup or changing any UI. It describes the design system **as it is implemented** in `app/globals.css` and the CSS Modules; when this file and the code disagree, the code wins and this file must be updated in the same change.
 
 - Code rules (architecture, TypeScript, accessibility, SEO, validation) live in [CLAUDE.md](../CLAUDE.md). This file covers only the visual layer and does not repeat them.
+- Brand, voice and the rules for writing copy live in [brand-and-tone.md](brand-and-tone.md).
 - Every value below is a **token or a class to reuse**, not a number to copy. If a design needs something that is not here, pick the nearest existing value; add a new token only when nothing fits, and add it to this file in the same change.
 
 ## 1. Character

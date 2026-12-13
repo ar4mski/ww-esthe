@@ -38,6 +38,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 - Services, FAQs, testimonials, process steps, navigation, gallery items etc. belong in `data/`, not duplicated in components.
 - Components render data. When adding items to an existing collection, follow its existing structure.
+- **Before writing or editing any site copy or blog post, read [docs/brand-and-tone.md](docs/brand-and-tone.md)**: who the studio is, the voice, and the rules for medical and treatment content.
 
 ## TypeScript
 

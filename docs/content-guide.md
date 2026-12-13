@@ -1,6 +1,6 @@
 # Adding content
 
-Instructions for adding a new treatment and a blog post. The remaining data (contact, FAQ, gallery) is described in the [README](../README.md#editing-content).
+Instructions for adding a new treatment and a blog post. The remaining data (contact, FAQ, gallery) is described in the [README](../README.md#editing-content). For voice and the rules on medical content, see [brand and tone](brand-and-tone.md).
 
 ## New treatment
 
