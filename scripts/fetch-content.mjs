@@ -10,9 +10,9 @@ const POSTS_DIRECTORY = path.join(process.cwd(), "content", "blog");
 const IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "blog");
 const OG_IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "og", "blog");
 const CONTENT_SUBDIRECTORY = "blog";
-// Each post is a folder: blog/<slug>/index.mdx plus its images. og.jpg is the 1200×630
+// Each post is a folder: blog/<slug>/article.mdx plus its images. og.jpg is the 1200×630
 // Open Graph crop; getOgImage looks for it under /images/og/.
-const POST_FILE_NAME = "index.mdx";
+const POST_FILE_NAME = "article.mdx";
 const OG_IMAGE_NAME = "og.jpg";
 const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
 
@@ -24,8 +24,8 @@ const ref = process.env.CONTENT_REF ?? "master";
 const token = process.env.CONTENT_TOKEN;
 const isCI = Boolean(process.env.CI) && process.env.CI !== "false";
 
-// Paths below are relative to the blog/ folder: "<slug>/index.mdx" or "<slug>/<image>".
-const isPostFile = (file) => /^[^/]+\/index\.mdx$/.test(file);
+// Paths below are relative to the blog/ folder: "<slug>/article.mdx" or "<slug>/<image>".
+const isPostFile = (file) => file.endsWith(`/${POST_FILE_NAME}`) && file.split("/").length === 2;
 const isImageFile = (file) => /^[^/]+\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(file);
 
 const listLocalFiles = async () => {
