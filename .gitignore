@@ -37,8 +37,10 @@ yarn-error.log*
 # vercel
 .vercel
 
-# blog posts, fetched from the private ww-esthe-content repo (npm run content:pull)
+# blog posts and their images, fetched from the private ww-esthe-content repo (npm run content:pull)
 /content/blog/
+/public/images/blog/
+/public/images/og/blog/
 
 # typescript
 *.tsbuildinfo
