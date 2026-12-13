@@ -1,12 +1,18 @@
-// Fills content/blog/ with posts from the private ww-esthe-content repository.
+// Fills content/blog/ with posts from the private ww-esthe-content repository, and
+// public/images/blog/ + public/images/og/blog/ with the images of published posts.
 // Source: a local clone (CONTENT_LOCAL_DIR, default ../ww-esthe-content) if it exists,
-// otherwise the GitHub contents API with a read-only CONTENT_TOKEN.
+// otherwise the GitHub API with a read-only CONTENT_TOKEN.
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const OUTPUT_DIRECTORY = path.join(process.cwd(), "content", "blog");
+const POSTS_DIRECTORY = path.join(process.cwd(), "content", "blog");
+const IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "blog");
+const OG_IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "og", "blog");
 const CONTENT_SUBDIRECTORY = "blog";
+// blog/<slug>/og.jpg is the post's 1200×630 Open Graph crop; getOgImage looks for it under /images/og/.
+const OG_IMAGE_NAME = "og.jpg";
+const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
 
 const localDirectory = path.resolve(
   process.env.CONTENT_LOCAL_DIR ?? path.join("..", "ww-esthe-content"),
@@ -16,19 +22,22 @@ const ref = process.env.CONTENT_REF ?? "master";
 const token = process.env.CONTENT_TOKEN;
 const isCI = Boolean(process.env.CI) && process.env.CI !== "false";
 
-const isPostFile = (name) => name.endsWith(".mdx") && path.basename(name) === name;
+// Paths below are relative to the blog/ folder: "<slug>.mdx" or "<slug>/<image>".
+const isPostFile = (file) => file.endsWith(".mdx") && !file.includes("/");
+const isImageFile = (file) => /^[^/]+\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(file);
 
-const readLocalPosts = async () => {
+const listLocalFiles = async () => {
   const directory = path.join(localDirectory, CONTENT_SUBDIRECTORY);
-  const files = (await readdir(directory)).filter(isPostFile);
+  const entries = await readdir(directory, { recursive: true, withFileTypes: true });
 
-  return Promise.all(
-    files.map(async (name) => ({
-      name,
-      source: await readFile(path.join(directory, name), "utf8"),
-    })),
-  );
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) =>
+      path.relative(directory, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"),
+    );
 };
+
+const readLocalFile = (file) => readFile(path.join(localDirectory, CONTENT_SUBDIRECTORY, file));
 
 const API_HINTS = {
   401: "CONTENT_TOKEN is invalid or expired.",
@@ -36,9 +45,8 @@ const API_HINTS = {
   404: `check CONTENT_REPO (${repo}), CONTENT_REF (${ref}) and that CONTENT_TOKEN can read that repository.`,
 };
 
-const fetchFromGitHub = async (contentPath, accept) => {
-  const url = `https://api.github.com/repos/${repo}/contents/${contentPath}?ref=${encodeURIComponent(ref)}`;
-  const response = await fetch(url, {
+const fetchFromGitHub = async (apiPath, accept) => {
+  const response = await fetch(`https://api.github.com/repos/${repo}/${apiPath}`, {
     headers: {
       Accept: accept,
       Authorization: `Bearer ${token}`,
@@ -49,54 +57,137 @@ const fetchFromGitHub = async (contentPath, accept) => {
 
   if (!response.ok) {
     const hint = API_HINTS[response.status] ?? "";
-    throw new Error(`GitHub API returned ${response.status} for ${contentPath}. ${hint}`);
+    throw new Error(`GitHub API returned ${response.status} for ${apiPath}. ${hint}`);
   }
 
   return response;
 };
 
-const readRemotePosts = async () => {
-  const listing = await (
-    await fetchFromGitHub(CONTENT_SUBDIRECTORY, "application/vnd.github+json")
+const listRemoteFiles = async () => {
+  const { tree, truncated } = await (
+    await fetchFromGitHub(
+      `git/trees/${encodeURIComponent(ref)}?recursive=1`,
+      "application/vnd.github+json",
+    )
   ).json();
-  const files = listing
-    .filter(({ type, name }) => type === "file" && isPostFile(name))
-    .map(({ name }) => name);
 
-  return Promise.all(
-    files.map(async (name) => ({
-      name,
-      source: await (
-        await fetchFromGitHub(
-          `${CONTENT_SUBDIRECTORY}/${encodeURIComponent(name)}`,
-          "application/vnd.github.raw+json",
-        )
-      ).text(),
-    })),
-  );
+  if (truncated) {
+    throw new Error(`GitHub API returned a truncated file list for ${repo}@${ref}.`);
+  }
+
+  const prefix = `${CONTENT_SUBDIRECTORY}/`;
+
+  return tree
+    .filter(({ type, path: file }) => type === "blob" && file.startsWith(prefix))
+    .map(({ path: file }) => file.slice(prefix.length));
 };
 
-// Everything is fetched before the old files are removed, so a failed fetch keeps the previous posts.
-const replacePosts = async (posts) => {
-  await rm(OUTPUT_DIRECTORY, { recursive: true, force: true });
-  await mkdir(OUTPUT_DIRECTORY, { recursive: true });
+const readRemoteFile = async (file) => {
+  const encodedPath = [CONTENT_SUBDIRECTORY, ...file.split("/")].map(encodeURIComponent).join("/");
+  const response = await fetchFromGitHub(
+    `contents/${encodedPath}?ref=${encodeURIComponent(ref)}`,
+    "application/vnd.github.raw+json",
+  );
+
+  return Buffer.from(await response.arrayBuffer());
+};
+
+// The same rule as getAllPosts in data/blog.ts: a post is published from its date on (Warsaw time).
+// Images of scheduled posts are not copied, so they are not served before the post goes live.
+const getTodayIsoDate = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: PUBLISHING_TIME_ZONE }).format(new Date());
+
+const readFrontMatterField = (source, field) =>
+  source
+    .match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1]
+    .match(new RegExp(`^${field}:\\s*["']?([^"'\\r\\n#]+?)["']?\\s*(?:#.*)?$`, "m"))?.[1];
+
+const loadContent = async ({ listFiles, readContentFile }) => {
+  const files = await listFiles();
+  const posts = await Promise.all(
+    files.filter(isPostFile).map(async (file) => ({
+      file,
+      slug: file.replace(/\.mdx$/, ""),
+      source: (await readContentFile(file)).toString("utf8"),
+    })),
+  );
+  const imageFiles = files.filter(isImageFile);
+
+  // A missing cover would only show up as a broken image, so it fails here instead.
+  const missingCovers = posts
+    .map(({ file, source }) => ({ file, cover: readFrontMatterField(source, "coverImage") }))
+    .filter(({ cover }) => cover?.startsWith("/images/blog/"))
+    .filter(({ cover }) => !imageFiles.includes(cover.replace(/^\/images\/blog\//, "")))
+    .map(({ file, cover }) => `${file} (${cover})`);
+
+  if (missingCovers.length > 0) {
+    throw new Error(
+      `Blog content: coverImage points to a file missing in ${CONTENT_SUBDIRECTORY}/: ${missingCovers.join(", ")}`,
+    );
+  }
+
+  const today = getTodayIsoDate();
+  const publishedSlugs = new Set(
+    posts
+      .filter(({ source }) => (readFrontMatterField(source, "date") ?? "9999") <= today)
+      .map(({ slug }) => slug),
+  );
+  const images = await Promise.all(
+    imageFiles
+      .filter((file) => publishedSlugs.has(file.split("/")[0]))
+      .map(async (file) => ({ file, data: await readContentFile(file) })),
+  );
+
+  return { posts, images };
+};
+
+const getImageOutputPath = (file) => {
+  const [slug, name] = file.split("/");
+
+  return name === OG_IMAGE_NAME
+    ? path.join(OG_IMAGES_DIRECTORY, slug, "cover.jpg")
+    : path.join(IMAGES_DIRECTORY, slug, name);
+};
+
+// Everything is fetched before the old files are removed, so a failed fetch keeps the previous content.
+const replaceContent = async ({ posts, images }) => {
   await Promise.all(
-    posts.map(({ name, source }) => writeFile(path.join(OUTPUT_DIRECTORY, name), source)),
+    [POSTS_DIRECTORY, IMAGES_DIRECTORY, OG_IMAGES_DIRECTORY].map((directory) =>
+      rm(directory, { recursive: true, force: true }),
+    ),
+  );
+  await mkdir(POSTS_DIRECTORY, { recursive: true });
+  await Promise.all(
+    posts.map(({ file, source }) => writeFile(path.join(POSTS_DIRECTORY, file), source)),
+  );
+  await Promise.all(
+    images.map(async ({ file, data }) => {
+      const outputPath = getImageOutputPath(file);
+      await mkdir(path.dirname(outputPath), { recursive: true });
+      await writeFile(outputPath, data);
+    }),
   );
 };
 
 const main = async () => {
   if (existsSync(localDirectory)) {
-    const posts = await readLocalPosts();
-    await replacePosts(posts);
-    console.log(`Blog content: ${posts.length} posts copied from ${localDirectory}`);
+    const content = await loadContent({ listFiles: listLocalFiles, readContentFile: readLocalFile });
+    await replaceContent(content);
+    console.log(
+      `Blog content: ${content.posts.length} posts and ${content.images.length} images copied from ${localDirectory}`,
+    );
     return;
   }
 
   if (token) {
-    const posts = await readRemotePosts();
-    await replacePosts(posts);
-    console.log(`Blog content: ${posts.length} posts downloaded from ${repo}@${ref}`);
+    const content = await loadContent({
+      listFiles: listRemoteFiles,
+      readContentFile: readRemoteFile,
+    });
+    await replaceContent(content);
+    console.log(
+      `Blog content: ${content.posts.length} posts and ${content.images.length} images downloaded from ${repo}@${ref}`,
+    );
     return;
   }
 
@@ -107,7 +198,7 @@ const main = async () => {
   }
 
   // Locally the site still runs, with whatever posts are already in content/blog.
-  await mkdir(OUTPUT_DIRECTORY, { recursive: true });
+  await mkdir(POSTS_DIRECTORY, { recursive: true });
   console.warn(`Warning: ${message} Keeping the existing content/blog.`);
 };
 
