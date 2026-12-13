@@ -10,7 +10,9 @@ const POSTS_DIRECTORY = path.join(process.cwd(), "content", "blog");
 const IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "blog");
 const OG_IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "og", "blog");
 const CONTENT_SUBDIRECTORY = "blog";
-// blog/<slug>/og.jpg is the post's 1200×630 Open Graph crop; getOgImage looks for it under /images/og/.
+// Each post is a folder: blog/<slug>/index.mdx plus its images. og.jpg is the 1200×630
+// Open Graph crop; getOgImage looks for it under /images/og/.
+const POST_FILE_NAME = "index.mdx";
 const OG_IMAGE_NAME = "og.jpg";
 const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
 
@@ -22,8 +24,8 @@ const ref = process.env.CONTENT_REF ?? "master";
 const token = process.env.CONTENT_TOKEN;
 const isCI = Boolean(process.env.CI) && process.env.CI !== "false";
 
-// Paths below are relative to the blog/ folder: "<slug>.mdx" or "<slug>/<image>".
-const isPostFile = (file) => file.endsWith(".mdx") && !file.includes("/");
+// Paths below are relative to the blog/ folder: "<slug>/index.mdx" or "<slug>/<image>".
+const isPostFile = (file) => /^[^/]+\/index\.mdx$/.test(file);
 const isImageFile = (file) => /^[^/]+\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(file);
 
 const listLocalFiles = async () => {
@@ -107,7 +109,7 @@ const loadContent = async ({ listFiles, readContentFile }) => {
   const posts = await Promise.all(
     files.filter(isPostFile).map(async (file) => ({
       file,
-      slug: file.replace(/\.mdx$/, ""),
+      slug: file.slice(0, -POST_FILE_NAME.length - 1),
       source: (await readContentFile(file)).toString("utf8"),
     })),
   );
@@ -158,7 +160,7 @@ const replaceContent = async ({ posts, images }) => {
   );
   await mkdir(POSTS_DIRECTORY, { recursive: true });
   await Promise.all(
-    posts.map(({ file, source }) => writeFile(path.join(POSTS_DIRECTORY, file), source)),
+    posts.map(({ slug, source }) => writeFile(path.join(POSTS_DIRECTORY, `${slug}.mdx`), source)),
   );
   await Promise.all(
     images.map(async ({ file, data }) => {
