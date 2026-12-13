@@ -1,5 +1,5 @@
-// Fills content/blog/ with posts from the private ww-esthe-content repository, and
-// public/images/blog/ + public/images/og/blog/ with the images of published posts.
+// Fills content/blog/ with the published posts from the private ww-esthe-content repository,
+// and public/images/blog/ + public/images/og/blog/ with their images.
 // Source: a local clone (CONTENT_LOCAL_DIR, default ../ww-esthe-content) if it exists,
 // otherwise the GitHub API with a read-only CONTENT_TOKEN.
 import { existsSync } from "node:fs";
@@ -8,7 +8,13 @@ import path from "node:path";
 
 const POSTS_DIRECTORY = path.join(process.cwd(), "content", "blog");
 const IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "blog");
-const OG_IMAGES_DIRECTORY = path.join(process.cwd(), "public", "images", "og", "blog");
+const OG_IMAGES_DIRECTORY = path.join(
+  process.cwd(),
+  "public",
+  "images",
+  "og",
+  "blog",
+);
 const CONTENT_SUBDIRECTORY = "blog";
 // Each post is a folder: blog/<slug>/article.mdx plus its images. og.jpg is the 1200×630
 // Open Graph crop; getOgImage looks for it under /images/og/.
@@ -25,21 +31,30 @@ const token = process.env.CONTENT_TOKEN;
 const isCI = Boolean(process.env.CI) && process.env.CI !== "false";
 
 // Paths below are relative to the blog/ folder: "<slug>/article.mdx" or "<slug>/<image>".
-const isPostFile = (file) => file.endsWith(`/${POST_FILE_NAME}`) && file.split("/").length === 2;
-const isImageFile = (file) => /^[^/]+\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(file);
+const isPostFile = (file) =>
+  file.endsWith(`/${POST_FILE_NAME}`) && file.split("/").length === 2;
+const isImageFile = (file) =>
+  /^[^/]+\/[^/]+\.(jpe?g|png|webp|avif)$/i.test(file);
 
 const listLocalFiles = async () => {
   const directory = path.join(localDirectory, CONTENT_SUBDIRECTORY);
-  const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+  const entries = await readdir(directory, {
+    recursive: true,
+    withFileTypes: true,
+  });
 
   return entries
     .filter((entry) => entry.isFile())
     .map((entry) =>
-      path.relative(directory, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"),
+      path
+        .relative(directory, path.join(entry.parentPath, entry.name))
+        .split(path.sep)
+        .join("/"),
     );
 };
 
-const readLocalFile = (file) => readFile(path.join(localDirectory, CONTENT_SUBDIRECTORY, file));
+const readLocalFile = (file) =>
+  readFile(path.join(localDirectory, CONTENT_SUBDIRECTORY, file));
 
 const API_HINTS = {
   401: "CONTENT_TOKEN is invalid or expired.",
@@ -48,18 +63,23 @@ const API_HINTS = {
 };
 
 const fetchFromGitHub = async (apiPath, accept) => {
-  const response = await fetch(`https://api.github.com/repos/${repo}/${apiPath}`, {
-    headers: {
-      Accept: accept,
-      Authorization: `Bearer ${token}`,
-      "User-Agent": "ww-esthe-build",
-      "X-GitHub-Api-Version": "2022-11-28",
+  const response = await fetch(
+    `https://api.github.com/repos/${repo}/${apiPath}`,
+    {
+      headers: {
+        Accept: accept,
+        Authorization: `Bearer ${token}`,
+        "User-Agent": "ww-esthe-build",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
     },
-  });
+  );
 
   if (!response.ok) {
     const hint = API_HINTS[response.status] ?? "";
-    throw new Error(`GitHub API returned ${response.status} for ${apiPath}. ${hint}`);
+    throw new Error(
+      `GitHub API returned ${response.status} for ${apiPath}. ${hint}`,
+    );
   }
 
   return response;
@@ -74,18 +94,24 @@ const listRemoteFiles = async () => {
   ).json();
 
   if (truncated) {
-    throw new Error(`GitHub API returned a truncated file list for ${repo}@${ref}.`);
+    throw new Error(
+      `GitHub API returned a truncated file list for ${repo}@${ref}.`,
+    );
   }
 
   const prefix = `${CONTENT_SUBDIRECTORY}/`;
 
   return tree
-    .filter(({ type, path: file }) => type === "blob" && file.startsWith(prefix))
+    .filter(
+      ({ type, path: file }) => type === "blob" && file.startsWith(prefix),
+    )
     .map(({ path: file }) => file.slice(prefix.length));
 };
 
 const readRemoteFile = async (file) => {
-  const encodedPath = [CONTENT_SUBDIRECTORY, ...file.split("/")].map(encodeURIComponent).join("/");
+  const encodedPath = [CONTENT_SUBDIRECTORY, ...file.split("/")]
+    .map(encodeURIComponent)
+    .join("/");
   const response = await fetchFromGitHub(
     `contents/${encodedPath}?ref=${encodeURIComponent(ref)}`,
     "application/vnd.github.raw+json",
@@ -95,14 +121,18 @@ const readRemoteFile = async (file) => {
 };
 
 // The same rule as getAllPosts in data/blog.ts: a post is published from its date on (Warsaw time).
-// Images of scheduled posts are not copied, so they are not served before the post goes live.
+// Scheduled posts and their images are not copied, so nothing of them reaches the build before they go live.
 const getTodayIsoDate = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: PUBLISHING_TIME_ZONE }).format(new Date());
+  new Intl.DateTimeFormat("en-CA", { timeZone: PUBLISHING_TIME_ZONE }).format(
+    new Date(),
+  );
 
 const readFrontMatterField = (source, field) =>
   source
     .match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1]
-    .match(new RegExp(`^${field}:\\s*["']?([^"'\\r\\n#]+?)["']?\\s*(?:#.*)?$`, "m"))?.[1];
+    .match(
+      new RegExp(`^${field}:\\s*["']?([^"'\\r\\n#]+?)["']?\\s*(?:#.*)?$`, "m"),
+    )?.[1];
 
 const loadContent = async ({ listFiles, readContentFile }) => {
   const files = await listFiles();
@@ -117,9 +147,15 @@ const loadContent = async ({ listFiles, readContentFile }) => {
 
   // A missing cover would only show up as a broken image, so it fails here instead.
   const missingCovers = posts
-    .map(({ file, source }) => ({ file, cover: readFrontMatterField(source, "coverImage") }))
+    .map(({ file, source }) => ({
+      file,
+      cover: readFrontMatterField(source, "coverImage"),
+    }))
     .filter(({ cover }) => cover?.startsWith("/images/blog/"))
-    .filter(({ cover }) => !imageFiles.includes(cover.replace(/^\/images\/blog\//, "")))
+    .filter(
+      ({ cover }) =>
+        !imageFiles.includes(cover.replace(/^\/images\/blog\//, "")),
+    )
     .map(({ file, cover }) => `${file} (${cover})`);
 
   if (missingCovers.length > 0) {
@@ -129,18 +165,17 @@ const loadContent = async ({ listFiles, readContentFile }) => {
   }
 
   const today = getTodayIsoDate();
-  const publishedSlugs = new Set(
-    posts
-      .filter(({ source }) => (readFrontMatterField(source, "date") ?? "9999") <= today)
-      .map(({ slug }) => slug),
+  const publishedPosts = posts.filter(
+    ({ source }) => (readFrontMatterField(source, "date") ?? "9999") <= today,
   );
+  const publishedSlugs = new Set(publishedPosts.map(({ slug }) => slug));
   const images = await Promise.all(
     imageFiles
       .filter((file) => publishedSlugs.has(file.split("/")[0]))
       .map(async (file) => ({ file, data: await readContentFile(file) })),
   );
 
-  return { posts, images };
+  return { posts: publishedPosts, images };
 };
 
 const getImageOutputPath = (file) => {
@@ -160,7 +195,9 @@ const replaceContent = async ({ posts, images }) => {
   );
   await mkdir(POSTS_DIRECTORY, { recursive: true });
   await Promise.all(
-    posts.map(({ slug, source }) => writeFile(path.join(POSTS_DIRECTORY, `${slug}.mdx`), source)),
+    posts.map(({ slug, source }) =>
+      writeFile(path.join(POSTS_DIRECTORY, `${slug}.mdx`), source),
+    ),
   );
   await Promise.all(
     images.map(async ({ file, data }) => {
@@ -173,7 +210,10 @@ const replaceContent = async ({ posts, images }) => {
 
 const main = async () => {
   if (existsSync(localDirectory)) {
-    const content = await loadContent({ listFiles: listLocalFiles, readContentFile: readLocalFile });
+    const content = await loadContent({
+      listFiles: listLocalFiles,
+      readContentFile: readLocalFile,
+    });
     await replaceContent(content);
     console.log(
       `Blog content: ${content.posts.length} posts and ${content.images.length} images copied from ${localDirectory}`,

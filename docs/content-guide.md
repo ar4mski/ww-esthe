@@ -17,7 +17,7 @@ Posts live in the private `ww-esthe-content` repository, not here (see the [READ
 1. Create a folder `blog/<slug>/` in `ww-esthe-content` with the post in `article.mdx`; the folder name becomes the address `/blog/<slug>`. The frontmatter template and writing rules are in that repository's README; `category` must match a label from `blogCategories` in `data/blog.ts`.
 2. Cover: put it in the post's folder as `cover.jpg` and set `coverImage: "/images/blog/<slug>/cover.jpg"`. Every post has its own photo, not used anywhere else on the site. The cover is a horizontal 3:2 crop (at most 1800×1200, sRGB, no EXIF, JPEG quality about 82): cards and the article header crop it further to 5:3, 4:3 and 5:4 around the centre, so keep the subject in the middle.
 3. Open Graph image: `blog/<slug>/og.jpg` next to the cover, a 1200×630 crop (see [below](#open-graph-image)). `npm run content:pull` puts it where `getOgImage` looks for it (`/images/og/blog/<slug>/cover.jpg`).
-4. In this repository run `npm run content:pull` and `npm run build`; invalid frontmatter aborts the build with a readable message. Posts dated in the future are validated too, but stay hidden until their date.
+4. In this repository run `npm run content:pull` and `npm run build`; invalid frontmatter aborts the build with a readable message. Posts dated in the future are not copied at all, so their frontmatter is validated only by the first build on their date; to check a scheduled post earlier, temporarily set its `date` to today locally.
 5. Push to `master` in `ww-esthe-content`; the site rebuilds automatically.
 
 ## Open Graph image
