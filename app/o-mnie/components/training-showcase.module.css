@@ -104,7 +104,7 @@
   }
 }
 
-/* Year in its own column, divided from the text by a hairline from tablet. */
+/* Year in its own column, divided from the text by a hairline on tablet. */
 .caption {
   column-gap: 1.25rem;
   display: grid;
@@ -115,8 +115,12 @@
     margin-top: 0;
   }
 
+  /* Desktop: the year moves above the title, so the title gets the whole
+     width of the narrow column. */
   @media (min-width: 1024px) {
-    column-gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
     margin-top: 1.25rem;
   }
 }
@@ -135,10 +139,19 @@
     padding-right: 1.25rem;
   }
 
-  /* Smaller in the three-column grid, so long words in the title fit. */
+  /* The voucher rule under the year (.rule-below) shows only on desktop. */
+  &::after {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
+    border-right: 0;
     font-size: 1.0625rem;
-    padding-right: 0.75rem;
+    padding-right: 0;
+
+    &::after {
+      display: block;
+    }
   }
 }
 

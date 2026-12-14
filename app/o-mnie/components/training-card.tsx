@@ -38,7 +38,9 @@ export const TrainingCard = ({ training }: TrainingCardProps) => {
         )}
       </div>
       <div className={styles.caption}>
-        {year && <p className={styles.captionYear}>{year}</p>}
+        {year && (
+          <p className={`rule-below ${styles.captionYear}`}>{year}</p>
+        )}
         <div className={styles.body}>
           <h3>{title}</h3>
           {meta && <p className={styles.meta}>{meta}</p>}

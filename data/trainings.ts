@@ -84,6 +84,12 @@ export const otherTrainings: Training[] = [
     date: "2025-07-20",
   },
   {
+    category: "Makijaż permanentny ust",
+    title: "Lips Perfection – Masterclass",
+    organizer: "Oliwia Magdalena Białczyk",
+    date: "2025",
+  },
+  {
     category: "Laminacja rzęs",
     title: "Lash Lami Basic",
     organizer: "Doctor Lami",
