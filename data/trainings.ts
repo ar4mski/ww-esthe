@@ -20,7 +20,6 @@ export type FeaturedTraining = Training & {
   note?: string;
 };
 
-// WORKING DATA from the design: to be verified by the owner.
 export const featuredTrainings: FeaturedTraining[] = [
   {
     category: "Modelowanie ust",
@@ -49,6 +48,7 @@ export const featuredTrainings: FeaturedTraining[] = [
     category: "Makijaż permanentny brwi",
     title: "Mikropigmentacja brwi – Masterclass Brows",
     organizer: "Oliwia Prabucka",
+    date: "2025",
     media: {
       type: "video",
       src: "/video/training-prabucka.mp4",
@@ -57,13 +57,42 @@ export const featuredTrainings: FeaturedTraining[] = [
   },
 ];
 
+// Newest first.
 export const otherTrainings: Training[] = [
+  {
+    category: "Wolumetria",
+    title: "Wolumetria twarzy",
+    organizer: "Aesthetic Clinic AnCosmo, Anna Ilchenko",
+    date: "2026-12",
+  },
+  {
+    category: "Toksyna botulinowa",
+    title: "BTX Effect",
+    organizer: "VIP Academy, Patrycja Białek",
+    date: "2026-06-11",
+  },
   {
     category: "Mezoterapia",
     title: "Mezoterapia igłowa i biostymulatory tkankowe",
     organizer: "IN SKIN",
     date: "2025-10-02",
   },
-  { category: "Makijaż permanentny ust", title: "Makijaż permanentny ust" },
-  { category: "Laser", title: "Laserowe usuwanie makijażu permanentnego" },
+  {
+    category: "Modelowanie ust",
+    title: "Modelowanie ust metodą Russian Lips",
+    organizer: "Este Skin, Patrycja S.",
+    date: "2025-07-20",
+  },
+  {
+    category: "Laminacja rzęs",
+    title: "Lash Lami Basic",
+    organizer: "Doctor Lami",
+    date: "2023-06-12",
+  },
+  {
+    category: "Makijaż permanentny ust",
+    title: "Pigmentacja ust – Basic Lips",
+    organizer: "PMU Academy, Monika Kapusta",
+    date: "2023-03-02",
+  },
 ];

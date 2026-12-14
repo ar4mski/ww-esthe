@@ -1,6 +1,10 @@
 import { featuredTrainings, otherTrainings } from "@/data/trainings";
 
-import { getTrainingMeta, TrainingCard } from "./training-card";
+import {
+  getTrainingMeta,
+  getTrainingYear,
+  TrainingCard,
+} from "./training-card";
 import styles from "./training-showcase.module.css";
 
 export const TrainingShowcase = () => (
@@ -19,9 +23,10 @@ export const TrainingShowcase = () => (
 
             return (
               <li className={styles.otherItem} key={training.title}>
-                <p className={styles.category}>{training.category}</p>
+                <p className={styles.otherYear}>{getTrainingYear(training)}</p>
                 <p className={styles.otherTitle}>{training.title}</p>
-                {meta && <p className={styles.meta}>{meta}</p>}
+                {meta && <p className={styles.otherMeta}>{meta}</p>}
+                <p className={styles.otherCategory}>{training.category}</p>
               </li>
             );
           })}
