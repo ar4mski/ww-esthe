@@ -18,6 +18,9 @@
   width: 100%;
 }
 
+/* Below 1024px the card starts under the map instead of overlapping it: it
+   would hide Google's attribution, which the Maps terms require to stay
+   visible. From 1024px it sits below Google's place panel (top-left). */
 .card {
   background: var(--surface);
   box-shadow: 0 18px 38px rgb(32 32 32 / 6%);

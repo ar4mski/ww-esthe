@@ -14,7 +14,7 @@ export type OgImage = {
 
 // Link previews crop images to 1.91:1, so each cover used as og:image has a
 // hand-cropped 1200×630 copy at the same path under /images/og/ (procedure:
-// docs/content-guide.md). Without one the page falls back to the default image.
+// the add-content skill). Without one the page falls back to the default image.
 export const getOgImage = (src: string, alt: string): OgImage => {
   const url = src.replace(/^\/images\//, "/images/og/");
 

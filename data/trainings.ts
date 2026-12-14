@@ -20,7 +20,7 @@ export type FeaturedTraining = Training & {
   note?: string;
 };
 
-// WORKING DATA from the design: to be verified by the owner (see docs/todo.md).
+// WORKING DATA from the design: to be verified by the owner.
 export const featuredTrainings: FeaturedTraining[] = [
   {
     category: "Modelowanie ust",

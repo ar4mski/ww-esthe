@@ -21,7 +21,8 @@ If no path was given, list files in docs/design/ and ask which one to use.
    for layout, spacing, text wrapping, no horizontal scroll and visible
    focus states. Fix differences and re-check.
 6. Review your diff against AGENTS.md and fix violations.
-7. Update docs/style-guide.md if your changes affected the design or layout.
-8. Summarize: what was done, deviations from the handoff and why.
-   Record lasting non-obvious choices in docs/decisions.md and
-   open items in docs/todo.md.
+7. Update docs/style-guide.md only if you added or changed a token,
+   a global class or a shared component (see AGENTS.md, Documentation).
+8. Summarize: what was done, deviations from the handoff and why, and
+   open questions. Don't write them to files in the repository; put a
+   non-obvious "why" in a code comment next to the code.

@@ -34,6 +34,7 @@ export default function GalleryPage() {
           aria-labelledby="all-images-title"
         >
           <h2 id="all-images-title" className="rule-above">Wszystkie prace</h2>
+          {/* The filter is read from the URL inside Suspense, so the page stays static. */}
           <Suspense>
             <GalleryGrid />
           </Suspense>

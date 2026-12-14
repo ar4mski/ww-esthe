@@ -29,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const toUrl = (path: string) => new URL(path, siteConfig.siteUrl).toString();
 
   return [
+    // Only posts get lastModified: static pages have no reliable dates, and
+    // Google ignores false ones.
     ...staticPaths.map((path) => ({ url: toUrl(path) })),
     ...treatments.map(({ slug }) => ({ url: toUrl(`/zabiegi/${slug}`) })),
     ...categories.map((category) => ({

@@ -38,6 +38,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 - Services, FAQs, testimonials, process steps, navigation, gallery items etc. belong in `data/`, not duplicated in components.
 - Components render data. When adding items to an existing collection, follow its existing structure.
+- Before writing or editing any copy visitors read, use the `write-site-copy` skill (brand, voice, rules for treatment and medical content).
 
 ## TypeScript
 
@@ -47,7 +48,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 ## Styling
 
-- **Before designing a mockup or changing any UI, read [docs/style-guide.md](docs/style-guide.md)**: tokens, typography, layout, components and mockup rules. If you change the design system (a token, a global class, a shared pattern), update the guide in the same change.
+- **Before changing any UI, read [docs/style-guide.md](docs/style-guide.md)**: tokens, typography, layout and shared patterns. For mockups and handoffs use the `design-mockup` skill.
 - Tailwind CSS 4 and the existing design system only: no CSS-in-JS, styled-components, other utility frameworks or second design system.
 - Reuse existing colors, spacing, font sizes, radii, shadows and CSS variables before adding new values.
 - In stylesheets and CSS Modules use native CSS nesting (descendant, pseudo, state and breakpoint rules under the owning selector).
@@ -56,7 +57,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 ## Responsive design
 
 - Mobile-first: base styles for mobile, then `min-width` queries. No `max-width` queries.
-- Only these breakpoints: base (<640px), tablet `min-width: 640px`, desktop `min-width: 1024px`. No other values (768px, 900px, ...). The only exceptions are the site header's desktop nav at `min-width: 800px`, because all nav links fit in one row only from that width.
+- Only these breakpoints: base (<640px), tablet `min-width: 640px`, desktop `min-width: 1024px`. No other values (768px, 900px, ...). The only exceptions: the site header's desktop nav at `min-width: 800px` (all nav links fit in one row only from that width) and the home hero's `(orientation: landscape) and (min-width: 1024px)` query.
 - Every UI change must work on mobile, tablet, desktop and large desktop. Consider narrow widths, long text, image aspect ratios, button wrapping, navigation, section spacing, touch targets.
 - Avoid hard-coded dimensions that cause horizontal scroll or clipping.
 
@@ -86,6 +87,20 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 - JSON-LD: helpers in `data/structured-data.ts`, rendered with `JsonLd` from `components/json-ld.tsx`.
 - Indexing is controlled by `siteConfig.allowIndexing` (`ALLOW_INDEXING=true`). Don't bypass it with per-page `robots`.
 - Exactly one `<h1>` per page. Write content for real users first.
+- One business name everywhere: `siteConfig.businessName`, identical to the Google Business Profile.
+- Titles: at most 60 characters with a local phrase, no business-name suffix, no `title.template`.
+- No `aggregateRating`/`Review` markup from Google reviews (Google forbids ratings taken from another site) and no `FAQPage`.
+- LCP images (heroes, featured post, logo) use `preload` and `fetchPriority="high"`, never `loading="lazy"`.
+
+## Privacy and third-party terms
+
+This repository is public and the site handles consent, so these are hard limits:
+
+- Blog posts and their images live only in the private `ww-esthe-content` repository, never here (file names would reveal scheduled topics, and the stock covers may not be redistributed).
+- Google reviews: Google Maps Platform terms forbid storing or caching them. No fetch in a Server Component, no `revalidate`/ISR, no `next/image` for author photos; author photos load only after consent.
+- The Google map on `/kontakt` must keep Google's attribution visible; nothing may overlap it.
+- Google Analytics and other optional third-party content load only after the matching cookie consent.
+- Never commit client data, private business data or anything from the private project notes.
 
 ## Code style and making changes
 
@@ -96,8 +111,11 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 ## Documentation
 
-- All documentation (`README.md`, `docs/**/*.md`) is written in English. Polish stays only for quoted site copy (button labels, headings, alt texts, page names) because that is the real UI text.
-- Docs hold what is still to do and why things are the way they are, not a history of done work: open items go to `docs/todo.md` (remove them once done), lasting non-obvious choices to `docs/decisions.md`.
+- Where things live: this file holds rules for every task; [docs/style-guide.md](docs/style-guide.md) the shared design system; `.claude/skills/` procedures loaded only when a task needs them; `README.md` is for people (setup, scripts, environment).
+- Update docs only when you add or change a convention, a token, a global class or a shared component. A page-specific value lives in that page's CSS module, not in the guide.
+- Don't record work history in the repository: no dates, mockup names, "client decision" notes or rejected variants. Explain a non-obvious "why" in a short comment next to the code.
+- Open items and project status are tracked outside the repository. List open items in your summary instead of writing them to a file.
+- All documentation is written in English. Polish stays only for quoted site copy (button labels, headings, alt texts, page names), because that is the real UI text.
 
 ## Validation
 

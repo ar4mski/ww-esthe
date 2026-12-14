@@ -1,5 +1,7 @@
-// Prepares JPEGs in public/images for the web (rules in docs/decisions.md, "Image sources"):
-// at most 2400 px, sRGB, no EXIF/XMP (GPS, date, device), quality 82
+// Prepares JPEGs in public/images for the web: at most 2400 px, sRGB, no EXIF/XMP
+// (GPS, date, device). The originals stay publicly reachable under
+// /images/ (Open Graph, JSON-LD), so phone metadata must not ship, and Display P3
+// files look washed out wherever the ICC profile is ignored (link previews). Quality 82
 // (90 for Open Graph crops, which are already small). Safe to run repeatedly: a file is
 // re-encoded only when it needs it, so already optimized images do not lose quality.
 //
