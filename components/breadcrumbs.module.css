@@ -3,15 +3,30 @@
   margin-bottom: 1.5rem;
 }
 
+/* One line: a long current page title is cut with an ellipsis instead of
+   wrapping into a second line that starts with the separator. */
 .list {
+  /* Keeps the unwrapped title from widening grid or flex ancestors. */
+  contain: inline-size;
   display: flex;
-  flex-wrap: wrap;
   font-size: 0.8rem;
-  gap: 0.35rem 0.5rem;
+  gap: 0.5rem;
   line-height: 1.5;
   list-style: none;
   margin: 0;
   padding: 0;
+
+  li {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  [aria-current="page"] {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   a {
     color: inherit;
