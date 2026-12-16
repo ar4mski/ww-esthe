@@ -1,5 +1,3 @@
-export type CookieCategoryId = "necessary" | "analytics" | "googleContent";
-
 export type CookieConsentState = {
   analytics: boolean;
   googleContent: boolean;

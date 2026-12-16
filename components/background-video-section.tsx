@@ -8,17 +8,16 @@ type BackgroundVideoSectionProps = {
   description?: string;
   eyebrow?: string;
   id?: string;
-  mobileOnly?: boolean;
   src: string;
   title?: string;
 };
 
+// Phones only: hidden from 640px, where the video neither shows nor downloads.
 export const BackgroundVideoSection = ({
   className = "",
   description,
   eyebrow,
   id,
-  mobileOnly = false,
   src,
   title,
 }: BackgroundVideoSectionProps) => {
@@ -29,16 +28,10 @@ export const BackgroundVideoSection = ({
     <section
       aria-label={title ? undefined : eyebrow ?? description ?? "Wideo"}
       aria-labelledby={title ? titleId : undefined}
-      className={`section-shell ${styles.section} ${
-        mobileOnly ? styles.mobileOnly : ""
-      } ${className}`}
+      className={`section-shell ${styles.section} ${className}`}
       id={id}
     >
-      <div
-        className={`${styles.feature} ${
-          hasCopy ? styles.withCopy : styles.withoutCopy
-        }`}
-      >
+      <div className={styles.feature}>
         {hasCopy && (
           <div className={styles.copy}>
             {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
@@ -47,11 +40,7 @@ export const BackgroundVideoSection = ({
           </div>
         )}
         <div className={styles.visual} aria-hidden="true">
-          <BackgroundVideo
-            className={styles.video}
-            mobileOnly={mobileOnly}
-            src={src}
-          />
+          <BackgroundVideo className={styles.video} mobileOnly src={src} />
           <div className={styles.overlay} />
         </div>
       </div>

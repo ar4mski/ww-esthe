@@ -184,7 +184,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
           className={styles.anchorSection}
           description={treatment.procedureVideo.description}
           eyebrow={treatment.procedureVideo.eyebrow}
-          mobileOnly
           src={treatment.procedureVideo.src}
           title={treatment.procedureVideo.title}
         />
