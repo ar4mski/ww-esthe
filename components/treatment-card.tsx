@@ -7,6 +7,7 @@ import styles from "./treatment-card.module.css";
 
 type TreatmentCardProps = {
   treatment: Treatment;
+  preload?: boolean;
   variant?: "stacked" | "grid";
 };
 
@@ -18,6 +19,7 @@ const imageSizes = {
 
 export const TreatmentCard = ({
   treatment,
+  preload = false,
   variant = "stacked",
 }: TreatmentCardProps) => (
   <article
@@ -34,6 +36,8 @@ export const TreatmentCard = ({
           width={720}
           height={900}
           sizes={imageSizes[variant]}
+          preload={preload}
+          fetchPriority={preload ? "high" : undefined}
         />
       </div>
       <div className={styles.copy}>

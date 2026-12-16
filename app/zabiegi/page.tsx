@@ -44,10 +44,12 @@ export default function TreatmentsPage() {
             Najczęściej wybierane
           </p>
           <div className={styles.grid}>
-            {featuredTreatments.map((treatment) => (
+            {featuredTreatments.map((treatment, index) => (
               <TreatmentCard
                 key={treatment.slug}
                 treatment={treatment}
+                // The first card is above the fold on every screen size.
+                preload={index === 0}
                 variant="grid"
               />
             ))}

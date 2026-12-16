@@ -15,6 +15,7 @@ export const AboutHero = () => (
         alt="Wiktoria siedząca na jasnej sofie w gabinecie"
         fill
         preload
+        fetchPriority="high"
         placeholder="blur"
         sizes="(min-width: 1024px) 560px, 100vw"
       />
@@ -22,9 +23,8 @@ export const AboutHero = () => (
 
     <div className={styles.intro}>
       <h1 id="about-hero-title">
-        Cześć!
-        <br />
-        Miło mi, że tu jesteś.
+        <span className={styles.titleLine}>Cześć!</span>{" "}
+        <span className={styles.titleLine}>Miło mi, że tu jesteś.</span>
       </h1>
     </div>
 

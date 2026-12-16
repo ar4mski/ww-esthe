@@ -31,7 +31,7 @@ export default async function BlogPage() {
     <>
       <section className="section-shell" aria-labelledby="blog-title">
         <header className="section-heading">
-          <h1 id="blog-title">Wiedza o pięknie.</h1>
+          <h1 id="blog-title">Wiedza o pięknie</h1>
           <p>{description}</p>
         </header>
         <CategoryNav categories={categories} />

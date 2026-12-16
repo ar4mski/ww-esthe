@@ -74,6 +74,11 @@
     margin-bottom: 0;
   }
 
+  /* Block lines instead of <br>, so text-wrap: balance applies to each line. */
+  .titleLine {
+    display: block;
+  }
+
   @media (min-width: 1024px) {
     grid-row: 1;
   }
