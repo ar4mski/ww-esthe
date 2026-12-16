@@ -69,7 +69,7 @@
    by the remaining 22.4% to share the text baseline. */
 .attribution {
   --logo-height: 16px;
-  /* Part of the sentence; Tailwind's preflight makes images blocks. */
+  /* Part of the sentence; the base reset makes images blocks. */
   display: inline;
   height: var(--logo-height);
   /* The wordmark has no side bearing, unlike text glyphs (about 0.05em each

@@ -1,4 +1,99 @@
-@import "tailwindcss";
+/* Base reset: elements start unstyled and every rule in this file and in the
+   modules adds what it needs. In the base layer, so any unlayered rule wins;
+   the layer order is declared first so module layers can't reorder it. */
+@layer base, components;
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border: 0 solid;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.5;
+    tab-size: 4;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  b,
+  strong {
+    font-weight: bolder;
+  }
+
+  small {
+    font-size: 80%;
+  }
+
+  ol,
+  ul,
+  menu {
+    list-style: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img,
+  video {
+    height: auto;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    background-color: transparent;
+    border-radius: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  ::placeholder {
+    opacity: 1;
+  }
+
+  summary {
+    display: list-item;
+  }
+
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
 
 :root {
   --background: #f3f3f1;
@@ -28,11 +123,6 @@
   --heading-card-size: clamp(1.125rem, 1.75vw, 1.5rem);
   --radius-control: 3px;
   --button-primary-hover: var(--brown);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
 }
 
 * {
@@ -217,6 +307,16 @@ a {
   margin-block: calc((1lh - var(--icon-size, 1.15rem)) / 2);
 }
 
+/* Text for screen readers only. */
+.sr-only {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .eyebrow {
   color: var(--beige);
   font-size: 0.75rem;
@@ -306,7 +406,7 @@ p {
 .button {
   border: 1px solid transparent;
   border-radius: var(--radius-control);
-  /* Tailwind's preflight gives <button> the default cursor; match the links. */
+  /* The reset leaves <button> with the default cursor; match the links. */
   cursor: pointer;
   display: inline-block;
   font-size: 0.75rem;
