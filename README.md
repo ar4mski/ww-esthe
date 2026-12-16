@@ -77,7 +77,7 @@ Coding rules live in [AGENTS.md](AGENTS.md) (also loaded through `CLAUDE.md`), t
 | `GOOGLE_PLACES_API_KEY` | unset (no reviews section) | Server-only Places API (New) key for the Google reviews section. **Production** only |
 | `GOOGLE_PLACE_ID`      | unset (no reviews section)    | Place ID of the Google Business Profile (`ChIJ…`). Setting it turns the section on at the next build. **Production** only |
 | `GOOGLE_REVIEWS_MOCK`  | unset (real reviews)          | `true` shows the reviews section with obviously fake data, without calling Google. Ignored once `ALLOW_INDEXING=true`; pre-launch only |
-| `CONTENT_TOKEN`        | unset                         | Fine-grained token with **Contents: Read-only** on `ww-esthe-content` only, used to download blog posts. **Production** and **Preview**; not needed locally with a clone in `../ww-esthe-content`. Expires after a year |
+| `CONTENT_TOKEN`        | unset                         | Fine-grained token with **Contents: Read-only** on `ww-esthe-content` only, used to download blog posts. **Production** and **Preview**; not needed locally with a clone in `../ww-esthe-content`. Has no expiry date, so revoke it on GitHub if it leaks or is no longer needed |
 | `CONTENT_REPO`, `CONTENT_REF` | `ar4mski/ww-esthe-content`, `master` | Repository and branch the blog posts are downloaded from |
 | `CONTENT_LOCAL_DIR`    | `../ww-esthe-content`         | Local clone of the content repository; used instead of the API when it exists |
 

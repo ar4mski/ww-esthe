@@ -41,7 +41,7 @@
     grid-area: faq;
 
     > :first-child {
-      padding-top: 1.15rem;
+      padding-top: 1.25rem;
     }
 
     > :last-child {

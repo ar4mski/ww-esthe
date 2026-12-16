@@ -8,7 +8,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0 auto;
     max-width: var(--content-max-width);
-    padding: 2.5rem 2rem;
+    padding: 2.5rem var(--section-gutter);
   }
 }
 
@@ -56,11 +56,7 @@
 .intro,
 .body {
   min-width: 0;
-  padding-inline: 1.25rem;
-
-  @media (min-width: 640px) {
-    padding-inline: 2rem;
-  }
+  padding-inline: var(--section-gutter);
 
   @media (min-width: 1024px) {
     grid-column: 1;

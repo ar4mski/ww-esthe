@@ -38,7 +38,7 @@
   h3 {
     font-size: var(--heading-3-size);
     line-height: 1.25;
-    margin: 2.5rem 0 0.9rem;
+    margin: 2.5rem 0 1rem;
   }
 
   > :first-child {
@@ -72,8 +72,8 @@
   }
 
   li {
-    margin-bottom: 0.6rem;
-    padding-left: 0.35rem;
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
 
     &::marker {
       color: var(--beige);

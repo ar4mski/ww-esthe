@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/site-config";
+import { MessageButton } from "@/components/cta-buttons";
 import { visitSteps } from "@/data/visit-steps";
 
 import styles from "./visit.module.css";
@@ -19,15 +19,13 @@ export const Visit = () => (
         </li>
       ))}
     </ol>
-    <p className={styles.visitAction}>
-      <a
-        className="text-link"
-        href={siteConfig.bookingUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Umów konsultację
-      </a>
-    </p>
+    {/* Readers here are still choosing a treatment, so the question comes
+        first; booking stays in the hero and BookingCta. */}
+    <div
+      className={`button-group ${styles.visitAction}`}
+      data-analytics-location="visit"
+    >
+      <MessageButton>Zapytaj o zabieg</MessageButton>
+    </div>
   </>
 );

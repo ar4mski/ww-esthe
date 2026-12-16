@@ -81,14 +81,10 @@
 .info {
   display: grid;
   gap: 2.5rem;
-  margin-inline: auto;
-  max-width: var(--content-max-width);
-  padding: 2.5rem var(--section-gutter);
 
   @media (min-width: 1024px) {
     column-gap: 4rem;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    padding-block: 3.5rem;
   }
 }
 

@@ -10,7 +10,7 @@
     grid-template-rows: auto 1fr;
     margin: 0 auto;
     max-width: var(--content-max-width);
-    padding: 2.5rem 2rem;
+    padding: 2.5rem var(--section-gutter);
   }
 
   @media (min-width: 1024px) {
@@ -61,7 +61,7 @@
 .intro,
 .body {
   min-width: 0;
-  padding-inline: 1.25rem;
+  padding-inline: var(--section-gutter);
 
   @media (min-width: 640px) {
     grid-column: 2;

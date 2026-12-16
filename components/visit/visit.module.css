@@ -1,3 +1,20 @@
+/* Set on the action too, so on tablets it can line up with the step text. */
+.visitSteps,
+.visitAction {
+  --step-circle-size: 2.625rem;
+  --step-marker-gap: 1.25rem;
+
+  @media (min-width: 640px) {
+    --step-circle-size: 3rem;
+    --step-marker-gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    --step-circle-size: 3.25rem;
+    --step-marker-gap: 1.75rem;
+  }
+}
+
 .visitSteps {
   list-style: none;
   margin: 0;
@@ -5,10 +22,9 @@
 }
 
 .visitStep {
-  --step-circle-size: 2.625rem;
   display: flex;
-  --step-gap: 1.875rem;
-  gap: 1.125rem;
+  --step-gap: 2rem;
+  gap: var(--step-marker-gap);
 
   &:first-child .stepNumber {
     background: var(--brown);
@@ -25,18 +41,12 @@
   }
 
   @media (min-width: 640px) {
-    --step-circle-size: 3rem;
-    gap: 1.5rem;
-
     &:not(:last-child) {
       --step-gap: 2.25rem;
     }
   }
 
   @media (min-width: 1024px) {
-    --step-circle-size: 3.25rem;
-    gap: 1.75rem;
-
     &:not(:last-child) {
       --step-gap: 2.5rem;
     }
@@ -85,16 +95,18 @@
   margin-bottom: 0;
 }
 
+/* Full width on phones; on tablets it starts where the step text starts, as
+   the end of the list; centred under the horizontal timeline. */
 .visitAction {
-  margin: 2rem 0 0;
+  margin-top: 2rem;
 
-  /* Under the list on phones and tablets; .text-link centres itself. */
-  & > :global(.text-link) {
-    margin: 0;
+  @media (min-width: 640px) {
+    padding-left: calc(var(--step-circle-size) + var(--step-marker-gap));
+  }
 
-    @media (min-width: 1024px) {
-      margin-inline: auto;
-    }
+  @media (min-width: 1024px) {
+    justify-content: center;
+    padding-left: 0;
   }
 }
 

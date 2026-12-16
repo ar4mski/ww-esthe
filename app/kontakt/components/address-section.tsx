@@ -109,7 +109,7 @@ export const AddressSection = () => {
         </address>
       </div>
 
-      <div className={styles.info}>
+      <div className={`section-shell ${styles.info}`}>
         <div className={styles.visit}>
           <InfoBlock icon={Clock} title={contactInfoHeadings.hours}>
             <ul className={styles.hours}>

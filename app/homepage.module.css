@@ -9,22 +9,12 @@
     grid-area: steps;
   }
 
-  & > p {
+  & > :last-child {
     grid-area: action;
-  }
-
-  @media (min-width: 640px) {
-    & > ol {
-      margin-top: 2.75rem;
-    }
   }
 
   @media (min-width: 1024px) {
     grid-template-columns: minmax(0, 1fr);
-
-    & > ol {
-      margin-top: 3rem;
-    }
   }
 }
 
@@ -38,14 +28,11 @@
 
 .visitHeading {
   grid-area: heading;
-  margin-bottom: 2rem;
 
-  @media (min-width: 640px) {
-    margin-bottom: 0;
-  }
-
+  /* The centred heading above the horizontal timeline needs more air. */
   @media (min-width: 1024px) {
     --rule-inline: auto;
+    margin-bottom: 3rem;
     margin-inline: auto;
     text-align: center;
   }

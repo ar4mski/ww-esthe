@@ -27,12 +27,6 @@
 
   & > h2 {
     grid-area: title;
-    margin-bottom: 1.25rem;
-
-    /* The global h2 spacing. */
-    @media (min-width: 640px) {
-      margin-bottom: 1rem;
-    }
   }
 
   & > p {
