@@ -2,7 +2,7 @@
 
 The shared design system: tokens, global classes and patterns used on more than one page. Read it before changing any UI. Values live in `app/globals.css`; page-specific layouts and their exceptions live in that page's CSS Module, not here. When this file and the code disagree, the code wins.
 
-- Code rules (architecture, accessibility, SEO, documentation) live in [AGENTS.md](../AGENTS.md). Mockup and handoff rules are in the `design-mockup` skill.
+- Code rules (architecture, accessibility, SEO, documentation) live in [AGENTS.md](../AGENTS.md). Mockup rules are in the `design-mockup` skill.
 - Every value below is a **token or a class to reuse**, not a number to copy. If a design needs something that is not here, pick the nearest existing value; add a new token only when nothing fits, and add it here in the same change.
 
 ## 1. Character

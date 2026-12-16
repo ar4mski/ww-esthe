@@ -48,7 +48,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 ## Styling
 
-- **Before changing any UI, read [docs/style-guide.md](docs/style-guide.md)**: tokens, typography, layout and shared patterns. For mockups and handoffs use the `design-mockup` skill.
+- **Before changing any UI, read [docs/style-guide.md](docs/style-guide.md)**: tokens, typography, layout and shared patterns. For mockups and building pages from them use the `design-mockup` skill.
 - Tailwind CSS 4 and the existing design system only: no CSS-in-JS, styled-components, other utility frameworks or second design system.
 - Reuse existing colors, spacing, font sizes, radii, shadows and CSS variables before adding new values.
 - In stylesheets and CSS Modules use native CSS nesting (descendant, pseudo, state and breakpoint rules under the owning selector).
