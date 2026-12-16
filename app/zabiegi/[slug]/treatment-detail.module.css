@@ -1,6 +1,6 @@
 /* Only the hero headings, the FAQ and booking band titles (as on other pages),
-   the description, "Moje prace" and the "Przed zabiegiem" / "Po zabiegu" group
-   headings use the display font: the page has many long content headings,
+   the description, the video, "Moje prace" and the "Przed zabiegiem" / "Po zabiegu"
+   group headings use the display font: the page has many long content headings,
    which read poorly in uppercase (client decision). Same
    declarations as the global .heading-text, which cannot reach headings
    rendered by shared sections (video, gallery). The attribute selectors keep
@@ -11,6 +11,7 @@
     .faq h2,
     .copyContent > h2,
     .group :is(h2, h3),
+    [id="zabieg-w-praktyce"] h2,
     [id="efekty-zabiegu-title"],
     [id="booking-cta-title"]
   ) {
@@ -163,6 +164,16 @@
     display: none;
   }
 
+  /* As much space below "Zobacz więcej" as above it, so it sits centred in
+     the strip between the edge-to-edge photos and the white section below. */
+  &:has(> :global(.text-link):last-child) {
+    padding-bottom: 1.5rem;
+
+    @media (min-width: 1024px) {
+      padding-bottom: 3.5rem;
+    }
+  }
+
   @media (min-width: 1024px) {
     padding-top: 3.5rem;
 
@@ -228,17 +239,6 @@
   border-top: 1px solid var(--line);
   margin-top: 2.5rem;
   padding-top: 1.75rem;
-  position: relative;
-
-  /* The voucher rule, laid on the start of the hairline. */
-  &::before {
-    border-top: 1px solid var(--beige);
-    content: "";
-    left: 0;
-    position: absolute;
-    top: -1px;
-    width: 2.5rem;
-  }
 
   .noteQuestion {
     color: var(--foreground);

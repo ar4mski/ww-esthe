@@ -1,73 +1,6 @@
-.feature {
-  margin-left: 50%;
-  position: relative;
-  transform: translateX(-50%);
-  width: 100vw;
-}
-
-.visual {
-  background: var(--section-tint);
-  height: clamp(24rem, 125vw, 36rem);
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-}
-
-.video {
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  object-position: center 38%;
-  position: absolute;
-  width: 100%;
-}
-
-.video {
-  z-index: 1;
-}
-
-.overlay {
-  background: linear-gradient(
-    0deg,
-    rgba(42, 29, 22, 0.82) 0%,
-    rgba(42, 29, 22, 0.36) 38%,
-    rgba(42, 29, 22, 0.04) 78%
-  );
-  inset: 0;
-  position: absolute;
-  z-index: 2;
-}
-
-.copy {
-  bottom: 0;
-  color: #fffaf5;
-  left: 0;
-  padding: 2rem var(--section-gutter);
-  position: absolute;
-  right: 0;
-  z-index: 3;
-
-  h2 {
-    font-size: var(--heading-2-size);
-    margin-bottom: 0.85rem;
-    max-width: 14ch;
-  }
-}
-
-.eyebrow {
-  color: #fffaf5;
-}
-
-.description {
-  color: #fffaf5;
-  margin-bottom: 0;
-  max-width: 32rem;
-}
-
 .section {
   display: block;
   padding-bottom: 0;
-  padding-top: 0;
   position: relative;
 
   &::before {
@@ -82,4 +15,22 @@
   @media (min-width: 640px) {
     display: none;
   }
+}
+
+/* Bleeds to the screen edges, like the gallery below it. */
+.visual {
+  background: var(--section-tint);
+  height: clamp(24rem, 125vw, 36rem);
+  margin-inline: calc(var(--section-gutter) * -1);
+  overflow: hidden;
+  position: relative;
+}
+
+.video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center 38%;
+  position: absolute;
+  width: 100%;
 }

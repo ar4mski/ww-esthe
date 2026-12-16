@@ -22,7 +22,6 @@ export const BackgroundVideoSection = ({
   title,
 }: BackgroundVideoSectionProps) => {
   const titleId = useId();
-  const hasCopy = Boolean(eyebrow || title || description);
 
   return (
     <section
@@ -31,18 +30,15 @@ export const BackgroundVideoSection = ({
       className={`section-shell ${styles.section} ${className}`}
       id={id}
     >
-      <div className={styles.feature}>
-        {hasCopy && (
-          <div className={styles.copy}>
-            {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-            {title && <h2 id={titleId}>{title}</h2>}
-            {description && <p className={styles.description}>{description}</p>}
-          </div>
-        )}
-        <div className={styles.visual} aria-hidden="true">
-          <BackgroundVideo className={styles.video} mobileOnly src={src} />
-          <div className={styles.overlay} />
-        </div>
+      {title && (
+        <header className="section-heading">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 id={titleId}>{title}</h2>
+          {description && <p>{description}</p>}
+        </header>
+      )}
+      <div className={styles.visual} aria-hidden="true">
+        <BackgroundVideo className={styles.video} mobileOnly src={src} />
       </div>
     </section>
   );
