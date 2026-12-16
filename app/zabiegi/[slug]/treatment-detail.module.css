@@ -230,9 +230,29 @@
   margin-bottom: 1.1rem;
 }
 
-.symptomsLabel {
+/* Group labels in contraindications and the symptoms label. */
+.listLabel {
   font-weight: 500;
   margin: 1.75rem 0 0.75rem;
+
+  .groupHeading + &,
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.aftercare {
+  margin-top: 2.5rem;
+
+  @media (min-width: 1024px) {
+    margin-top: 3rem;
+  }
+}
+
+/* No hairline of its own: the FAQ below already starts with one. */
+.closing {
+  font-size: 0.95rem;
+  margin-top: 2.5rem;
 }
 
 .note {
@@ -288,19 +308,36 @@
   }
 }
 
-/* A long, scannable list: smaller and denser; two columns only on tablet,
-   where its block spans the whole column. */
-.contraindications {
-  column-gap: 2rem;
+/* Long, scannable lists: smaller and denser. Two newspaper columns (read
+   top to bottom, no gaps after long items) only on tablet, where their block
+   spans the whole width. */
+.denseList {
   font-size: 0.92rem;
   row-gap: 0.5rem;
 
   @media (min-width: 640px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    columns: 2;
+    display: block;
+
+    li {
+      break-inside: avoid;
+    }
+
+    li + li {
+      margin-top: 0.5rem;
+    }
   }
 
   @media (min-width: 1024px) {
-    grid-template-columns: minmax(0, 1fr);
+    columns: auto;
+  }
+}
+
+/* Short items: two columns stay in the desktop half column too. */
+.symptoms {
+  @media (min-width: 1024px) {
+    columns: 2;
   }
 }
 

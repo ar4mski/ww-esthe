@@ -23,7 +23,7 @@ Blog posts live in the private `ww-esthe-content` repository and have their own 
 ## Treatment and medical content
 
 - Wiktoria is not a doctor: never call her one or suggest medical qualifications. On treatment pages avoid the phrase „medycyna estetyczna” (the blog category of that name stays).
-- No mention of doctors, qualifications or who may perform a treatment. Neutral tone. For complications: „poszukaj pomocy medycznej”.
+- No mention of doctors, qualifications or who may perform a treatment. Neutral tone.
 - Botulinum toxin: Wiktoria does not perform it, so it appears on the site with no call to action, no prices and no trade names (a prescription drug may not be advertised).
 - Statements about Wiktoria's own practice (anaesthetic, techniques, follow-up timing) must be confirmed by her: mark them as open instead of guessing.
 - New or changed copy that the owner has not approved yet goes into your summary as an open item.

@@ -131,7 +131,7 @@ Use `minmax(0, 1fr)` in grid tracks and `min-width: 0` on flex/grid text childre
 
 ## 6. Components and patterns
 
-Reuse before building. If a pattern below fits, use it as is. Shared components: `PageSection`, `BookingCta`, `Carousel`, `Monogram`, `FaqSection`/`FaqItem`, `BookingButton`/`MessageButton`, `ChannelLinks`, `Breadcrumbs`, `CategoryFilter`, `PostGrid`/`BlogCard`/`PostMeta`, `TreatmentCard`, `GalleryGrid`/`GalleryPreview`, `AboutMe`, `AboutStats`, `Visit`, `GoogleReviews`, `LegalDocument`, `StatusPage`, `BackgroundVideo`, `CookieConsent`, `SiteHeader`, `SiteFooter`.
+Reuse before building. If a pattern below fits, use it as is. Shared components: `PageSection`, `BookingCta`, `Carousel`, `Monogram`, `FaqSection`/`FaqItem`, `BookingButton`/`MessageButton`, `ChannelLinks`, `Breadcrumbs`, `CategoryFilter`, `PostGrid`/`BlogCard`/`PostMeta`, `TreatmentCard`, `GalleryGrid`/`GalleryPreview`, `AboutMe`, `AboutStats`, `Steps`, `Visit`, `GoogleReviews`, `LegalDocument`, `StatusPage`, `BackgroundVideo`, `CookieConsent`, `SiteHeader`, `SiteFooter`.
 
 ### Buttons and links
 `.button` is only the shared base and always takes one level modifier. All levels share type (uppercase 0.75rem/700, `0.08em`), height (`padding: 0.8rem 1rem`), a 1px border and `--radius-control`. Labels are short Polish verbs ("Zarezerwuj wizytę", "Zapytaj o zabieg"). A button with a direct `.icon` child becomes an inline-flex row with a `1rem` icon.
@@ -176,7 +176,8 @@ One pattern: the global `.filter-row` driven by `useFilterRow` (`hooks/use-filte
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Values, trainings, price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a rotating `▾`. Hairlines only between questions.
-- **Numbered steps**: `<ol>` with circles carrying the number (§5). `Visit`: vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`.
+- **Numbered steps**: `Steps` (`components/steps/`), an `<ol>` with circles carrying the number (§5): vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`. Centred with a heading and a sentence (`Visit`); `align="start"` when each step holds a list (aftercare on treatment pages), with an `.eyebrow` title and the last line running to the content edge.
+- **Grouped list**: a long list split under `.eyebrow` labels (`h4`), each group its own list (contraindications on treatment pages).
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem`. Blog `PostMeta` uses decorative `1rem` icons (`CalendarDays`, `Clock`) instead of the dot.
 
 ### Cards

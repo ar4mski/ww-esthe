@@ -9,6 +9,22 @@ type ListSection = {
   ordered?: boolean;
 };
 
+type ItemGroup = {
+  heading: string;
+  items: string[];
+};
+
+/** A long list split into labelled groups: topics, or time steps for aftercare. */
+type GroupedListSection = {
+  heading: string;
+  groups: ItemGroup[];
+};
+
+type AftercareSection = GroupedListSection & {
+  /** A line under the steps, e.g. an invitation to ask questions. */
+  closing?: string;
+};
+
 type RecoverySection = ParagraphSection & {
   symptomsHeading: string;
   symptoms: string[];
@@ -38,9 +54,10 @@ export type Treatment = {
   forWho?: ParagraphSection;
   description: ParagraphSection;
   preparation: ListSection;
-  contraindications: ListSection;
+  contraindications: GroupedListSection;
   recovery: RecoverySection;
-  aftercare: ListSection;
+  /** Time steps in order, shown as numbered steps like the home page's visit. */
+  aftercare: AftercareSection;
   faqs: { question: string; answer: string }[];
 };
 
@@ -100,24 +117,44 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Aktywne infekcje i stany zapalne skóry w miejscu wykonywania zabiegu.",
-        "Choroby skóry w aktywnej fazie.",
-        "Ciąża .",
-        "Choroby autoimmunologiczne.",
-        "Zaburzenia krzepnięcia krwi.",
-        "Przyjmowanie leków przeciwzakrzepowych.",
-        "Skłonność do powstawania bliznowców.",
-        "Choroby nowotworowe.",
-        "Niewyrównana cukrzyca.",
-        "Epilepsja.",
-        "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
-        "Terapia doustnymi antybiotykami.",
-        "Aktywne infekcje organizmu.",
-        "Uszkodzenia, rany lub podrażnienia skóry w miejscu pigmentacji.",
-        "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
-        "Wiek poniżej 18 roku życia.",
-        "Nierealistyczne oczekiwania wobec efektu zabiegu.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywne infekcje i stany zapalne skóry w miejscu wykonywania zabiegu.",
+            "Choroby skóry w aktywnej fazie.",
+            "Uszkodzenia, rany lub podrażnienia skóry w miejscu pigmentacji.",
+            "Skłonność do powstawania bliznowców.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża.",
+            "Aktywne infekcje organizmu.",
+            "Choroby autoimmunologiczne.",
+            "Zaburzenia krzepnięcia krwi.",
+            "Choroby nowotworowe.",
+            "Niewyrównana cukrzyca.",
+            "Epilepsja.",
+            "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków przeciwzakrzepowych.",
+            "Terapia doustnymi antybiotykami.",
+            "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Wiek poniżej 18. roku życia.",
+            "Nierealistyczne oczekiwania wobec efektu zabiegu.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -145,20 +182,34 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez pierwsze dni nie należy dotykać brwi bez wcześniejszego umycia rąk.",
-        "Nie wolno zdrapywać ani odrywać powstających skórek i strupków.",
-        "Do czasu pełnego zagojenia należy unikać basenu, sauny oraz intensywnego wysiłku fizycznego.",
-        "Przez minimum 2 tygodnie należy zrezygnować z opalania i korzystania z solarium.",
-        "Na 3 dzień po zabiegu można zastosować wazelinę do delikatnego posmarowania.",
-        "Do czasu pełnego zagojenia nie stosować peelingów ani kosmetyków o silnym działaniu złuszczającym w okolicy brwi.",
-        "Nie nakładać makijażu bezpośrednio na obszar pigmentacji do czasu jego zagojenia.",
-        "Przez minimum 24-48 godzin po zabiegu należy unikać alkoholu.",
-        "Nie stosować w okolicy brwi produktów mogących powodować podrażnienie.",
-        "Po całkowitym zagojeniu należy chronić obszar brwi przed promieniowaniem UV, stosując SPF 50.",
-        "Nie wykonywać dodatkowych zabiegów kosmetologicznych w obrębie brwi do czasu pełnej regeneracji skóry.",
-        "W razie jakichkolwiek wątpliwości dotyczących procesu gojenia należy skonsultować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsze 3 dni",
+          items: [
+            "Przez minimum 24–48 godzin nie pij alkoholu.",
+            "Trzeciego dnia możesz delikatnie posmarować brwi wazeliną.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Nie dotykaj brwi bez wcześniejszego umycia rąk.",
+            "Nie zdrapuj ani nie odrywaj skórek i strupków.",
+            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
+            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
+            "Nie nakładaj makijażu na pigmentowany obszar.",
+            "Nie stosuj peelingów, kosmetyków złuszczających ani drażniących w okolicy brwi.",
+            "Nie wykonuj innych zabiegów w obrębie brwi.",
+          ],
+        },
+        {
+          heading: "Po zagojeniu",
+          items: [
+            "Chroń brwi przed słońcem kremem z SPF 50.",
+          ],
+        },
       ],
+      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
     },
     faqs: [
       {
@@ -221,26 +272,46 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Ciąża i karmienie piersią",
-        "Aktywna opryszczka",
-        "Stany zapalne w miejscu wykonywania zabiegu (zmiany ropne)",
-        "Infekcja, przeziębienie lub osłabienie organizmu",
-        "Cukrzyca, szczególnie niewyrównana",
-        "Epilepsja oraz niektóre choroby psychiczne",
-        "Łuszczyca i inne aktywne choroby skóry w miejscu zabiegu",
-        "Czynne choroby autoimmunologiczne",
-        "Leczenie przeciwkrzepliwe i zaburzenia krzepliwości krwi",
-        "Ziarniniakowe zapalenie skóry",
-        "Choroby nowotworowe - wymagana indywidualna kwalifikacja",
-        "Nadwrażliwość na kwas hialuronowy lub którykolwiek ze składników wypełniacza",
-        "Izotretynoina (Izotek) - w trakcie leczenia",
-        "Przyjmowanie leków zwiększających ryzyko krwawienia, w szczególności ASA i NLPZ",
-        "Aktywne leczenie antybiotykiem lub trwająca infekcja",
-        "Stały wypełniacz w miejscu planowanego zabiegu (np. Aquamid)",
-        "Dysmorfofobia i nierealistyczne oczekiwania dotyczące efektu zabiegu",
-        "Skłonność do powstawania bliznowców - przeciwwskazanie względne/indywidualna kwalifikacja",
-        "Inne istotne choroby lub przyjmowane leki mogące mieć wpływ na bezpieczeństwo zabiegu",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywna opryszczka",
+            "Stany zapalne w miejscu wykonywania zabiegu (zmiany ropne)",
+            "Łuszczyca i inne aktywne choroby skóry w miejscu zabiegu",
+            "Ziarniniakowe zapalenie skóry",
+            "Skłonność do powstawania bliznowców – przeciwwskazanie względne/indywidualna kwalifikacja",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i karmienie piersią",
+            "Infekcja, przeziębienie lub osłabienie organizmu",
+            "Cukrzyca, szczególnie niewyrównana",
+            "Epilepsja oraz niektóre choroby psychiczne",
+            "Czynne choroby autoimmunologiczne",
+            "Choroby nowotworowe – wymagana indywidualna kwalifikacja",
+            "Nadwrażliwość na kwas hialuronowy lub którykolwiek ze składników wypełniacza",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Leczenie przeciwkrzepliwe i zaburzenia krzepliwości krwi",
+            "Przyjmowanie leków zwiększających ryzyko krwawienia, w szczególności ASA i NLPZ",
+            "Izotretynoina (Izotek) – w trakcie leczenia",
+            "Aktywne leczenie antybiotykiem lub trwająca infekcja",
+            "Stały wypełniacz w miejscu planowanego zabiegu (np. Aquamid)",
+            "Inne istotne choroby lub przyjmowane leki mogące mieć wpływ na bezpieczeństwo zabiegu",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Dysmorfofobia i nierealistyczne oczekiwania dotyczące efektu zabiegu",
+          ],
+        },
       ],
     },
     recovery: {
@@ -262,19 +333,36 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Zachować szczególną higienę okolicy zabiegowej. Nie dotykać i nie malować ust przez minimum 24 godziny.",
-        "Po zabiegu modelowania ust regularnie nawilżać usta zaleconym preparatem przez okres gojenia.",
-        "Zmienić ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
-        "Nie spożywać alkoholu przez minimum 24-48 godzin po zabiegu.",
-        "Nie przyjmować bez konsultacji leków przeciwbólowych i przeciwzapalnych zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
-        "W dniu zabiegu unikać bardzo gorących i pikantnych potraw oraz napojów.",
-        "Nie układać ust w „dziubek”, nie pocierać warg o siebie i nie zagryzać ich.",
-        "Unikać sauny, solarium oraz intensywnego nagrzewania okolicy zabiegowej przez minimum 14 dni.",
-        "Przez kilka dni po zabiegu unikać spania w pozycji powodującej ucisk na usta.",
-        "Nie masować ani nie uciskać ust.",
+      groups: [
+        {
+          heading: "Pierwsza doba",
+          items: [
+            "Przez minimum 24 godziny nie dotykaj i nie maluj ust.",
+            "W dniu zabiegu unikaj bardzo gorących i pikantnych potraw oraz napojów.",
+          ],
+        },
+        {
+          heading: "Pierwsze 2 dni",
+          items: [
+            "Przez minimum 24–48 godzin nie pij alkoholu.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Dbaj o higienę okolicy ust. Zmień ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
+            "Regularnie nawilżaj usta zaleconym preparatem.",
+            "Nie układaj ust w „dziubek”, nie pocieraj warg o siebie, nie zagryzaj ich, nie masuj ani nie uciskaj.",
+            "Przez kilka dni unikaj spania w pozycji, w której uciskasz usta.",
+            "Bez konsultacji nie przyjmuj leków przeciwbólowych i przeciwzapalnych zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
+            "Przez minimum 2 tygodnie unikaj sauny, solarium i intensywnego nagrzewania okolicy ust.",
+          ],
+        },
       ],
+      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
     },
+
+
     faqs: [
       {
         question: "Na czym polega modelowanie ust?",
@@ -337,24 +425,44 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Aktywna opryszczka lub inne infekcje w obrębie ust.",
-        "Stany zapalne i zmiany skórne w miejscu wykonywania zabiegu.",
-        "Choroby skóry w aktywnej fazie.",
-        "Ciąża i okres karmienia piersią.",
-        "Choroby autoimmunologiczne.",
-        "Zaburzenia krzepnięcia krwi.",
-        "Przyjmowanie leków przeciwzakrzepowych.",
-        "Skłonność do powstawania bliznowców.",
-        "Choroby nowotworowe.",
-        "Niewyrównana cukrzyca.",
-        "Epilepsja.",
-        "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
-        "Przyjmowanie doustnych antybiotyków.",
-        "Aktywne infekcje organizmu.",
-        "Świeżo wykonane zabiegi medycyny estetycznej w obrębie ust.",
-        "Uszkodzenia, rany lub podrażnienia skóry ust.",
-        "Nierealistyczne oczekiwania wobec efektu zabiegu.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywna opryszczka lub inne infekcje w obrębie ust.",
+            "Stany zapalne i zmiany skórne w miejscu wykonywania zabiegu.",
+            "Choroby skóry w aktywnej fazie.",
+            "Uszkodzenia, rany lub podrażnienia skóry ust.",
+            "Skłonność do powstawania bliznowców.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i okres karmienia piersią.",
+            "Aktywne infekcje organizmu.",
+            "Choroby autoimmunologiczne.",
+            "Zaburzenia krzepnięcia krwi.",
+            "Choroby nowotworowe.",
+            "Niewyrównana cukrzyca.",
+            "Epilepsja.",
+            "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków przeciwzakrzepowych.",
+            "Przyjmowanie doustnych antybiotyków.",
+            "Świeżo wykonane zabiegi medycyny estetycznej w obrębie ust.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Nierealistyczne oczekiwania wobec efektu zabiegu.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -382,23 +490,37 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez pierwsze dni należy unikać dotykania ust bez umycia rąk.",
-        "Nie należy samodzielnie usuwać powstających skórek ani strupków.",
-        "Do czasu pełnego zagojenia należy unikać basenu, sauny oraz intensywnego wysiłku fizycznego.",
-        "Przez minimum 2 tygodnie należy zrezygnować z opalania i korzystania z solarium.",
-        "Nie należy przyjmować gorących płynów.",
-        "Stosować preparat przeznaczony do pielęgnacji ust po pigmentacji.",
-        "Nie stosować peelingów ani produktów o działaniu złuszczającym w obrębie ust do czasu pełnego zagojenia.",
-        "Przez minimum 48 godziny unikać wykonywania makijażu w bezpośrednim obszarze zabiegowym.",
-        "Nie spożywać alkoholu przez minimum 24-48 godzin po zabiegu.",
-        "Przez kilka dni po zabiegu unikać bardzo gorących, pikantnych i mocno drażniących produktów.",
-        "Nie korzystać z pomadek i kosmetyków do ust, które mogą podrażniać świeżo pigmentowaną skórę.",
-        "Po całkowitym zagojeniu należy stosować SPF 50 na usta.",
-        "W przypadku wystąpienia opryszczki lub innych niepokojących objawów należy skontaktować się z osobą wykonującą zabieg.",
-        "W razie jakichkolwiek wątpliwości dotyczących procesu gojenia należy skonsultować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsze 2 dni",
+          items: [
+            "Przez minimum 48 godzin nie nakładaj makijażu na pigmentowany obszar.",
+            "Przez minimum 24–48 godzin nie pij alkoholu.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Nie dotykaj ust bez umycia rąk.",
+            "Nie usuwaj samodzielnie skórek ani strupków.",
+            "Stosuj preparat do pielęgnacji ust po pigmentacji.",
+            "Przez kilka dni unikaj gorących napojów oraz bardzo gorących, pikantnych i drażniących potraw.",
+            "Nie używaj pomadek i kosmetyków do ust, które mogą podrażniać skórę, ani peelingów i produktów złuszczających.",
+            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
+            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
+          ],
+        },
+        {
+          heading: "Po zagojeniu",
+          items: [
+            "Stosuj na usta SPF 50.",
+          ],
+        },
       ],
+      closing: "Pojawiła się opryszczka lub coś Cię niepokoi? Napisz do mnie, sprawdzimy to razem.",
     },
+
+
     faqs: [
       {
         question: "Czy kolor ust po zabiegu będzie od razu taki jak docelowy?",
@@ -457,25 +579,45 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Aktywne infekcje i stany zapalne skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
-        "Choroby skóry w aktywnej fazie.",
-        "Choroby autoimmunologiczne.",
-        "Ciąża i okres karmienia piersią.",
-        "Skłonność do powstawania bliznowców.",
-        "Zaburzenia krzepnięcia krwi.",
-        "Przyjmowanie leków przeciwzakrzepowych.",
-        "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
-        "Choroby nowotworowe.",
-        "Aktywna opryszczka.",
-        "Niewyrównana cukrzyca.",
-        "Alergia lub nadwrażliwość na składniki stosowanego preparatu.",
-        "Stany zapalne lub uszkodzenia skóry w miejscu planowanego zabiegu.",
-        "Trwająca antybiotykoterapia doustna.",
-        "Epilepsja.",
-        "Wybrane choroby psychiczne.",
-        "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w miejscu planowanego zabiegu.",
-        "Nierealistyczne oczekiwania wobec efektów terapii.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywne infekcje i stany zapalne skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
+            "Choroby skóry w aktywnej fazie.",
+            "Aktywna opryszczka.",
+            "Stany zapalne lub uszkodzenia skóry w miejscu planowanego zabiegu.",
+            "Skłonność do powstawania bliznowców.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i okres karmienia piersią.",
+            "Choroby autoimmunologiczne.",
+            "Zaburzenia krzepnięcia krwi.",
+            "Choroby nowotworowe.",
+            "Niewyrównana cukrzyca.",
+            "Epilepsja.",
+            "Wybrane choroby psychiczne.",
+            "Alergia lub nadwrażliwość na składniki stosowanego preparatu.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków przeciwzakrzepowych.",
+            "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
+            "Trwająca antybiotykoterapia doustna.",
+            "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w miejscu planowanego zabiegu.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Nierealistyczne oczekiwania wobec efektów terapii.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -503,23 +645,38 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez minimum 24 godziny należy unikać intensywnego wysiłku fizycznego.",
-        "Przez minimum 2 tygodnie należy zrezygnować z opalania oraz korzystania z solarium.",
-        "Przez kilka dni należy unikać sauny, gorących kąpieli oraz innych czynników powodujących intensywne nagrzewanie skóry.",
-        "Do czasu pełnej regeneracji skóry należy zrezygnować z basenu.",
-        "Nie wykonywać peelingów ani nie stosować silnie złuszczających kosmetyków do czasu pełnego zagojenia skóry.",
-        "Przez minimum 24 godziny nie należy wykonywać makijażu w miejscu zabiegu.",
-        "Stosować delikatne kosmetyki przeznaczone do regeneracji skóry.",
-        "Nie dotykać i nie pocierać obszaru poddanego zabiegowi.",
-        "Zadbać o higienę skóry oraz używanie czystego ręcznika i poszewki.",
-        "Stosować ochronę przeciwsłoneczną SPF 50.",
-        "Przez minimum 24-48 godzin należy unikać spożywania alkoholu.",
-        "Zadbać o odpowiednie nawodnienie organizmu.",
-        "Jeżeli nie ma potrzeby, to nie stosować leków przeciwzapalnych.",
-        "W razie jakichkolwiek wątpliwości dotyczących procesu gojenia należy skonsultować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsza doba",
+          items: [
+            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+            "Przez minimum 24 godziny unikaj intensywnego wysiłku fizycznego.",
+          ],
+        },
+        {
+          heading: "Pierwsze 2 dni",
+          items: [
+            "Przez minimum 24–48 godzin nie pij alkoholu.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Nie dotykaj i nie pocieraj skóry po zabiegu.",
+            "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
+            "Stosuj delikatne kosmetyki do regeneracji skóry.",
+            "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
+            "Zrezygnuj z basenu, peelingów i silnie złuszczających kosmetyków.",
+            "Pij odpowiednio dużo wody.",
+            "Jeśli nie ma potrzeby, nie stosuj leków przeciwzapalnych.",
+            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Chroń skórę kremem z SPF 50.",
+          ],
+        },
       ],
+      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
     },
+
+
     faqs: [
       {
         question: "Czym różni się mezoterapia igłowa od mikroigłowej?",
@@ -573,25 +730,45 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Aktywne infekcje i choroby skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
-        "Choroby autoimmunologiczne.",
-        "Skłonność do powstawania bliznowców.",
-        "Ciąża i okres karmienia piersią.",
-        "Przyjmowanie leków przeciwzakrzepowych.",
-        "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
-        "Choroby nowotworowe.",
-        "Aktywna opryszczka.",
-        "Zaburzenia krzepnięcia krwi.",
-        "Wiek poniżej 18 lat.",
-        "Nadwrażliwość lub uczulenie na składniki preparatu.",
-        "Aktywne stany zapalne w miejscu planowanego zabiegu.",
-        "Wybrane choroby tkanki łącznej, m.in. RZS, MIZS, toczeń rumieniowaty, twardzina układowa, zapalenie skórno-mięśniowe oraz zapalenie naczyń.",
-        "Ziarniniakowe choroby skóry.",
-        "Dysmorfofobia.",
-        "Trwająca antybiotykoterapia doustna.",
-        "Epilepsja oraz niektóre choroby psychiczne.",
-        "Nierealistyczne oczekiwania wobec efektów zabiegu.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywne infekcje i choroby skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
+            "Aktywna opryszczka.",
+            "Aktywne stany zapalne w miejscu planowanego zabiegu.",
+            "Ziarniniakowe choroby skóry.",
+            "Skłonność do powstawania bliznowców.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i okres karmienia piersią.",
+            "Choroby autoimmunologiczne.",
+            "Wybrane choroby tkanki łącznej, m.in. RZS, MIZS, toczeń rumieniowaty, twardzina układowa, zapalenie skórno-mięśniowe oraz zapalenie naczyń.",
+            "Zaburzenia krzepnięcia krwi.",
+            "Choroby nowotworowe.",
+            "Epilepsja oraz niektóre choroby psychiczne.",
+            "Nadwrażliwość lub uczulenie na składniki preparatu.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków przeciwzakrzepowych.",
+            "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
+            "Trwająca antybiotykoterapia doustna.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Wiek poniżej 18 lat.",
+            "Dysmorfofobia.",
+            "Nierealistyczne oczekiwania wobec efektów zabiegu.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -618,23 +795,36 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez minimum 2 tygodnie należy unikać intensywnego nagrzewania organizmu, opalania oraz korzystania z sauny.",
-        "Do czasu pełnej regeneracji skóry należy ograniczyć intensywny wysiłek fizyczny, treningi, korzystanie z basenu, depilację oraz peelingi i silnie złuszczające preparaty.",
-        "Stosować produkty przeznaczone do regeneracji i odbudowy bariery skóry.",
-        "Miejsce poddane iniekcji powinno być utrzymywane w czystości.",
-        "Należy szczególnie zadbać o higienę obszaru zabiegowego, w tym wymienić ręcznik i poszewkę na poduszkę.",
-        "Przez minimum 24 godziny nie należy wykonywać makijażu w miejscu zabiegu.",
-        "Stosować krem z wysoką ochroną przeciwsłoneczną SPF 50.",
-        "Przez minimum 3 dni po zabiegu należy zrezygnować ze spożywania alkoholu.",
-        "Zadbać o odpowiednie nawodnienie organizmu, zwiększając ilość wypijanej wody.",
-        "Nie stosować leków przeciwzapalnych bez wcześniejszej konsultacji.",
-        "Przy skłonności do opryszczki można zastosować Heviran",
-        "W przypadku tendencji do powstawania obrzęków lub siniaków można przyjąć Aescin,",
-        "W przypadku bólu można stosować paracetamol,",
-        "W przypadku wystąpienia niepokojących objawów lub jakichkolwiek wątpliwości należy skontaktować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsza doba",
+          items: [
+            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+          ],
+        },
+        {
+          heading: "Pierwsze 3 dni",
+          items: [
+            "Przez minimum 3 dni nie pij alkoholu.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Utrzymuj miejsce iniekcji w czystości, wymień ręcznik i poszewkę na poduszkę.",
+            "Pij więcej wody niż zwykle.",
+            "Nie stosuj leków przeciwzapalnych bez wcześniejszej konsultacji. W razie bólu możesz przyjąć paracetamol.",
+            "Przy skłonności do opryszczki możesz zastosować Heviran, a przy tendencji do obrzęków lub siniaków Aescin.",
+            "Do pełnej regeneracji skóry ogranicz treningi, basen, depilację oraz peelingi i silnie złuszczające preparaty.",
+            "Stosuj produkty do regeneracji bariery skóry.",
+            "Przez minimum 2 tygodnie unikaj intensywnego nagrzewania organizmu, opalania i sauny. Chroń skórę kremem z SPF 50.",
+          ],
+        },
       ],
+      closing: "Pojawiły się niepokojące objawy lub masz wątpliwości? Napisz do mnie, sprawdzimy to razem.",
     },
+
+
     faqs: [
       {
         question: "Jak działają stymulatory tkankowe?",
@@ -690,25 +880,50 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Aktywne infekcje i stany zapalne skóry.",
-        "Choroby skóry w aktywnej fazie.",
-        "Choroby autoimmunologiczne.",
-        "Ciąża i okres karmienia piersią.",
-        "Choroby nowotworowe.",
-        "Zaburzenia krzepnięcia krwi.",
-        "Przyjmowanie leków przeciwzakrzepowych.",
-        "Skłonność do powstawania bliznowców.",
-        "Aktywna opryszczka w miejscu zabiegu.",
-        "Niewyrównana cukrzyca.",
-        "Epilepsja.",
-        "Wszczepiony rozrusznik serca lub inne aktywne implanty elektroniczne.",
-        "Implanty metalowe w obszarze poddawanym zabiegowi.",
-        "Alergia lub nadwrażliwość na stosowane preparaty.",
-        "Uszkodzenia, rany lub podrażnienia skóry w miejscu zabiegu.",
-        "Trwająca antybiotykoterapia doustna.",
-        "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w obszarze zabiegowym.",
-        "Nierealistyczne oczekiwania wobec efektów zabiegu.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywne infekcje i stany zapalne skóry.",
+            "Choroby skóry w aktywnej fazie.",
+            "Aktywna opryszczka w miejscu zabiegu.",
+            "Uszkodzenia, rany lub podrażnienia skóry w miejscu zabiegu.",
+            "Skłonność do powstawania bliznowców.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i okres karmienia piersią.",
+            "Choroby autoimmunologiczne.",
+            "Choroby nowotworowe.",
+            "Zaburzenia krzepnięcia krwi.",
+            "Niewyrównana cukrzyca.",
+            "Epilepsja.",
+            "Alergia lub nadwrażliwość na stosowane preparaty.",
+          ],
+        },
+        {
+          heading: "Implanty",
+          items: [
+            "Wszczepiony rozrusznik serca lub inne aktywne implanty elektroniczne.",
+            "Implanty metalowe w obszarze poddawanym zabiegowi.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków przeciwzakrzepowych.",
+            "Trwająca antybiotykoterapia doustna.",
+            "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w obszarze zabiegowym.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Nierealistyczne oczekiwania wobec efektów zabiegu.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -736,23 +951,37 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez minimum 24-48 godzin należy unikać intensywnego wysiłku fizycznego.",
-        "Przez minimum 2 tygodnie należy zrezygnować z opalania oraz korzystania z solarium.",
-        "Przez kilka dni należy unikać sauny, gorących kąpieli oraz innych czynników powodujących intensywne nagrzewanie skóry.",
-        "Do czasu pełnej regeneracji skóry należy zrezygnować z basenu.",
-        "Nie wykonywać peelingów oraz nie stosować silnie złuszczających preparatów do czasu pełnego zagojenia skóry.",
-        "Przez minimum 24 godziny nie należy wykonywać makijażu w miejscu zabiegu.",
-        "Stosować delikatne preparaty przeznaczone do regeneracji i odbudowy bariery skóry.",
-        "Nie dotykać, nie pocierać ani nie drapać obszaru poddanego zabiegowi.",
-        "Zadbać o odpowiednią higienę skóry oraz używanie czystego ręcznika i poszewki.",
-        "Codziennie stosować ochronę przeciwsłoneczną SPF 50.",
-        "Przez minimum 24-48 godzin należy unikać spożywania alkoholu.",
-        "Zadbać o odpowiednie nawodnienie organizmu.",
-        "Nie stosować produktów zawierających retinoidy, kwasy lub inne silnie działające substancje do czasu pełnej regeneracji skóry.",
-        "W razie jakichkolwiek wątpliwości dotyczących procesu gojenia należy skonsultować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsza doba",
+          items: [
+            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+          ],
+        },
+        {
+          heading: "Pierwsze 2 dni",
+          items: [
+            "Przez minimum 24–48 godzin unikaj intensywnego wysiłku fizycznego i alkoholu.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Nie dotykaj, nie pocieraj i nie drap skóry po zabiegu.",
+            "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
+            "Stosuj delikatne preparaty do regeneracji i odbudowy bariery skóry.",
+            "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
+            "Zrezygnuj z basenu, peelingów i silnie złuszczających preparatów.",
+            "Nie stosuj produktów z retinoidami, kwasami ani innymi silnie działającymi substancjami.",
+            "Pij odpowiednio dużo wody.",
+            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Codziennie stosuj ochronę przeciwsłoneczną SPF 50.",
+          ],
+        },
       ],
+      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
     },
+
+
     faqs: [
       {
         question: "Na czym polega radiofrekwencja mikroigłowa?",
@@ -813,22 +1042,42 @@ export const treatments: Treatment[] = [
     },
     contraindications: {
       heading: "Przeciwwskazania",
-      items: [
-        "Ciąża i okres karmienia piersią.",
-        "Aktywne infekcje i stany zapalne skóry w miejscu zabiegowym.",
-        "Choroby skóry w aktywnej fazie.",
-        "Świeża opalenizna lub niedawne korzystanie z solarium.",
-        "Przyjmowanie leków i stosowanie preparatów o działaniu fotouczulającym.",
-        "Aktywna opryszczka w obrębie miejsca zabiegowego.",
-        "Skłonność do powstawania bliznowców.",
-        "Zaburzenia gojenia skóry.",
-        "Niektóre choroby autoimmunologiczne.",
-        "Niewyrównana cukrzyca.",
-        "Choroby nowotworowe – wymagają indywidualnej kwalifikacji.",
-        "Epilepsja, szczególnie jeżeli występuje nadwrażliwość na bodźce świetlne.",
-        "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
-        "Wszelkie zmiany skórne wymagające wcześniejszej diagnostyki.",
-        "Wiek poniżej 18 roku życia.",
+      groups: [
+        {
+          heading: "Skóra",
+          items: [
+            "Aktywne infekcje i stany zapalne skóry w miejscu zabiegowym.",
+            "Choroby skóry w aktywnej fazie.",
+            "Świeża opalenizna lub niedawne korzystanie z solarium.",
+            "Aktywna opryszczka w obrębie miejsca zabiegowego.",
+            "Skłonność do powstawania bliznowców.",
+            "Zaburzenia gojenia skóry.",
+            "Wszelkie zmiany skórne wymagające wcześniejszej diagnostyki.",
+          ],
+        },
+        {
+          heading: "Zdrowie",
+          items: [
+            "Ciąża i okres karmienia piersią.",
+            "Niektóre choroby autoimmunologiczne.",
+            "Niewyrównana cukrzyca.",
+            "Choroby nowotworowe – wymagają indywidualnej kwalifikacji.",
+            "Epilepsja, szczególnie jeżeli występuje nadwrażliwość na bodźce świetlne.",
+          ],
+        },
+        {
+          heading: "Leki i zabiegi",
+          items: [
+            "Przyjmowanie leków i stosowanie preparatów o działaniu fotouczulającym.",
+            "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
+          ],
+        },
+        {
+          heading: "Pozostałe",
+          items: [
+            "Wiek poniżej 18. roku życia.",
+          ],
+        },
       ],
     },
     recovery: {
@@ -856,18 +1105,33 @@ export const treatments: Treatment[] = [
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      items: [
-        "Przez pierwsze dni należy unikać dotykania i pocierania obszaru poddanego zabiegowi.",
-        "Nie wolno zdrapywać ani odrywać powstających strupków.",
-        "Należy utrzymywać okolicę zabiegową w czystości i stosować się do zaleceń dotyczących pielęgnacji.",
-        "Przez kilka dni należy unikać sauny, basenu, gorących kąpieli i intensywnego wysiłku fizycznego.",
-        "Do czasu pełnego zagojenia należy unikać stosowania peelingów oraz kosmetyków o silnym działaniu złuszczającym w okolicy brwi.",
-        "Nie należy nakładać makijażu bezpośrednio na obszar zabiegowy do czasu jego zagojenia.",
-        "Należy unikać ekspozycji na promieniowanie UV.",
-        "Po zagojeniu skóry należy regularnie stosować ochronę przeciwsłoneczną SPF 50.",
-        "Nie należy wykonywać kolejnego zabiegu laserowego przed upływem zalecanego czasu regeneracji.",
-        "W przypadku wystąpienia niepokojących objawów należy skontaktować się z osobą wykonującą zabieg.",
+      groups: [
+        {
+          heading: "Pierwsze dni",
+          items: [
+            "Nie dotykaj i nie pocieraj okolicy zabiegowej.",
+            "Unikaj sauny, basenu, gorących kąpieli i intensywnego wysiłku fizycznego.",
+          ],
+        },
+        {
+          heading: "Do zagojenia",
+          items: [
+            "Nie zdrapuj ani nie odrywaj strupków.",
+            "Utrzymuj okolicę zabiegową w czystości i stosuj się do zaleceń pielęgnacyjnych.",
+            "Nie stosuj peelingów ani kosmetyków o silnym działaniu złuszczającym w okolicy brwi.",
+            "Nie nakładaj makijażu na obszar zabiegowy.",
+            "Unikaj promieniowania UV.",
+          ],
+        },
+        {
+          heading: "Po zagojeniu",
+          items: [
+            "Regularnie stosuj ochronę przeciwsłoneczną SPF 50.",
+            "Kolejny zabieg laserowy jest możliwy dopiero po zalecanym czasie regeneracji.",
+          ],
+        },
       ],
+      closing: "Pojawiły się niepokojące objawy? Napisz do mnie, sprawdzimy to razem.",
     },
     faqs: [
       {

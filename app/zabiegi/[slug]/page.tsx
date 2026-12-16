@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -10,6 +11,7 @@ import { FaqSection } from "@/components/faq-section";
 import type { GalleryCategory } from "@/components/gallery-grid/gallery-items";
 import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
+import { Steps } from "@/components/steps";
 import { createPageMetadata, getOgImage } from "@/data/page-metadata";
 import { getTreatmentJsonLd } from "@/data/structured-data";
 import { getTreatmentShowcase } from "@/data/treatment-showcase";
@@ -227,10 +229,17 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             <h3 className={styles.groupHeading}>
               {treatment.contraindications.heading}
             </h3>
-            <SectionItems
-              className={styles.contraindications}
-              items={treatment.contraindications.items}
-            />
+            {treatment.contraindications.groups.map((group) => (
+              <Fragment key={group.heading}>
+                <h4 className={`eyebrow ${styles.listLabel}`}>
+                  {group.heading}
+                </h4>
+                <SectionItems
+                  className={styles.denseList}
+                  items={group.items}
+                />
+              </Fragment>
+            ))}
             <aside className={styles.note}>
               <p className={styles.noteQuestion}>{before.note.question}</p>
               <p className={styles.noteText}>{before.note.text}</p>
@@ -262,20 +271,33 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             {treatment.recovery.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <h4
-              id="objawy-pozabiegowe"
-              className={`eyebrow ${styles.symptomsLabel} ${styles.anchorSection}`}
-            >
+          </div>
+          <div id="objawy-pozabiegowe" className={styles.anchorSection}>
+            <h4 className={`eyebrow ${styles.listLabel}`}>
               {treatment.recovery.symptomsHeading}
             </h4>
-            <SectionItems items={treatment.recovery.symptoms} />
+            <SectionItems
+              className={`${styles.denseList} ${styles.symptoms}`}
+              items={treatment.recovery.symptoms}
+            />
           </div>
-          <div id="zalecenia-pozabiegowe" className={styles.anchorSection}>
-            <h3 className={styles.groupHeading}>
-              {treatment.aftercare.heading}
-            </h3>
-            <SectionItems items={treatment.aftercare.items} />
-          </div>
+        </div>
+        <div
+          id="zalecenia-pozabiegowe"
+          className={`${styles.anchorSection} ${styles.aftercare}`}
+        >
+          <h3 className={styles.groupHeading}>{treatment.aftercare.heading}</h3>
+          <Steps
+            align="start"
+            steps={treatment.aftercare.groups.map((group) => ({
+              key: group.heading,
+              title: <h4 className="eyebrow">{group.heading}</h4>,
+              content: <SectionItems items={group.items} />,
+            }))}
+          />
+          {treatment.aftercare.closing && (
+            <p className={styles.closing}>{treatment.aftercare.closing}</p>
+          )}
         </div>
       </PageSection>
 
