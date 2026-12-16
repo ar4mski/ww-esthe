@@ -135,9 +135,9 @@ export const SiteHeaderShell = ({
         aria-label={isMenuOpen ? "Zamknij menu" : "Otwórz menu"}
         onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
       >
-        <span className="block h-px w-5 bg-current" />
-        <span className="block h-px w-5 bg-current" />
-        <span className="block h-px w-5 bg-current" />
+        <span className={styles.menuLine} />
+        <span className={styles.menuLine} />
+        <span className={styles.menuLine} />
       </button>
       {children}
     </header>
