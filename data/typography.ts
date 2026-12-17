@@ -28,3 +28,28 @@ const applyNbsp = (value: unknown): unknown => {
 export const withNbsp = <T>(data: T): T =>
   // The result has the same shape as the input; only string contents change.
   applyNbsp(data) as T;
+
+type HastNode = {
+  type: string;
+  tagName?: string;
+  value?: string;
+  children?: HastNode[];
+};
+
+// Code keeps its spaces exactly as written.
+const skippedTags = new Set(["code", "pre"]);
+
+const applyNbspToText = (node: HastNode) => {
+  if (node.type === "text" && node.value) {
+    node.value = nbsp(node.value);
+  }
+
+  if (node.tagName && skippedTags.has(node.tagName)) {
+    return;
+  }
+
+  node.children?.forEach(applyNbspToText);
+};
+
+// Rehype plugin for blog posts: applies nbsp() to the visible text of an article.
+export const rehypeNbsp = () => (tree: HastNode) => applyNbspToText(tree);

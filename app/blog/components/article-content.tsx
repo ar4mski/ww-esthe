@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
+import { rehypeNbsp } from "@/data/typography";
+
 import styles from "./article-content.module.css";
 
 type ArticleContentProps = {
@@ -64,6 +66,10 @@ const components = {
 
 export const ArticleContent = ({ source }: ArticleContentProps) => (
   <div className={styles.content}>
-    <MDXRemote source={source} components={components} />
+    <MDXRemote
+      source={source}
+      components={components}
+      options={{ mdxOptions: { rehypePlugins: [rehypeNbsp] } }}
+    />
   </div>
 );
