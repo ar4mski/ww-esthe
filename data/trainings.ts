@@ -6,6 +6,8 @@ export type Training = {
   organizer?: string;
   // "YYYY-MM-DD", "YYYY-MM" or "YYYY", as provided; only the year is shown.
   date?: string;
+  // Extra detail for the meta line, e.g. the course length.
+  note?: string;
 };
 
 // Videos are decorative (the card text says what they show), so they have no alt.
@@ -16,8 +18,6 @@ export type TrainingMedia =
 // A featured training is shown as a card with its own video or photo.
 export type FeaturedTraining = Training & {
   media: TrainingMedia;
-  // Extra detail for the meta line, e.g. the course length.
-  note?: string;
 };
 
 export const featuredTrainings: FeaturedTraining[] = [
@@ -57,8 +57,7 @@ export const featuredTrainings: FeaturedTraining[] = [
   },
 ];
 
-// Newest first.
-export const otherTrainings: Training[] = [
+const otherTrainings: Training[] = [
   {
     category: "Wolumetria",
     title: "Wolumetria twarzy",
@@ -102,3 +101,10 @@ export const otherTrainings: Training[] = [
     date: "2023-03-02",
   },
 ];
+
+// The full list repeats the featured trainings, newest first. Dates compare as
+// strings, so a bare year sorts after the dated trainings of that year.
+export const allTrainings: Training[] = [
+  ...featuredTrainings,
+  ...otherTrainings,
+].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));

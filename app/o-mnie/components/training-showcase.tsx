@@ -1,10 +1,6 @@
-import { featuredTrainings, otherTrainings } from "@/data/trainings";
+import { allTrainings, featuredTrainings } from "@/data/trainings";
 
-import {
-  getTrainingMeta,
-  getTrainingYear,
-  TrainingCard,
-} from "./training-card";
+import { getTrainingMeta, TrainingCard } from "./training-card";
 import styles from "./training-showcase.module.css";
 
 export const TrainingShowcase = () => (
@@ -14,24 +10,24 @@ export const TrainingShowcase = () => (
         <TrainingCard key={training.title} training={training} />
       ))}
     </ul>
-    {otherTrainings.length > 0 && (
-      <div className={styles.others}>
-        <h3>Pozostałe szkolenia</h3>
-        <ul className={styles.otherList}>
-          {otherTrainings.map((training) => {
-            const meta = getTrainingMeta(training);
+    <div className={styles.list}>
+      <h3>Wszystkie szkolenia</h3>
+      <ul className={styles.listItems}>
+        {allTrainings.map((training) => {
+          const meta = getTrainingMeta(training);
 
-            return (
-              <li className={styles.otherItem} key={training.title}>
-                <p className={styles.otherYear}>{getTrainingYear(training)}</p>
-                <p className={styles.otherTitle}>{training.title}</p>
-                {meta && <p className={styles.otherMeta}>{meta}</p>}
-                <p className={styles.otherCategory}>{training.category}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    )}
+          return (
+            <li className={styles.item} key={training.title}>
+              <p className={styles.itemYear}>{training.date?.slice(0, 4)}</p>
+              <p className={styles.itemTitle}>{training.title}</p>
+              {meta && <p className={styles.itemMeta}>{meta}</p>}
+              <p className={`eyebrow ${styles.itemCategory}`}>
+                {training.category}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   </>
 );

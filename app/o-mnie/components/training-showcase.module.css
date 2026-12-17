@@ -104,67 +104,29 @@
   }
 }
 
-/* Year in its own column, divided from the text by a hairline on tablet. */
 .caption {
-  column-gap: 1.25rem;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  margin-top: 1.125rem;
-
-  @media (min-width: 640px) {
-    margin-top: 0;
-  }
-
-  /* Desktop: the year moves above the title, so the title gets the whole
-     width of the narrow column. */
-  @media (min-width: 1024px) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
-}
-
-.captionYear {
-  color: var(--foreground);
-  font-family: var(--font-display), var(--font-geist-sans), Arial, sans-serif;
-  font-size: var(--heading-3-size);
-  font-weight: 300;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
-  margin: 0;
-
-  @media (min-width: 640px) {
-    border-right: 1px solid var(--line);
-    padding-right: 1.25rem;
-  }
-
-  /* The voucher rule under the year (.rule-below) shows only on desktop. */
-  &::after {
-    display: none;
-  }
-
-  @media (min-width: 1024px) {
-    border-right: 0;
-    font-size: 1.0625rem;
-    padding-right: 0;
-
-    &::after {
-      display: block;
-    }
-  }
-}
-
-.body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  grid-column: 2;
+  margin-top: 1.125rem;
   min-width: 0;
 
   h3 {
     margin: 0;
   }
+
+  @media (min-width: 640px) {
+    margin-top: 0;
+  }
+
+  @media (min-width: 1024px) {
+    margin-top: 1.25rem;
+  }
+}
+
+.category {
+  line-height: 1.5;
+  margin: 0;
 }
 
 .meta {
@@ -173,13 +135,7 @@
   margin: 0;
 }
 
-.category {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.others {
+.list {
   margin-top: 3rem;
 
   h3 {
@@ -191,7 +147,7 @@
   }
 }
 
-.otherList {
+.listItems {
   border-bottom: 1px solid var(--line);
   list-style: none;
   margin: 0;
@@ -200,7 +156,7 @@
 
 /* Mobile: year | title, organizer and category stacked. From tablet the
    category moves to its own column on the right. */
-.otherItem {
+.item {
   align-items: baseline;
   border-top: 1px solid var(--line);
   column-gap: 1rem;
@@ -220,7 +176,7 @@
   }
 }
 
-.otherYear {
+.itemYear {
   color: var(--foreground);
   font-family: var(--font-display), var(--font-geist-sans), Arial, sans-serif;
   font-size: 1.0625rem;
@@ -229,7 +185,7 @@
   margin: 0;
 }
 
-.otherTitle {
+.itemTitle {
   color: var(--foreground);
   font-family: var(--font-display), var(--font-geist-sans), Arial, sans-serif;
   font-size: var(--heading-3-size);
@@ -241,20 +197,22 @@
   text-transform: uppercase;
 }
 
-.otherMeta,
-.otherCategory {
-  font-size: 0.85rem;
+.itemMeta,
+.itemCategory {
   grid-column: 2;
   line-height: 1.5;
   margin: 0;
 }
 
-.otherMeta {
+.itemMeta {
   font-size: 0.9375rem;
 }
 
-.otherCategory {
+.itemCategory {
+  margin-top: 0.25rem;
+
   @media (min-width: 640px) {
+    margin-top: 0;
     grid-column: 3;
     grid-row: 1 / span 2;
     text-align: end;

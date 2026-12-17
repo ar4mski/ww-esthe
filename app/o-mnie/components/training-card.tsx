@@ -5,14 +5,9 @@ import type { FeaturedTraining, Training } from "@/data/trainings";
 import styles from "./training-showcase.module.css";
 import { TrainingVideo } from "./training-video";
 
-// The year is shown in its own column, so the meta line leaves it out.
-export const getTrainingMeta = ({
-  organizer,
-  note,
-}: Training & { note?: string }) =>
+// The year is shown only in the full list, in its own column.
+export const getTrainingMeta = ({ organizer, note }: Training) =>
   [organizer, note].filter(Boolean).join(" · ");
-
-export const getTrainingYear = ({ date }: Training) => date?.slice(0, 4);
 
 type TrainingCardProps = {
   training: FeaturedTraining;
@@ -21,7 +16,6 @@ type TrainingCardProps = {
 export const TrainingCard = ({ training }: TrainingCardProps) => {
   const { category, title, media } = training;
   const meta = getTrainingMeta(training);
-  const year = getTrainingYear(training);
 
   return (
     <li className={styles.card}>
@@ -38,14 +32,9 @@ export const TrainingCard = ({ training }: TrainingCardProps) => {
         )}
       </div>
       <div className={styles.caption}>
-        {year && (
-          <p className={`rule-below ${styles.captionYear}`}>{year}</p>
-        )}
-        <div className={styles.body}>
-          <h3>{title}</h3>
-          {meta && <p className={styles.meta}>{meta}</p>}
-          <p className={styles.category}>{category}</p>
-        </div>
+        <h3>{title}</h3>
+        {meta && <p className={styles.meta}>{meta}</p>}
+        <p className={`eyebrow ${styles.category}`}>{category}</p>
       </div>
     </li>
   );

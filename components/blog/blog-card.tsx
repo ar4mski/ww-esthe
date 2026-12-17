@@ -22,7 +22,7 @@ export const BlogCard = ({ post }: BlogCardProps) => (
         sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
       />
     </div>
-    <p className={styles.category}>{post.category.label}</p>
+    <p className={`eyebrow ${styles.category}`}>{post.category.label}</p>
     <h3 className={`${styles.title} heading-text`}>{post.title}</h3>
     <p className={styles.description}>{post.description}</p>
     <PostMeta date={post.date} readingTimeMinutes={post.readingTimeMinutes} />

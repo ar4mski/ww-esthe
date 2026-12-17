@@ -52,11 +52,7 @@ a.card {
 }
 
 .category {
-  color: var(--beige);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
   margin-bottom: 0.6rem;
-  text-transform: uppercase;
 }
 
 .title {
