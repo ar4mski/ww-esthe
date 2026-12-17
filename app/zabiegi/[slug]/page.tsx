@@ -15,7 +15,9 @@ import { Steps } from "@/components/steps";
 import { createPageMetadata, getOgImage } from "@/data/page-metadata";
 import { getTreatmentJsonLd } from "@/data/structured-data";
 import { getTreatmentShowcase } from "@/data/treatment-showcase";
+import { siteConfig } from "@/data/site-config";
 import {
+  aftercareStages,
   getTreatment,
   getTreatmentFacts,
   getTreatmentImage,
@@ -289,15 +291,33 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
           <h3 className={styles.groupHeading}>{treatment.aftercare.heading}</h3>
           <Steps
             align="start"
-            steps={treatment.aftercare.groups.map((group) => ({
-              key: group.heading,
-              title: <h4 className="eyebrow">{group.heading}</h4>,
-              content: <SectionItems items={group.items} />,
-            }))}
+            highlightFirst={false}
+            steps={aftercareStages.flatMap(({ key, label }) => {
+              const items = treatment.aftercare.stages[key];
+
+              return items
+                ? [
+                    {
+                      key,
+                      title: <h4 className="eyebrow">{label}</h4>,
+                      content: <SectionItems items={items} />,
+                    },
+                  ]
+                : [];
+            })}
           />
-          {treatment.aftercare.closing && (
-            <p className={styles.closing}>{treatment.aftercare.closing}</p>
-          )}
+          <p className={styles.closing}>
+            {treatment.aftercare.contactQuestion}{" "}
+            <a
+              className="inline-link"
+              href={siteConfig.messageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {after.contact.link}
+            </a>
+            {after.contact.rest}
+          </p>
         </div>
       </PageSection>
 

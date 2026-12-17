@@ -12,11 +12,17 @@ type StepsProps = {
   steps: Step[];
   /** Desktop alignment: "start" for steps whose content is a list. */
   align?: "center" | "start";
+  /** Fills the first circle ("you start here"); off when all steps weigh the same. */
+  highlightFirst?: boolean;
 };
 
-export const Steps = ({ steps, align = "center" }: StepsProps) => (
+export const Steps = ({
+  steps,
+  align = "center",
+  highlightFirst = true,
+}: StepsProps) => (
   <ol
-    className={`${styles.steps} ${align === "start" ? styles.alignStart : ""}`}
+    className={`${styles.steps} ${align === "start" ? styles.alignStart : ""} ${highlightFirst ? styles.highlightFirst : ""}`}
   >
     {steps.map(({ key, title, content }, index) => (
       <li key={key} className={styles.step}>

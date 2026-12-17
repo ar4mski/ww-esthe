@@ -16,15 +16,27 @@ type ItemGroup = {
   items: string[];
 };
 
-/** A long list split into labelled groups: topics, or time steps for aftercare. */
+/** A long list split into labelled topic groups. */
 type GroupedListSection = {
   heading: string;
   groups: ItemGroup[];
 };
 
-type AftercareSection = GroupedListSection & {
-  /** A line under the steps, e.g. an invitation to ask questions. */
-  closing?: string;
+/** The same stages, in this order, on every treatment page. */
+export const aftercareStages = [
+  { key: "firstTwoDays", label: "Pierwsze 48 godzin" },
+  { key: "untilHealed", label: "Do zagojenia" },
+  { key: "afterHealing", label: "Po zagojeniu" },
+] as const;
+
+export type AftercareStage = (typeof aftercareStages)[number]["key"];
+
+/** Each item sits in the stage it ends in; a longer duration is said in the item itself. */
+type AftercareSection = {
+  heading: string;
+  stages: Partial<Record<AftercareStage, string[]>>;
+  /** Opens the line under the steps, followed by the message link. */
+  contactQuestion: string;
 };
 
 type RecoverySection = ParagraphSection & {
@@ -58,7 +70,7 @@ export type Treatment = {
   preparation: ListSection;
   contraindications: GroupedListSection;
   recovery: RecoverySection;
-  /** Time steps in order, shown as numbered steps like the home page's visit. */
+  /** Shown as numbered steps, like the home page's visit. */
   aftercare: AftercareSection;
   faqs: { question: string; answer: string }[];
 };
@@ -184,35 +196,27 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsze 3 dni",
-          items: [
-            "Przez minimum 24–48 godzin nie pij alkoholu.",
-            "Trzeciego dnia możesz delikatnie posmarować brwi wazeliną.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Nie dotykaj brwi bez wcześniejszego umycia rąk.",
-            "Nie zdrapuj ani nie odrywaj skórek i strupków.",
-            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
-            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
-            "Nie nakładaj makijażu na pigmentowany obszar.",
-            "Nie stosuj peelingów, kosmetyków złuszczających ani drażniących w okolicy brwi.",
-            "Nie wykonuj innych zabiegów w obrębie brwi.",
-          ],
-        },
-        {
-          heading: "Po zagojeniu",
-          items: [
-            "Chroń brwi przed słońcem kremem z SPF 50.",
-          ],
-        },
-      ],
-      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 24–48 godzin nie pij alkoholu.",
+        ],
+        untilHealed: [
+          "Trzeciego dnia możesz delikatnie posmarować brwi wazeliną.",
+          "Nie dotykaj brwi bez wcześniejszego umycia rąk.",
+          "Nie zdrapuj ani nie odrywaj skórek i strupków.",
+          "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
+          "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
+          "Nie nakładaj makijażu na pigmentowany obszar.",
+          "Nie stosuj peelingów, kosmetyków złuszczających ani drażniących w okolicy brwi.",
+          "Nie wykonuj innych zabiegów w obrębie brwi.",
+        ],
+        afterHealing: [
+          "Chroń brwi przed słońcem kremem z SPF 50.",
+        ],
+      },
+      contactQuestion: "Masz wątpliwości w trakcie gojenia?",
     },
+
     faqs: [
       {
         question: "Jak dobierany jest kształt brwi?",
@@ -335,34 +339,24 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsza doba",
-          items: [
-            "Przez minimum 24 godziny nie dotykaj i nie maluj ust.",
-            "W dniu zabiegu unikaj bardzo gorących i pikantnych potraw oraz napojów.",
-          ],
-        },
-        {
-          heading: "Pierwsze 2 dni",
-          items: [
-            "Przez minimum 24–48 godzin nie pij alkoholu.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Dbaj o higienę okolicy ust. Zmień ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
-            "Regularnie nawilżaj usta zaleconym preparatem.",
-            "Nie układaj ust w „dziubek”, nie pocieraj warg o siebie, nie zagryzaj ich, nie masuj ani nie uciskaj.",
-            "Przez kilka dni unikaj spania w pozycji, w której uciskasz usta.",
-            "Bez konsultacji nie przyjmuj leków przeciwbólowych i przeciwzapalnych zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
-            "Przez minimum 2 tygodnie unikaj sauny, solarium i intensywnego nagrzewania okolicy ust.",
-          ],
-        },
-      ],
-      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 24 godziny nie dotykaj i nie maluj ust.",
+          "W dniu zabiegu unikaj bardzo gorących i pikantnych potraw oraz napojów.",
+          "Przez minimum 24–48 godzin nie pij alkoholu.",
+        ],
+        untilHealed: [
+          "Dbaj o higienę okolicy ust. Zmień ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
+          "Regularnie nawilżaj usta zaleconym preparatem.",
+          "Nie układaj ust w „dziubek”, nie pocieraj warg o siebie, nie zagryzaj ich, nie masuj ani nie uciskaj.",
+          "Przez kilka dni unikaj spania w pozycji, w której uciskasz usta.",
+          "Bez konsultacji nie przyjmuj leków przeciwbólowych i przeciwzapalnych zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
+          "Przez minimum 2 tygodnie unikaj sauny, solarium i intensywnego nagrzewania okolicy ust.",
+        ],
+      },
+      contactQuestion: "Masz wątpliwości w trakcie gojenia?",
     },
+
 
 
     faqs: [
@@ -492,35 +486,27 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsze 2 dni",
-          items: [
-            "Przez minimum 48 godzin nie nakładaj makijażu na pigmentowany obszar.",
-            "Przez minimum 24–48 godzin nie pij alkoholu.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Nie dotykaj ust bez umycia rąk.",
-            "Nie usuwaj samodzielnie skórek ani strupków.",
-            "Stosuj preparat do pielęgnacji ust po pigmentacji.",
-            "Przez kilka dni unikaj gorących napojów oraz bardzo gorących, pikantnych i drażniących potraw.",
-            "Nie używaj pomadek i kosmetyków do ust, które mogą podrażniać skórę, ani peelingów i produktów złuszczających.",
-            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
-            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
-          ],
-        },
-        {
-          heading: "Po zagojeniu",
-          items: [
-            "Stosuj na usta SPF 50.",
-          ],
-        },
-      ],
-      closing: "Pojawiła się opryszczka lub coś Cię niepokoi? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 48 godzin nie nakładaj makijażu na pigmentowany obszar.",
+          "Przez minimum 24–48 godzin nie pij alkoholu.",
+        ],
+        untilHealed: [
+          "Nie dotykaj ust bez umycia rąk.",
+          "Nie usuwaj samodzielnie skórek ani strupków.",
+          "Stosuj preparat do pielęgnacji ust po pigmentacji.",
+          "Przez kilka dni unikaj gorących napojów oraz bardzo gorących, pikantnych i drażniących potraw.",
+          "Nie używaj pomadek i kosmetyków do ust, które mogą podrażniać skórę, ani peelingów i produktów złuszczających.",
+          "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
+          "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
+        ],
+        afterHealing: [
+          "Stosuj na usta SPF 50.",
+        ],
+      },
+      contactQuestion: "Pojawiła się opryszczka lub coś Cię niepokoi?",
     },
+
 
 
     faqs: [
@@ -647,36 +633,26 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsza doba",
-          items: [
-            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
-            "Przez minimum 24 godziny unikaj intensywnego wysiłku fizycznego.",
-          ],
-        },
-        {
-          heading: "Pierwsze 2 dni",
-          items: [
-            "Przez minimum 24–48 godzin nie pij alkoholu.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Nie dotykaj i nie pocieraj skóry po zabiegu.",
-            "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
-            "Stosuj delikatne kosmetyki do regeneracji skóry.",
-            "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
-            "Zrezygnuj z basenu, peelingów i silnie złuszczających kosmetyków.",
-            "Pij odpowiednio dużo wody.",
-            "Jeśli nie ma potrzeby, nie stosuj leków przeciwzapalnych.",
-            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Chroń skórę kremem z SPF 50.",
-          ],
-        },
-      ],
-      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+          "Przez minimum 24 godziny unikaj intensywnego wysiłku fizycznego.",
+          "Przez minimum 24–48 godzin nie pij alkoholu.",
+        ],
+        untilHealed: [
+          "Nie dotykaj i nie pocieraj skóry po zabiegu.",
+          "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
+          "Stosuj delikatne kosmetyki do regeneracji skóry.",
+          "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
+          "Zrezygnuj z basenu, peelingów i silnie złuszczających kosmetyków.",
+          "Pij odpowiednio dużo wody.",
+          "Jeśli nie ma potrzeby, nie stosuj leków przeciwzapalnych.",
+          "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Chroń skórę kremem z SPF 50.",
+        ],
+      },
+      contactQuestion: "Masz wątpliwości w trakcie gojenia?",
     },
+
 
 
     faqs: [
@@ -797,34 +773,24 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsza doba",
-          items: [
-            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
-          ],
-        },
-        {
-          heading: "Pierwsze 3 dni",
-          items: [
-            "Przez minimum 3 dni nie pij alkoholu.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Utrzymuj miejsce iniekcji w czystości, wymień ręcznik i poszewkę na poduszkę.",
-            "Pij więcej wody niż zwykle.",
-            "Nie stosuj leków przeciwzapalnych bez wcześniejszej konsultacji. W razie bólu możesz przyjąć paracetamol.",
-            "Przy skłonności do opryszczki możesz zastosować Heviran, a przy tendencji do obrzęków lub siniaków Aescin.",
-            "Do pełnej regeneracji skóry ogranicz treningi, basen, depilację oraz peelingi i silnie złuszczające preparaty.",
-            "Stosuj produkty do regeneracji bariery skóry.",
-            "Przez minimum 2 tygodnie unikaj intensywnego nagrzewania organizmu, opalania i sauny. Chroń skórę kremem z SPF 50.",
-          ],
-        },
-      ],
-      closing: "Pojawiły się niepokojące objawy lub masz wątpliwości? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+        ],
+        untilHealed: [
+          "Przez minimum 3 dni nie pij alkoholu.",
+          "Utrzymuj miejsce iniekcji w czystości, wymień ręcznik i poszewkę na poduszkę.",
+          "Pij więcej wody niż zwykle.",
+          "Nie stosuj leków przeciwzapalnych bez wcześniejszej konsultacji. W razie bólu możesz przyjąć paracetamol.",
+          "Przy skłonności do opryszczki możesz zastosować Heviran, a przy tendencji do obrzęków lub siniaków Aescin.",
+          "Do pełnej regeneracji skóry ogranicz treningi, basen, depilację oraz peelingi i silnie złuszczające preparaty.",
+          "Stosuj produkty do regeneracji bariery skóry.",
+          "Przez minimum 2 tygodnie unikaj intensywnego nagrzewania organizmu, opalania i sauny. Chroń skórę kremem z SPF 50.",
+        ],
+      },
+      contactQuestion: "Pojawiły się niepokojące objawy lub masz wątpliwości?",
     },
+
 
 
     faqs: [
@@ -953,35 +919,25 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsza doba",
-          items: [
-            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
-          ],
-        },
-        {
-          heading: "Pierwsze 2 dni",
-          items: [
-            "Przez minimum 24–48 godzin unikaj intensywnego wysiłku fizycznego i alkoholu.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Nie dotykaj, nie pocieraj i nie drap skóry po zabiegu.",
-            "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
-            "Stosuj delikatne preparaty do regeneracji i odbudowy bariery skóry.",
-            "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
-            "Zrezygnuj z basenu, peelingów i silnie złuszczających preparatów.",
-            "Nie stosuj produktów z retinoidami, kwasami ani innymi silnie działającymi substancjami.",
-            "Pij odpowiednio dużo wody.",
-            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Codziennie stosuj ochronę przeciwsłoneczną SPF 50.",
-          ],
-        },
-      ],
-      closing: "Masz wątpliwości w trakcie gojenia? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        firstTwoDays: [
+          "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+          "Przez minimum 24–48 godzin unikaj intensywnego wysiłku fizycznego i alkoholu.",
+        ],
+        untilHealed: [
+          "Nie dotykaj, nie pocieraj i nie drap skóry po zabiegu.",
+          "Dbaj o higienę skóry, używaj czystego ręcznika i poszewki.",
+          "Stosuj delikatne preparaty do regeneracji i odbudowy bariery skóry.",
+          "Przez kilka dni unikaj sauny, gorących kąpieli i innego intensywnego nagrzewania skóry.",
+          "Zrezygnuj z basenu, peelingów i silnie złuszczających preparatów.",
+          "Nie stosuj produktów z retinoidami, kwasami ani innymi silnie działającymi substancjami.",
+          "Pij odpowiednio dużo wody.",
+          "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium. Codziennie stosuj ochronę przeciwsłoneczną SPF 50.",
+        ],
+      },
+      contactQuestion: "Masz wątpliwości w trakcie gojenia?",
     },
+
 
 
     faqs: [
@@ -1107,34 +1063,24 @@ export const treatments: Treatment[] = withNbsp([
     },
     aftercare: {
       heading: "Zalecenia pozabiegowe",
-      groups: [
-        {
-          heading: "Pierwsze dni",
-          items: [
-            "Nie dotykaj i nie pocieraj okolicy zabiegowej.",
-            "Unikaj sauny, basenu, gorących kąpieli i intensywnego wysiłku fizycznego.",
-          ],
-        },
-        {
-          heading: "Do zagojenia",
-          items: [
-            "Nie zdrapuj ani nie odrywaj strupków.",
-            "Utrzymuj okolicę zabiegową w czystości i stosuj się do zaleceń pielęgnacyjnych.",
-            "Nie stosuj peelingów ani kosmetyków o silnym działaniu złuszczającym w okolicy brwi.",
-            "Nie nakładaj makijażu na obszar zabiegowy.",
-            "Unikaj promieniowania UV.",
-          ],
-        },
-        {
-          heading: "Po zagojeniu",
-          items: [
-            "Regularnie stosuj ochronę przeciwsłoneczną SPF 50.",
-            "Kolejny zabieg laserowy jest możliwy dopiero po zalecanym czasie regeneracji.",
-          ],
-        },
-      ],
-      closing: "Pojawiły się niepokojące objawy? Napisz do mnie, sprawdzimy to razem.",
+      stages: {
+        untilHealed: [
+          "Przez pierwsze dni nie dotykaj i nie pocieraj okolicy zabiegowej.",
+          "Przez kilka dni unikaj sauny, basenu, gorących kąpieli i intensywnego wysiłku fizycznego.",
+          "Nie zdrapuj ani nie odrywaj strupków.",
+          "Utrzymuj okolicę zabiegową w czystości i stosuj się do zaleceń pielęgnacyjnych.",
+          "Nie stosuj peelingów ani kosmetyków o silnym działaniu złuszczającym w okolicy brwi.",
+          "Nie nakładaj makijażu na obszar zabiegowy.",
+          "Unikaj promieniowania UV.",
+        ],
+        afterHealing: [
+          "Regularnie stosuj ochronę przeciwsłoneczną SPF 50.",
+          "Kolejny zabieg laserowy jest możliwy dopiero po zalecanym czasie regeneracji.",
+        ],
+      },
+      contactQuestion: "Pojawiły się niepokojące objawy?",
     },
+
     faqs: [
       {
         question:
@@ -1197,6 +1143,10 @@ export const treatmentPageContent = {
   after: {
     eyebrow: "Po zabiegu",
     title: "Gojenie i pielęgnacja",
+    contact: {
+      link: "Napisz do mnie",
+      rest: ", sprawdzimy to razem.",
+    },
   },
 };
 

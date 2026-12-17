@@ -179,7 +179,7 @@ One pattern: the global `.filter-row` driven by `useFilterRow` (`hooks/use-filte
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Values, trainings, price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a rotating `▾`. Hairlines only between questions.
-- **Numbered steps**: `Steps` (`components/steps/`), an `<ol>` with circles carrying the number (§5): vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`. Centred with a heading and a sentence (`Visit`); `align="start"` when each step holds a list (aftercare on treatment pages), with an `.eyebrow` title and the last line running to the content edge.
+- **Numbered steps**: `Steps` (`components/steps/`), an `<ol>` with circles carrying the number (§5): vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`. Centred with a heading and a sentence (`Visit`); `align="start"` when each step holds a list (aftercare on treatment pages), with an `.eyebrow` title and the last line running to the content edge. The filled first circle means "you start here"; turn it off (`highlightFirst={false}`) when all steps weigh the same.
 - **Grouped list**: a long list split under `.eyebrow` labels (`h4`), each group its own list (contraindications on treatment pages).
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem`. Blog `PostMeta` uses decorative `1rem` icons (`CalendarDays`, `Clock`) instead of the dot.
 
