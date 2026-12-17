@@ -77,6 +77,7 @@ All heading sizes are fluid `clamp()` tokens; never write a new `clamp()` or a f
 - **Readable measure**: headings in `.section-heading` max `38rem`; paragraphs about `28–42rem`; article body `42rem`. Long headings may be capped in `ch`.
 - **Justified text** (client request): only long running text, through the global `.text-justified` class on the wrapper (never on the global `p`). It justifies `p` descendants on mobile and desktop but not on tablet, where columns are too narrow. There is no automatic hyphenation (`hyphens: auto` looks poor in Polish), so keep justified blocks long and wide. Lists, headings, cards, the blog, legal pages, FAQ answers, hero descriptions and centred text are never justified.
 - Numbers in tables of hours or prices use `font-variant-numeric: tabular-nums`.
+- **One-letter words**: "a, i, o, u, w, z" never end a line. Data collections pass through `withNbsp()` from `data/typography.ts`, which adds a non-breaking space after them; use `nbsp()` for a single string.
 - **Dashes**: an en dash (–) without spaces in ranges ("2–3 godziny", "350–600 zł", "09:00–18:00", "poniedziałek–piątek") and with spaces as a dash in a sentence ("zabieg – bez bólu"). Never a hyphen or an em dash for either; a hyphen only joins words ("biało-czerwony").
 
 ## 4. Layout

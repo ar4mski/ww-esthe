@@ -1,4 +1,6 @@
-export const contactFaqs = [
+import { withNbsp } from "./typography";
+
+export const contactFaqs = withNbsp([
   {
     question: "Jak przygotować się do wizyty?",
     answer:
@@ -34,4 +36,4 @@ export const contactFaqs = [
     answer:
       "Napisz jak najszybciej przez wybrany komunikator, a wspólnie ustalimy nowy termin. Szczegóły dotyczące odwołania wizyty znajdziesz w regulaminie.",
   },
-] as const;
+] as const);

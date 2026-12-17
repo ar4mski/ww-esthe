@@ -1,3 +1,5 @@
+import { withNbsp } from "./typography";
+
 type ParagraphSection = {
   heading: string;
   paragraphs: string[];
@@ -73,7 +75,7 @@ export const treatmentImages: Record<string, string> = {
   "rf-radiofrekwencja": "/images/treatments/rf-radiofrekwencja/cover.jpg",
 };
 
-export const treatments: Treatment[] = [
+export const treatments: Treatment[] = withNbsp([
   {
     slug: "makijaz-permanentny-brwi",
     title: "Makijaż permanentny brwi",
@@ -1181,7 +1183,7 @@ export const treatments: Treatment[] = [
   }
 
   return 0;
-});
+}));
 
 export const treatmentPageContent = {
   before: {

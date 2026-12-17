@@ -4,6 +4,8 @@ import { cache } from "react";
 
 import matter from "gray-matter";
 
+import { nbsp } from "./typography";
+
 const BLOG_DIRECTORY = path.join(process.cwd(), "content", "blog");
 const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
 const WORDS_PER_MINUTE = 200;
@@ -94,7 +96,7 @@ const parsePost = (source: string, file: string): BlogPost => {
     );
   }
 
-  const title = requireString(data.title, "title", file);
+  const title = nbsp(requireString(data.title, "title", file));
   const tags: unknown = data.tags ?? [];
 
   if (!Array.isArray(tags) || tags.some((tag) => typeof tag !== "string")) {
@@ -104,7 +106,7 @@ const parsePost = (source: string, file: string): BlogPost => {
   return {
     slug: file.replace(/\.mdx$/, ""),
     title,
-    description: requireString(data.description, "description", file),
+    description: nbsp(requireString(data.description, "description", file)),
     date: parseDate(data.date, file),
     updatedDate:
       data.updatedDate === undefined

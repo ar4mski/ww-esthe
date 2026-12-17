@@ -1,9 +1,11 @@
+import { withNbsp } from "./typography";
+
 export interface VisitStepData {
   text: string;
   title: string;
 }
 
-export const visitSteps: VisitStepData[] = [
+export const visitSteps: VisitStepData[] = withNbsp([
   {
     title: "Konsultacja",
     text: "Rozmawiamy o Twoich oczekiwaniach. Konsultacja trwa 15–30 minut i jest częścią każdej wizyty.",
@@ -20,4 +22,4 @@ export const visitSteps: VisitStepData[] = [
     title: "Pielęgnacja po wizycie",
     text: "Otrzymujesz jasne zalecenia i krem do pielęgnacji w domu, aby wspierać gojenie.",
   },
-];
+]);
