@@ -2,9 +2,12 @@ import Image from "next/image";
 
 import { AboutStats } from "@/components/about-stats";
 import { BookingButton, MessageButton } from "@/components/cta-buttons";
+import { aboutPageContent } from "@/data/about";
 import aboutHeroImage from "@/public/images/heroes/about/hero.jpg";
 
 import styles from "./about-hero.module.css";
+
+const { titleLines, lead, messageLabel } = aboutPageContent.hero;
 
 export const AboutHero = () => (
   <section className={styles.hero} aria-labelledby="about-hero-title">
@@ -23,24 +26,24 @@ export const AboutHero = () => (
 
     <div className={styles.intro}>
       <h1 id="about-hero-title">
-        <span className={styles.titleLine}>Cześć!</span>{" "}
-        <span className={styles.titleLine}>Miło mi, że tu jesteś.</span>
+        {titleLines.map((line, index) => (
+          <span key={line} className={styles.titleLine}>
+            {index > 0 && " "}
+            {line}
+          </span>
+        ))}
       </h1>
     </div>
 
     <div className={styles.body}>
-      <p className={styles.lead}>
-        Nazywam się Wiktoria i od ponad 5 lat rozwijam swoją pasję do branży
-        beauty. To, co początkowo było zainteresowaniem estetyką i pielęgnacją,
-        z czasem stało się ważną częścią mojego życia zawodowego.
-      </p>
+      <p className={styles.lead}>{lead}</p>
 
       <div className={styles.summary}>
         <AboutStats className={styles.stats} />
 
         <div className={`button-group ${styles.actions}`}>
           <BookingButton />
-          <MessageButton>Napisz do mnie</MessageButton>
+          <MessageButton>{messageLabel}</MessageButton>
         </div>
       </div>
     </div>

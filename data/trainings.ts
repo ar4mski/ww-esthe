@@ -1,3 +1,5 @@
+import { withNbsp } from "./typography";
+
 // One entry per training, in the format the owner provides: category, title,
 // organizer, date. Missing organizer or date is simply left out of the meta line.
 export type Training = {
@@ -20,7 +22,7 @@ export type FeaturedTraining = Training & {
   media: TrainingMedia;
 };
 
-export const featuredTrainings: FeaturedTraining[] = [
+export const featuredTrainings: FeaturedTraining[] = withNbsp([
   {
     category: "Modelowanie ust",
     title: "Modelowanie ust – Masterclass",
@@ -55,9 +57,9 @@ export const featuredTrainings: FeaturedTraining[] = [
       poster: "/images/trainings/training-prabucka-poster.jpg",
     },
   },
-];
+]);
 
-const otherTrainings: Training[] = [
+const otherTrainings: Training[] = withNbsp([
   {
     category: "Wolumetria",
     title: "Wolumetria twarzy",
@@ -100,7 +102,7 @@ const otherTrainings: Training[] = [
     organizer: "PMU Academy, Monika Kapusta",
     date: "2023-03-02",
   },
-];
+]);
 
 // The full list repeats the featured trainings, newest first. Dates compare as
 // strings, so a bare year sorts after the dated trainings of that year.

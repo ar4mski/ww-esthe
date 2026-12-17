@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageSection } from "@/components/page-section";
 import { TreatmentCard } from "@/components/treatment-card";
 import { getAllPosts } from "@/data/blog";
+import { homeHeroTitle, homePageContent } from "@/data/home";
 import { createPageMetadata } from "@/data/page-metadata";
 import { siteConfig } from "@/data/site-config";
 import {
@@ -35,15 +36,17 @@ export const metadata: Metadata = createPageMetadata({
 
 export default async function Home() {
   const latestPosts = (await getAllPosts()).slice(0, 3);
+  const { hero, treatments: treatmentsSection, about, visit, gallery, blog } =
+    homePageContent;
 
   return (
     <>
       <JsonLd data={getWebSiteJsonLd()} />
       <JsonLd data={getLocalBusinessJsonLd()} />
       <HomeHero
-        eyebrow="Estetyka, która zaczyna się od Ciebie"
-        title="Naturalne piękno w dobrych rękach."
-        description="Makijaż permanentny, modelowanie ust i kosmetologia estetyczna w Szczecinie."
+        eyebrow={hero.eyebrow}
+        title={homeHeroTitle}
+        description={hero.description}
         video="/video/hero-home.mp4"
         videoPoster={homeVideoPoster}
         desktopCutout={homeDesktopCutout}
@@ -56,11 +59,11 @@ export default async function Home() {
 
       <PageSection
         id="popularne-zabiegi"
-        title="Zabiegi"
-        description="Wybrane zabiegi dopasowane do Twoich potrzeb."
+        title={treatmentsSection.title}
+        description={treatmentsSection.description}
         action={
           <Link className={`text-link ${styles.desktopLink}`} href="/zabiegi">
-            Poznaj całą ofertę
+            {treatmentsSection.allLink}
           </Link>
         }
       >
@@ -74,26 +77,22 @@ export default async function Home() {
           ))}
           <CarouselMoreCard
             href="/zabiegi"
-            title="Wszystkie zabiegi"
-            text="Stymulatory tkankowe, radiofrekwencja mikroigłowa, laserowe usuwanie makijażu permanentnego i inne zabiegi kosmetologii estetycznej."
-            linkLabel="Poznaj całą ofertę"
+            title={treatmentsSection.moreCard.title}
+            text={treatmentsSection.moreCard.text}
+            linkLabel={treatmentsSection.allLink}
             variant="monogram"
           />
         </Carousel>
       </PageSection>
 
-      <AboutMe
-        title="Estetyka poparta wiedzą medyczną."
-        text="Certyfikowane szkolenia z zabiegów makijażu permanentnego, modelowania ust, stymulatorów tkankowych i wielu innych."
-        wide
-      />
+      <AboutMe title={about.title} text={about.text} wide />
 
       <PageSection
         id="wizyta-krok-po-kroku"
         className={`section-surface ${styles.visitSection}`}
         headingClassName={styles.visitHeading}
-        title="Twoja wizyta krok po kroku"
-        description="Bez pośpiechu i niespodzianek. Zanim zaczniemy, wiesz dokładnie, co Cię czeka."
+        title={visit.title}
+        description={visit.description}
       >
         <Visit />
       </PageSection>
@@ -101,8 +100,8 @@ export default async function Home() {
       <PageSection
         id="homepage-gallery"
         className={styles.gallerySection}
-        title="Moje prace"
-        description="Zobacz efekty zabiegów i poznaj moją estetykę."
+        title={gallery.title}
+        description={gallery.description}
       >
         <HomeShowcase />
       </PageSection>
@@ -112,11 +111,11 @@ export default async function Home() {
       {latestPosts.length > 0 && (
         <PageSection
           id="homepage-blog"
-          title="Wiedza o pięknie"
-          description="Piszę o tym, o co najczęściej pytacie mnie w gabinecie: jak się przygotować, czego się spodziewać i jak dbać o efekt."
+          title={blog.title}
+          description={blog.description}
           action={
             <Link className={`text-link ${styles.desktopLink}`} href="/blog">
-              Wszystkie artykuły
+              {blog.allLink}
             </Link>
           }
         >
@@ -126,9 +125,9 @@ export default async function Home() {
             ))}
             <CarouselMoreCard
               href="/blog"
-              title="Wszystkie artykuły"
-              text="Praktyczne porady o pielęgnacji i zabiegach – wszystko, co warto wiedzieć przed wizytą i po niej."
-              linkLabel="Czytaj więcej"
+              title={blog.moreCard.title}
+              text={blog.moreCard.text}
+              linkLabel={blog.moreCard.linkLabel}
               variant="minimal"
               image="/images/gallery/inne/social-10.jpg"
             />

@@ -4,7 +4,7 @@ import { cache } from "react";
 
 import matter from "gray-matter";
 
-import { nbsp } from "./typography";
+import { nbsp, withNbsp } from "./typography";
 
 const BLOG_DIRECTORY = path.join(process.cwd(), "content", "blog");
 const PUBLISHING_TIME_ZONE = "Europe/Warsaw";
@@ -17,6 +17,13 @@ export const blogCategories = [
   { slug: "medycyna-estetyczna", label: "Medycyna estetyczna" },
   { slug: "aktualnosci", label: "Aktualności" },
 ] as const;
+
+export const blogPageContent = withNbsp({
+  title: "Wiedza o pięknie",
+  description:
+    "Porady, inspiracje i rzetelna wiedza o makijażu permanentnym, pielęgnacji i zabiegach medycyny estetycznej.",
+  latestTitle: "Najnowsze artykuły",
+});
 
 export type BlogCategory = (typeof blogCategories)[number];
 
