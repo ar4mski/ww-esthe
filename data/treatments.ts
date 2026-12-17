@@ -40,7 +40,7 @@ export type Treatment = {
   sessionCount: string;
   /** Short line under the session count, e.g. when a touch-up follows. */
   sessionNote?: string;
-  /** Short form, e.g. "4-5 tyg."; shown in the "Po zabiegu" numbers row. */
+  /** Short form, e.g. "4–5 tyg."; shown in the "Po zabiegu" numbers row. */
   finalEffectTime?: string;
   imageAlt: string;
   /** Page title for search results; defaults to "{title} w Szczecinie". */
@@ -79,7 +79,7 @@ export const treatments: Treatment[] = [
     title: "Makijaż permanentny brwi",
     shortDescription:
       "Naturalnie podkreślone brwi, dopasowane do rysów twarzy i typu urody. Indywidualny dobór kształtu, koloru i techniki to klucz do perfekcyjnego efektu.",
-    duration: "2-3 godziny",
+    duration: "2–3 godziny",
     price: "800 zł",
     recoveryTime: "14 dni",
     sessionCount: "2",
@@ -236,9 +236,9 @@ export const treatments: Treatment[] = [
       "Powiększanie i modelowanie ust w Szczecinie: pełniejsze, symetryczne usta z zachowaniem proporcji twarzy i naturalnego efektu.",
     duration: "50 minut",
     price: "700 zł",
-    recoveryTime: "2-7 dni",
+    recoveryTime: "2–7 dni",
     sessionCount: "1",
-    finalEffectTime: "4-5 tyg.",
+    finalEffectTime: "4–5 tyg.",
     imageAlt: "Zdjęcie ust związane z zabiegiem modelowania.",
     seoTitle: "Powiększanie i modelowanie ust w Szczecinie",
     forWho: {
@@ -251,10 +251,10 @@ export const treatments: Treatment[] = [
       heading: "Na czym polega zabieg",
       paragraphs: [
         "To zabieg, którego celem jest poprawa kształtu, proporcji oraz objętości ust z zachowaniem naturalnej harmonii.",
-        "Zabieg wykonywany jest z wykorzystaniem preparatu na bazie kwasu hialuronowego - substancji naturalnie występującej w organizmie, odpowiedzialnej m.in. za utrzymanie odpowiedniego poziomu nawilżenia i objętości tkanek.",
+        "Zabieg wykonywany jest z wykorzystaniem preparatu na bazie kwasu hialuronowego – substancji naturalnie występującej w organizmie, odpowiedzialnej m.in. za utrzymanie odpowiedniego poziomu nawilżenia i objętości tkanek.",
         "Każdy zabieg poprzedzony jest szczegółową konsultacją, podczas której analizowane są proporcje ust, oczekiwania pacjentki oraz ewentualne przeciwwskazania. Na tej podstawie dobierana jest odpowiednia technika oraz ilość preparatu, tak aby uzyskany efekt był dopasowany indywidualnie do oczekiwań pacjentki.",
         "W zależności od potrzeb zabieg może obejmować delikatne zwiększenie objętości, podkreślenie konturu czerwieni wargowej, poprawę symetrii, modelowanie łuku Kupidyna czy przywrócenie utraconej objętości.",
-        "Bezpośrednio po zabiegu może wystąpić przejściowy obrzęk, zaczerwienienie lub niewielkie zasinienie w miejscu podania preparatu. Jest to naturalna reakcja tkanek na zabieg. Ostateczny efekt ocenia się po ustąpieniu obrzęku i pełnym ułożeniu preparatu w tkankach, zazwyczaj po około 3-4 tygodniach.",
+        "Bezpośrednio po zabiegu może wystąpić przejściowy obrzęk, zaczerwienienie lub niewielkie zasinienie w miejscu podania preparatu. Jest to naturalna reakcja tkanek na zabieg. Ostateczny efekt ocenia się po ustąpieniu obrzęku i pełnym ułożeniu preparatu w tkankach, zazwyczaj po około 3–4 tygodniach.",
         "Trwałość efektu jest indywidualna i zależy m.in. od zastosowanego preparatu, metabolizmu organizmu, stylu życia oraz indywidualnych predyspozycji. Zazwyczaj efekt utrzymuje się przez kilka do kilkunastu miesięcy.",
       ],
     },
@@ -262,10 +262,10 @@ export const treatments: Treatment[] = [
       heading: "Przygotowanie",
       ordered: true,
       items: [
-        "Na 2-3 dni przed zabiegiem zadbaj o regularne picie wody — około 2-3 litrów dziennie.",
-        "Nie spożywaj alkoholu minimum 24-48 godzin przed planowanym zabiegiem.",
+        "Na 2–3 dni przed zabiegiem zadbaj o regularne picie wody – około 2–3 litrów dziennie.",
+        "Nie spożywaj alkoholu minimum 24–48 godzin przed planowanym zabiegiem.",
         "Na minimum 48 godzin przed zabiegiem, o ile jest to możliwe i bezpieczne, unikaj leków przeciwbólowych i przeciwzapalnych z grupy NLPZ.",
-        "Przy tendencji do opryszczki należy przyjąć heviran w dawce 600-800 mg / dziennie przez ok 3 dni przed zabiegiem.",
+        "Przy tendencji do opryszczki należy przyjąć heviran w dawce 600–800 mg / dziennie przez ok 3 dni przed zabiegiem.",
         "Po zakończeniu antybiotykoterapii warto odczekać do pełnego powrotu do zdrowia i skonsultować termin zabiegu. W przypadku infekcji, gorączki lub złego samopoczucia zabieg należy przełożyć.",
         "Zrezygnuj z kawy, napojów energetycznych oraz intensywnego wysiłku fizycznego bezpośrednio przed wizytą.",
       ],
@@ -318,7 +318,7 @@ export const treatments: Treatment[] = [
       heading: "Reakcje pozabiegowe",
       paragraphs: [
         "Techniki iniekcji stosowane podczas zabiegu nie są mocno traumatyczne dla tkanek. Po zabiegu może jednak wystąpić przejściowy obrzęk i tkliwość.",
-        "Preparat stabilizuje się w tkankach w kolejnych tygodniach, dlatego efekt końcowy oceniamy po około 4-5 tygodniach od zabiegu.",
+        "Preparat stabilizuje się w tkankach w kolejnych tygodniach, dlatego efekt końcowy oceniamy po około 4–5 tygodniach od zabiegu.",
         "Do około 2 tygodni mogą być wyczuwalne niewielkie nierówności lub zgrubienia, które w większości przypadków ustępują samoistnie.",
       ],
       symptomsHeading: "Najczęstsze objawy",
@@ -391,11 +391,11 @@ export const treatments: Treatment[] = [
     title: "Makijaż permanentny ust",
     shortDescription:
       "Podkreślenie naturalnego koloru i kształtu ust, z efektem dopasowanym do urody. Subtelne podkreślenie, które dodaje ustom harmonii i wyrazistości.",
-    duration: "2-3 godziny",
+    duration: "2–3 godziny",
     price: "800 zł",
-    recoveryTime: "7-14 dni",
+    recoveryTime: "7–14 dni",
     sessionCount: "2",
-    sessionNote: "dopigmentowanie po 4-6 tyg.",
+    sessionNote: "dopigmentowanie po 4–6 tyg.",
     imageAlt: "Makijaż permanentny ust.",
     forWho: {
       heading: "Dla kogo jest zabieg?",
@@ -420,7 +420,7 @@ export const treatments: Treatment[] = [
         "Przez kilka dni przed zabiegiem należy zadbać o odpowiednie nawodnienie organizmu.",
         "Na kilka dni przed pigmentacją należy unikać intensywnego opalania oraz korzystania z solarium.",
         "W dniu zabiegu zaleca się ograniczenie kawy i napojów energetycznych.",
-        "Usta powinny być w dobrej kondycji — bez aktywnej opryszczki, pęknięć, ran czy innych zmian w miejscu wykonywania zabiegu.",
+        "Usta powinny być w dobrej kondycji – bez aktywnej opryszczki, pęknięć, ran czy innych zmian w miejscu wykonywania zabiegu.",
       ],
     },
     contraindications: {
@@ -545,10 +545,10 @@ export const treatments: Treatment[] = [
     title: "Mezoterapia igłowa i mikroigłowa",
     shortDescription:
       "Intensywna pielęgnacja skóry od wewnątrz, ukierunkowana na poprawę nawilżenia, jędrności i promienności. Skóra, która wygląda zdrowo, świeżo i naturalnie.",
-    duration: "60-90 minut",
-    price: "350-600 zł",
-    recoveryTime: "1-3 dni",
-    sessionCount: "3-6",
+    duration: "60–90 minut",
+    price: "350–600 zł",
+    recoveryTime: "1–3 dni",
+    sessionCount: "3–6",
     imageAlt: "Zabieg mezoterapii igłowej i mikroigłowej.",
     forWho: {
       heading: "Dla kogo jest zabieg?",
@@ -701,9 +701,9 @@ export const treatments: Treatment[] = [
     shortDescription:
       "Wsparcie naturalnych procesów regeneracji skóry, poprawa jej jędrności i elastyczności. Subtelne efekty, które podkreślają piękno i pomagają zachować świeży wygląd.",
     duration: "50 minut",
-    price: "350-900 zł",
-    recoveryTime: "1-3 dni",
-    sessionCount: "1-3",
+    price: "350–900 zł",
+    recoveryTime: "1–3 dni",
+    sessionCount: "1–3",
     imageAlt: "Zabieg stymulatorami tkankowymi.",
     forWho: {
       heading: "Dla kogo przeznaczony jest zabieg?",
@@ -723,7 +723,7 @@ export const treatments: Treatment[] = [
       items: [
         "Na minimum 72 godziny przed zabiegiem należy unikać leków przeciwbólowych i przeciwzapalnych z grupy NLPZ oraz preparatów wpływających na krzepliwość krwi. Należy również zrezygnować ze spożywania alkoholu.",
         "Od zakończenia antybiotykoterapii powinny upłynąć co najmniej 2 tygodnie.",
-        "Przez 2-3 dni poprzedzające zabieg należy zadbać o odpowiednie nawodnienie organizmu.",
+        "Przez 2–3 dni poprzedzające zabieg należy zadbać o odpowiednie nawodnienie organizmu.",
         "W przypadku skłonności do powstawania siniaków można wcześniej skonsultować stosowanie preparatów wspierających naczynia krwionośne.",
         "W dniu zabiegu zaleca się ograniczenie kawy oraz napojów energetycznych.",
       ],
@@ -848,10 +848,10 @@ export const treatments: Treatment[] = [
     title: "Radiofrekwencja mikroigłowa",
     shortDescription:
       "Połączenie mikronakłuwania i energii fal radiowych, wspierające regenerację oraz poprawę jędrności skóry. Skóra gładsza, bardziej napięta i pełna blasku.",
-    duration: "60-90 minut",
-    price: "350-700 zł",
-    recoveryTime: "3-7 dni",
-    sessionCount: "3-4",
+    duration: "60–90 minut",
+    price: "350–700 zł",
+    recoveryTime: "3–7 dni",
+    sessionCount: "3–4",
     imageAlt: "Zabieg radiofrekwencji mikroigłowej.",
     forWho: {
       heading: "Dla kogo jest zabieg?",
@@ -1005,9 +1005,9 @@ export const treatments: Treatment[] = [
     title: "Laserowe usuwanie makijażu permanentnego brwi",
     shortDescription:
       "Stopniowe rozjaśnienie lub usunięcie nieudanego, przebarwionego albo nieaktualnego makijażu permanentnego brwi laserem pikosekundowym w Szczecinie.",
-    duration: "15-30 minut",
+    duration: "15–30 minut",
     price: "od 200 zł",
-    recoveryTime: "7-14 dni",
+    recoveryTime: "7–14 dni",
     sessionCount: "Ustalana indywidualnie",
     imageAlt: "Laserowe usuwanie makijażu permanentnego brwi.",
     seoTitle: "Laserowe usuwanie makijażu permanentnego brwi – Szczecin",
@@ -1210,12 +1210,12 @@ export type TreatmentFact = {
 const factLabels = {
   price: "cena",
   duration: "czas trwania",
-  recoveryTime: "rekonwalescencji",
+  recoveryTime: "gojenia",
   finalEffectTime: "do efektu końcowego",
   sessionCount: "liczba zabiegów",
 };
 
-// "1-3" agrees with its upper bound: "1-3 zabiegi", "3-6 zabiegów".
+// "1–3" agrees with its upper bound: "1–3 zabiegi", "3–6 zabiegów".
 const getSessionLabel = (count: number) => {
   if (count === 1) {
     return "zabieg";
@@ -1235,7 +1235,7 @@ const getSessionFact = (
   sessionCount: string,
   sessionNote?: string,
 ): TreatmentFact => {
-  const match = sessionCount.match(/^\d+(?:-(\d+))?$/);
+  const match = sessionCount.match(/^\d+(?:–(\d+))?$/);
 
   if (!match) {
     return { label: factLabels.sessionCount, value: sessionCount, long: true };

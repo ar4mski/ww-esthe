@@ -41,7 +41,8 @@ export const siteConfig = {
   },
   address: {
     lines: ["ul. Racławicka 1/4", "70-811 Szczecin"],
-    mapsUrl: "https://maps.app.goo.gl/8EGQF2ho8o2eJ4Ji7",
+    // Google Business Profile listing (by its CID), not just the street address.
+    mapsUrl: "https://maps.google.com/?cid=3993649261414564331",
     geo: { latitude: 53.3926715, longitude: 14.669513 },
   },
   social: {
@@ -54,13 +55,20 @@ export const siteConfig = {
   bookingUrl:
     "https://booksy.com/pl-pl/366052_wiktoria-warylak-esthe_salon-kosmetyczny_18078_szczecin",
   messageUrl: "https://ig.me/m/wiktoria.warylak.esthe",
+  // Must match the Google Business Profile.
   openingHours: [
     {
-      days: "Poniedziałek - Piątek",
-      hours: "09:00 - 18:00",
-      schemaDays: "Mo-Fr",
+      days: "Poniedziałek–piątek",
+      opens: "09:00",
+      closes: "18:00",
+      schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     },
-    { days: "Sobota", hours: "10:00 - 14:00", schemaDays: "Sa" },
+    {
+      days: "Sobota",
+      opens: "10:00",
+      closes: "14:00",
+      schemaDays: ["Saturday"],
+    },
   ],
   legal: {
     copyrightYear: 2026,

@@ -116,7 +116,9 @@ export const AddressSection = () => {
               {siteConfig.openingHours.map((entry) => (
                 <li key={entry.days}>
                   <span>{entry.days}</span>
-                  <span>{entry.hours}</span>
+                  <span>
+                    {entry.opens}–{entry.closes}
+                  </span>
                 </li>
               ))}
             </ul>

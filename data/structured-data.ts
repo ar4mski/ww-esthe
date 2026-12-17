@@ -96,8 +96,13 @@ export const getLocalBusinessJsonLd = () => {
       addressLocality: cityParts.join(" "),
       addressCountry: "PL",
     },
-    openingHours: siteConfig.openingHours.map(
-      ({ schemaDays, hours }) => `${schemaDays} ${hours.replaceAll(" ", "")}`,
+    openingHoursSpecification: siteConfig.openingHours.map(
+      ({ schemaDays, opens, closes }) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: schemaDays,
+        opens,
+        closes,
+      }),
     ),
     geo: {
       "@type": "GeoCoordinates",

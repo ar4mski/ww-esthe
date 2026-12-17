@@ -35,7 +35,7 @@ export const privacyPolicySections = [
   {
     heading: "Okres przechowywania danych",
     paragraphs: [
-      "Dane przechowujemy przez czas niezbędny do realizacji wizyty oraz przez okres wymagany przepisami prawa podatkowego i księgowego, a dane przetwarzane na podstawie zgody — do jej wycofania.",
+      "Dane przechowujemy przez czas niezbędny do realizacji wizyty oraz przez okres wymagany przepisami prawa podatkowego i księgowego, a dane przetwarzane na podstawie zgody – do jej wycofania.",
     ],
   },
   {
