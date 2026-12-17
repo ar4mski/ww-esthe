@@ -1,9 +1,10 @@
 // Polish typesetting: a one-letter word (a, i, o, u, w, z) must not end a line,
-// so the space after it becomes a non-breaking one.
-const singleLetterWord = /(^|\s)([aiouwz])\s+/gi;
+// so the space after it becomes a non-breaking one. The lookbehind does not
+// consume the preceding space, so consecutive words ("i w") both match.
+const singleLetterWord = /(?<=^|\s)([aiouwz])\s+/gi;
 
 export const nbsp = (text: string) =>
-  text.replace(singleLetterWord, "$1$2\u00A0");
+  text.replace(singleLetterWord, "$1\u00A0");
 
 const applyNbsp = (value: unknown): unknown => {
   if (typeof value === "string") {

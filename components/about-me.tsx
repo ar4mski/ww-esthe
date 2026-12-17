@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { aboutStats } from "@/data/about";
+
 import { AboutStats } from "./about-stats";
 import styles from "./about-me.module.css";
 
@@ -39,7 +41,10 @@ export const AboutMe = ({ title, text, wide = false }: AboutMeProps) => (
       <p className={styles.lead}>{text}</p>
 
       <div className={styles.summary}>
-        <AboutStats className={styles.stats} />
+        <AboutStats
+          className={styles.stats}
+          stats={[aboutStats.experience, aboutStats.nursing]}
+        />
 
         <Link
           className={`button button-secondary ${styles.action}`}

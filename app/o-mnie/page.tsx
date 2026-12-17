@@ -1,21 +1,12 @@
-import {
-  GraduationCap,
-  Leaf,
-  Quote,
-  Target,
-  UserRound,
-  type LucideIcon,
-} from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { BookingCta } from "@/components/booking-cta";
 import { PageSection } from "@/components/page-section";
-import { aboutPageContent, type AboutValueId } from "@/data/about";
+import { aboutPageContent } from "@/data/about";
 import { createPageMetadata } from "@/data/page-metadata";
 
-import styles from "./about.module.css";
 import { AboutHero } from "./components/about-hero";
+import { NursingSection } from "./components/nursing-section";
 import { TrainingShowcase } from "./components/training-showcase";
 
 export const metadata: Metadata = createPageMetadata({
@@ -25,74 +16,13 @@ export const metadata: Metadata = createPageMetadata({
   path: "/o-mnie",
 });
 
-const valueIcons: Record<AboutValueId, LucideIcon> = {
-  precision: Target,
-  individual: UserRound,
-  natural: Leaf,
-};
-
 export default function AboutPage() {
-  const { knowledge, values, belief, certificates } = aboutPageContent;
+  const { certificates } = aboutPageContent;
 
   return (
     <>
       <AboutHero />
-      <section
-        className={`section-shell section-tinted ${styles.knowledge}`}
-        aria-labelledby="knowledge-title"
-      >
-        <div>
-          <p className="eyebrow">{knowledge.eyebrow}</p>
-          <h2 id="knowledge-title">{knowledge.title}</h2>
-        </div>
-        <div className={styles.knowledgeCopy}>
-          <GraduationCap
-            className={`icon ${styles.knowledgeIcon}`}
-            aria-hidden="true"
-          />
-          <p>{knowledge.text}</p>
-        </div>
-      </section>
-      <PageSection
-        id="values"
-        title={values.title}
-        description={values.description}
-      >
-        <ul className={styles.values}>
-          {values.items.map(({ id, title, text }) => {
-            const Icon = valueIcons[id];
-
-            return (
-              <li key={id} className={styles.value}>
-                <span className={styles.iconCircle} aria-hidden="true">
-                  <Icon className="icon" />
-                </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </PageSection>
-      <section
-        className={`section-shell section-tinted ${styles.belief}`}
-        aria-labelledby="belief-title"
-      >
-        <div className={styles.imageFrame}>
-          <Image
-            className={styles.image}
-            src="/images/gallery/inne/social-02.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 320px, (min-width: 640px) 40vw, 100vw"
-          />
-        </div>
-        <blockquote className={styles.quote}>
-          <Quote className={`icon ${styles.quoteIcon}`} aria-hidden="true" />
-          <h2 id="belief-title">{belief.title}</h2>
-          <p>{belief.text}</p>
-        </blockquote>
-      </section>
+      <NursingSection />
       <PageSection
         id="certificates"
         title={certificates.title}

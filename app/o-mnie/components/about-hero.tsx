@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { AboutStats } from "@/components/about-stats";
 import { BookingButton, MessageButton } from "@/components/cta-buttons";
-import { aboutPageContent } from "@/data/about";
+import { aboutPageContent, aboutStats } from "@/data/about";
 import aboutHeroImage from "@/public/images/heroes/about/hero.jpg";
 
 import styles from "./about-hero.module.css";
@@ -39,7 +39,10 @@ export const AboutHero = () => (
       <p className={styles.lead}>{lead}</p>
 
       <div className={styles.summary}>
-        <AboutStats className={styles.stats} />
+        <AboutStats
+          className={styles.stats}
+          stats={[aboutStats.experience, aboutStats.trainings]}
+        />
 
         <div className={`button-group ${styles.actions}`}>
           <BookingButton />

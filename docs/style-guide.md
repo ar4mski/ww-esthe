@@ -49,7 +49,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 
 **Which typeface:** Montserrat uppercase for short names: page and section titles, treatment, card, step and value titles. Geist in sentence case, through the `.heading-text` class, for titles that are a sentence or question meant to be read (blog titles and cards, most content headings on treatment pages), headings inside long documents (articles, legal pages) and small labels and UI chrome.
 
-Two extra fonts, each loaded only by the components that use it, never in the root layout: **Cormorant Garamond** 500 (`--font-serif`, `components/serif-font.ts`) for stat numbers (`AboutStats`, `TreatmentFacts`: `--beige`, `--heading-1-size`, `lining-nums`), and Montserrat 400 for the contact channels on `/kontakt`. Don't use either elsewhere.
+Two extra fonts, each loaded only by the components that use it, never in the root layout: **Cormorant Garamond** 500 (`--font-serif`, `components/serif-font.ts`) for stat numbers (`AboutStats`, `TreatmentFacts`, the nursing stat on `/o-mnie`: `--beige`, `--brown` on the tint, `--heading-1-size`, `lining-nums`), and Montserrat 400 for the contact channels on `/kontakt`. Don't use either elsewhere.
 
 ### Scale
 
@@ -59,7 +59,7 @@ Two extra fonts, each loaded only by the components that use it, never in the ro
 | `h1` | `--heading-1-size` (28 → 40px) | 1.15 | Montserrat 300, uppercase | Page titles; large quotes |
 | `h2` | `--heading-2-size` (24 → 32px) | 1.15 | Montserrat 300, uppercase | Section titles |
 | Card title | `--heading-card-size` (18 → 24px) | 1.15 | Same value as `h3`; the roles stay distinct | Treatment cards, group headings in lists |
-| `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, values, sub-headings |
+| `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, fact columns, sub-headings |
 | Lead | `1.05rem` | 1.6 | `--accent` | First paragraph under a hero or quote heading |
 | Body | `1rem` | 1.6 | `--muted` (global `p`) | All paragraphs |
 | Article body | `1.0625rem` | 1.8 | `--accent`, measure `42rem` | Blog posts |
@@ -177,7 +177,7 @@ One pattern: the global `.filter-row` driven by `useFilterRow` (`hooks/use-filte
 - The heading directly above a row gets `margin-bottom: 1.5rem`. Don't add spacing to a row in a module except `margin-block`/`margin-bottom`, which keep its right bleed.
 
 ### Lists of items
-- **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Values, trainings, price rows.
+- **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Trainings, price rows.
 - **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a rotating `▾`. Hairlines only between questions.
 - **Numbered steps**: `Steps` (`components/steps/`), an `<ol>` with circles carrying the number (§5): vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`. Centred with a heading and a sentence (`Visit`); `align="start"` when each step holds a list (aftercare on treatment pages), with an `.eyebrow` title and the last line running to the content edge. The filled first circle means "you start here"; turn it off (`highlightFirst={false}`) when all steps weigh the same.
 - **Grouped list**: a long list split under `.eyebrow` labels (`h4`), each group its own list (contraindications on treatment pages).

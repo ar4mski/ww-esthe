@@ -1,6 +1,15 @@
 import { withNbsp } from "./typography";
 
-export type AboutValueId = "precision" | "individual" | "natural";
+export type AboutStat = {
+  value: string;
+  label: string;
+};
+
+export const aboutStats = withNbsp({
+  experience: { value: "5+ lat", label: "pasji i pracy w branży beauty" },
+  nursing: { value: "III rok", label: "studiów na kierunku pielęgniarstwo" },
+  trainings: { value: "10+ szkoleń", label: "ukończonych z certyfikatem" },
+} satisfies Record<string, AboutStat>);
 
 export const aboutPageContent = withNbsp({
   hero: {
@@ -8,36 +17,28 @@ export const aboutPageContent = withNbsp({
     lead: "Nazywam się Wiktoria i od ponad 5 lat rozwijam swoją pasję do branży beauty. To, co początkowo było zainteresowaniem estetyką i pielęgnacją, z czasem stało się ważną częścią mojego życia zawodowego.",
     messageLabel: "Napisz do mnie",
   },
-  knowledge: {
-    eyebrow: "Doświadczenie i wiedza",
+  nursing: {
+    eyebrow: "Pielęgniarstwo",
     title: "Estetyka poparta wiedzą medyczną.",
-    text: "Obecnie jestem studentką III roku pielęgniarstwa. Połączenie doświadczenia zdobywanego w branży beauty z wiedzą medyczną pozwala mi jeszcze lepiej rozumieć potrzeby skóry, znaczenie bezpieczeństwa oraz świadomego podejścia do wykonywanych zabiegów.",
-  },
-  values: {
-    title: "W swojej pracy szczególnie cenię",
-    description:
-      "Zależy mi, aby każda osoba, która przekracza próg mojego gabinetu, czuła się zaopiekowana, wysłuchana i pewna, że jest w dobrych rękach.",
+    text: "Doświadczenie z branży beauty łączę z wiedzą ze studiów pielęgniarskich. Dzięki temu lepiej rozumiem skórę i wiem, co sprawia, że zabieg jest bezpieczny.",
     items: [
       {
-        id: "precision",
-        title: "Dokładność",
-        text: "Ważne są dla mnie bezpieczeństwo, precyzja oraz świadomy dobór odpowiednich metod.",
+        title: "Anatomia",
+        text: "Znam budowę twarzy oraz przebieg naczyń i nerwów, więc wiem, gdzie i na jaką głębokość podać preparat.",
       },
       {
-        id: "individual",
-        title: "Indywidualne podejście",
-        text: "Do każdego zabiegu podchodzę indywidualnie, zwracając uwagę nie tylko na oczekiwania, ale również na potrzeby i możliwości skóry.",
+        title: "Farmakologia",
+        text: "Przed każdym zabiegiem pytam o zdrowie i leki. Wiem, które z nich wpływają na krzepliwość i gojenie.",
       },
       {
-        id: "natural",
-        title: "Naturalność",
-        text: "Estetyka nie powinna zmieniać tego, kim jesteś – ma podkreślać to, co już w Tobie piękne.",
+        title: "Aseptyka",
+        text: "Pracuję na sterylnych, jednorazowych igłach i w rękawiczkach, zgodnie z zasadami higieny medycznej.",
       },
-    ] satisfies { id: AboutValueId; title: string; text: string }[],
-  },
-  belief: {
-    title: "Wierzę, że piękno nie wymaga przesady.",
-    text: "Najbardziej cenię efekty, które podkreślają naturalne atuty, harmonizują z urodą i pozwalają poczuć się dobrze we własnej skórze.",
+      {
+        title: "Bezpieczeństwo",
+        text: "Wiem, kiedy zabieg trzeba przełożyć albo skierować Cię do lekarza, i jak zareagować na niepokojące objawy.",
+      },
+    ],
   },
   certificates: {
     title: "Kwalifikacje, które stoją za każdym zabiegiem.",
