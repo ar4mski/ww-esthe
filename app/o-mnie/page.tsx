@@ -2,6 +2,7 @@ import { GraduationCap, Leaf, Quote, Target, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { BookingCta } from "@/components/booking-cta";
 import { PageSection } from "@/components/page-section";
 import { createPageMetadata } from "@/data/page-metadata";
 
@@ -108,6 +109,7 @@ export default function AboutPage() {
       >
         <TrainingShowcase />
       </PageSection>
+      <BookingCta />
     </>
   );
 }
