@@ -6,7 +6,7 @@ Website of **Wiktoria Warylak Esthe** – a beauty and aesthetic medicine studio
 
 - [Next.js](https://nextjs.org) 16 (App Router) and React 19
 - TypeScript
-- Tailwind CSS 4 plus CSS Modules
+- CSS Modules plus global styles in `app/globals.css`
 - [Lucide](https://lucide.dev) icons
 - Blog articles written in MDX (`gray-matter` + `next-mdx-remote`)
 

@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Polish beauty and aesthetic services landing page: visual, responsive, mobile-first, clear CTAs. Keep implementations simple, maintainable and consistent with the existing design.
 
-Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-react. Add no new libraries unless the existing stack clearly cannot solve the problem. Verify Next.js APIs against `node_modules/next/dist/docs/` before using them.
+Stack: Next.js 16 (App Router), React 19, TypeScript, CSS Modules, lucide-react. Add no new libraries unless the existing stack clearly cannot solve the problem. Verify Next.js APIs against `node_modules/next/dist/docs/` before using them.
 
 ## Structure
 
@@ -49,7 +49,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 ## Styling
 
 - **Before changing any UI, read [docs/style-guide.md](docs/style-guide.md)**: tokens, typography, layout and shared patterns. For mockups and building pages from them use the `design-mockup` skill.
-- Tailwind CSS 4 and the existing design system only: no CSS-in-JS, styled-components, other utility frameworks or second design system.
+- CSS Modules, `app/globals.css` and the existing design system only: no CSS-in-JS, styled-components, utility frameworks (Tailwind included) or second design system.
 - Reuse existing colors, spacing, font sizes, radii, shadows and CSS variables before adding new values.
 - In stylesheets and CSS Modules use native CSS nesting (descendant, pseudo, state and breakpoint rules under the owning selector).
 - Don't redesign unrelated sections.
@@ -77,7 +77,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-rea
 
 ## Animations and performance
 
-- Prefer CSS/Tailwind transitions; no animation libraries for simple transitions. Avoid excess motion on mobile and respect `prefers-reduced-motion`.
+- Prefer CSS transitions; no animation libraries for simple transitions. Avoid excess motion on mobile and respect `prefers-reduced-motion`.
 - Prefer Server Components, optimized images, minimal client JS.
 
 ## SEO
@@ -107,7 +107,7 @@ This repository is public and the site handles consent, so these are hard limits
 - Follow existing repo style; readable over clever. Avoid deep JSX nesting, huge components, duplicated markup, magic numbers, needless helpers.
 - Comments only to explain non-obvious "why".
 - Inspect existing implementation first; make the smallest coherent change. Don't refactor unrelated code, rename/move files unnecessarily, or rewrite working code out of preference.
-- Don't add dependencies when Next.js, React, Tailwind, lucide-react or a small local utility suffices.
+- Don't add dependencies when Next.js, React, plain CSS, lucide-react or a small local utility suffices.
 
 ## Documentation
 

@@ -116,7 +116,7 @@ export const SiteHeaderShell = ({
   return (
     <header
       ref={headerRef}
-      className={`${styles.siteHeader} relative flex-wrap`}
+      className={styles.siteHeader}
       data-menu-open={isMenuOpen}
       data-over-hero={isOverHero ?? undefined}
       // Links are server-rendered children, so close the menu on any link click here.
