@@ -29,7 +29,7 @@ Posts live in the private `ww-esthe-content` repository, not here (see the READM
 
 A link preview (Facebook, Messenger, WhatsApp, LinkedIn) has a 1.91:1 aspect ratio and the covers are vertical, so every cover used as `og:image` has a hand-cropped 1200×630 copy.
 
-- **Path:** the same as the source, with `og/` after `images/`, e.g. `/images/treatments/modelowanie-ust/cover.jpg` → `/images/og/treatments/modelowanie-ust/cover.jpg`. Exception: `og/heroes/fallback.jpg` is a brow crop, because `fallback.jpg` is the cover of laser brow removal.
+- **Path:** the same as the source, with `og/` after `images/`, e.g. `/images/treatments/modelowanie-ust/cover.jpg` → `/images/og/treatments/modelowanie-ust/cover.jpg`. Exception: `og/heroes/fallback.jpg` is a brow crop of the fallback cover that a treatment without its own photo gets.
 - **Crop:** a page about lips → lips, about brows → brows, when it is hard to tell → face.
 - **No crop:** the page gets the default image (`siteConfig.defaultOgImage`) and the build prints the warning `Missing Open Graph image …`. Logic: `getOgImage` in `data/page-metadata.ts`; the same crop goes into the JSON-LD (`Service`, `BlogPosting`) next to the vertical cover.
 

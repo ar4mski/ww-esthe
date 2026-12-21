@@ -85,6 +85,8 @@ export const treatmentImages: Record<string, string> = {
   "mezoterapia-mikroiglowa":
     "/images/treatments/mezoterapia-mikroiglowa/cover.jpg",
   "rf-radiofrekwencja": "/images/treatments/rf-radiofrekwencja/cover.jpg",
+  "laserowe-usuwanie-brwi":
+    "/images/treatments/laserowe-usuwanie-brwi/cover.jpg",
 };
 
 export const treatments: Treatment[] = withNbsp([
