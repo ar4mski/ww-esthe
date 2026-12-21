@@ -41,7 +41,7 @@ export const AboutHero = () => (
       <div className={styles.summary}>
         <AboutStats
           className={styles.stats}
-          stats={[aboutStats.experience, aboutStats.trainings]}
+          stats={[aboutStats.experience, aboutStats.nursing]}
         />
 
         <div className={`button-group ${styles.actions}`}>

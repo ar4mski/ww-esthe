@@ -1,0 +1,125 @@
+/* From 640px a twin of the home page AboutMe section (components/about-me.module.css,
+   `wide` variant). Keeps .section-shell so the spacing before BookingCta works;
+   on mobile the photo runs full-bleed, so only the text keeps the gutter. */
+.approach {
+  display: grid;
+  padding-inline: 0;
+  padding-top: 1.5rem;
+
+  @media (min-width: 640px) {
+    column-gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    padding-inline: var(--section-gutter);
+    padding-top: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    --photo-bleed: min(
+      12rem,
+      max(
+        var(--section-gutter),
+        calc((100vw - var(--content-max-width)) / 2 + var(--section-gutter))
+      )
+    );
+    column-gap: 4rem;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    padding-top: 6.5rem;
+  }
+}
+
+/* Mobile: full-bleed photo with sharp edges, the text below it. */
+.visual {
+  aspect-ratio: 4 / 5;
+  position: relative;
+
+  @media (min-width: 640px) {
+    aspect-ratio: auto;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    /* Stretches to the text column; never shorter than this. */
+    min-height: 26rem;
+    /* Fade every edge so the photo has no visible frame; the stronger fade
+       faces the text column. */
+    mask-image:
+      linear-gradient(to top, transparent, #000 55%),
+      linear-gradient(to left, transparent, #000 38%),
+      linear-gradient(to bottom, transparent, #000 14%),
+      linear-gradient(to right, transparent, #000 16%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  @media (min-width: 1024px) {
+    grid-row: 1 / -1;
+    margin-left: calc(-1 * var(--photo-bleed));
+    min-height: 45rem;
+    mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 70%, transparent),
+      linear-gradient(to bottom, transparent, #000 8%, #000 80%, transparent);
+  }
+}
+
+.image {
+  object-fit: cover;
+  /* Keeps the face in frame when the column crops the photo. */
+  object-position: 50% 20%;
+}
+
+.intro,
+.body {
+  min-width: 0;
+  padding-inline: var(--section-gutter);
+
+  @media (min-width: 640px) {
+    grid-column: 2;
+    padding-inline: 0;
+  }
+}
+
+.intro {
+  padding-top: 1.75rem;
+
+  h2 {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    align-self: end;
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+  }
+
+  @media (min-width: 1024px) {
+    grid-row: 2;
+  }
+}
+
+.body {
+  padding-top: 1.5rem;
+
+  @media (min-width: 640px) {
+    align-self: start;
+    grid-row: 2;
+  }
+
+  @media (min-width: 1024px) {
+    grid-row: 3;
+    padding-top: 1.75rem;
+  }
+}
+
+.lead {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    max-width: 30rem;
+  }
+}

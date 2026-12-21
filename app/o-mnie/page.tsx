@@ -6,7 +6,7 @@ import { aboutPageContent } from "@/data/about";
 import { createPageMetadata } from "@/data/page-metadata";
 
 import { AboutHero } from "./components/about-hero";
-import { NursingSection } from "./components/nursing-section";
+import { ApproachSection } from "./components/approach-section";
 import { TrainingShowcase } from "./components/training-showcase";
 
 export const metadata: Metadata = createPageMetadata({
@@ -22,7 +22,6 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero />
-      <NursingSection />
       <PageSection
         id="certificates"
         title={certificates.title}
@@ -30,6 +29,7 @@ export default function AboutPage() {
       >
         <TrainingShowcase />
       </PageSection>
+      <ApproachSection />
       <BookingCta />
     </>
   );
