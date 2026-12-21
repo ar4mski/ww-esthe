@@ -45,7 +45,7 @@ export const AboutHero = () => (
         />
 
         <div className={`button-group ${styles.actions}`}>
-          <BookingButton />
+          <BookingButton className={styles.booking} />
           <MessageButton>{messageLabel}</MessageButton>
         </div>
       </div>

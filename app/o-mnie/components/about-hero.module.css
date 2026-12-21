@@ -1,33 +1,47 @@
+/* Fills the screen below the header; very tall screens stop at the cap. */
 .hero {
+  --hero-height: min(calc(100svh - var(--header-height)), 64rem);
   display: grid;
+  grid-template-rows: minmax(14rem, 1fr) auto;
+  min-height: var(--hero-height);
   padding-bottom: 2.5rem;
+
+  @media (min-width: 640px) {
+    grid-template-rows: 1fr auto;
+  }
 
   @media (min-width: 1024px) {
     align-items: center;
     column-gap: 3rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
     margin: 0 auto;
     max-width: var(--content-max-width);
+    min-height: 0;
     padding: 2.5rem var(--section-gutter);
   }
 }
 
-/* Mobile and tablet: full-bleed photo; the heading sits on its faded bottom. */
+/* Mobile and tablet: full-bleed photo; the heading sits on its faded bottom.
+   The photo grows into the space left by the text. On mobile it also runs
+   under the lead, so more of the hero fits on one screen. */
 .visual {
-  aspect-ratio: 390 / 460;
+  align-self: stretch;
   grid-area: 1 / 1;
+  margin-bottom: -6rem;
   mask-image: linear-gradient(to bottom, #000 50%, transparent);
   position: relative;
 
   @media (min-width: 640px) {
     aspect-ratio: 768 / 620;
+    margin-bottom: 0;
   }
 
   @media (min-width: 1024px) {
     aspect-ratio: auto;
     grid-column: 2;
     grid-row: 1 / span 2;
-    height: 43.75rem;
+    height: max(32rem, calc(var(--hero-height) - 5rem));
     /* Fade every edge so the photo has no visible frame. */
     mask-image:
       linear-gradient(to top, transparent, #000 55%),
@@ -42,7 +56,7 @@
 .image {
   object-fit: cover;
   /* Crop from the top so only a little space stays above the head. */
-  object-position: 60% 90%;
+  object-position: 60% 40%;
 
   @media (min-width: 640px) {
     object-position: 55% 47%;
@@ -67,7 +81,28 @@
 .intro {
   align-self: end;
   grid-area: 1 / 1;
+  isolation: isolate;
   position: relative;
+
+  /* Veil in the page colour behind the heading and the start of the lead,
+     which sit on the photo; follows the copy, not the photo height. */
+  &::before {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--background) 70%, transparent) 4rem,
+      color-mix(in srgb, var(--background) 85%, transparent) calc(100% - 6rem),
+      var(--background)
+    );
+    content: "";
+    inset: -4rem 0 -6rem;
+    position: absolute;
+    z-index: -1;
+
+    @media (min-width: 1024px) {
+      content: none;
+    }
+  }
 
   h1 {
     font-size: var(--heading-display-size);
@@ -86,6 +121,7 @@
 
 .body {
   padding-top: 1.5rem;
+  position: relative;
 
   @media (min-width: 1024px) {
     align-self: start;
@@ -106,22 +142,29 @@
 .summary {
   margin-top: 1.5rem;
 
-  @media (min-width: 640px) {
-    align-items: center;
-    border-block: 1px solid var(--line);
+  /* Nested to outweigh the shared AboutStats grid and its left align. */
+  .stats {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-    justify-content: space-between;
-    padding-block: 1rem;
+    gap: 1rem;
+    justify-content: space-evenly;
+    /* Matches the gap, so the space is equal on every side. */
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  /* Mobile keeps only the message button, so the whole hero fits on one
+     screen. Three classes outweigh the global `.button:has(> .icon)`. */
+  .actions .booking {
+    display: none;
+
+    @media (min-width: 640px) {
+      display: inline-flex;
+    }
   }
 
   @media (min-width: 1024px) {
-    border-block: 0;
-    display: block;
     margin-top: 2.5rem;
     max-width: 30rem;
-    padding-block: 0;
   }
 }
 
@@ -129,24 +172,20 @@
   border-block: 1px solid var(--line);
   padding-block: 1rem;
 
-  @media (min-width: 640px) {
-    border-block: 0;
-    /* Takes the row; the actions wrap below when it gets too narrow. */
-    flex: 1 1 20rem;
-    padding-block: 0;
-  }
-
   @media (min-width: 1024px) {
-    border-top: 1px solid var(--line);
-    padding-top: 1.5rem;
+    border-bottom: 0;
+    padding-block: 1.5rem 0;
   }
 }
 
 .actions {
   margin-top: 1.5rem;
 
+  /* Both buttons share the full row equally. */
   @media (min-width: 640px) {
-    margin-top: 0;
+    > * {
+      flex: 1 1 0;
+    }
   }
 
   @media (min-width: 1024px) {
