@@ -22,7 +22,7 @@ export const BookingCta = ({ variant = "default" }: BookingCtaProps) => (
           <h2 id="booking-cta-title" className="rule-above">
             Masz pytania o zabieg?
           </h2>
-          <p>
+          <p className={styles.lead}>
             Porozmawiajmy o Twoich potrzebach. Podczas konsultacji dobierzemy
             rozwiązanie, które będzie dla Ciebie odpowiednie.
           </p>
@@ -46,8 +46,8 @@ export const BookingCta = ({ variant = "default" }: BookingCtaProps) => (
           <h2 id="booking-cta-title" className="rule-above">
             Umów się na wizytę
           </h2>
-          <p>
-            Zarezerwuj termin online albo napisz, jeśli masz pytania –
+          <p className={styles.lead}>
+            Wybierz termin online. Jeśli masz pytania, napisz&nbsp;– razem
             dobierzemy zabieg do Twoich potrzeb.
           </p>
           <div className={`button-group button-group-center ${styles.actions}`}>

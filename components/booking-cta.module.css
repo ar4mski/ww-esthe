@@ -46,6 +46,10 @@
   text-align: center;
 }
 
+.lead {
+  text-wrap: balance;
+}
+
 .actions {
   margin-top: 2rem;
 }
