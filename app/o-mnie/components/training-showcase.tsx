@@ -1,7 +1,11 @@
 import { allTrainings, featuredTrainings } from "@/data/trainings";
 
 import { getTrainingMeta, TrainingCard } from "./training-card";
+import { TrainingList } from "./training-list";
 import styles from "./training-showcase.module.css";
+
+// Keep in sync with the nth-child rule in .listItems.
+const COLLAPSED_COUNT = 4;
 
 export const TrainingShowcase = () => (
   <>
@@ -12,7 +16,7 @@ export const TrainingShowcase = () => (
     </ul>
     <div className={styles.list}>
       <h3>Wszystkie szkolenia</h3>
-      <ul className={styles.listItems}>
+      <TrainingList hasMore={allTrainings.length > COLLAPSED_COUNT}>
         {allTrainings.map((training) => {
           const meta = getTrainingMeta(training);
 
@@ -27,7 +31,7 @@ export const TrainingShowcase = () => (
             </li>
           );
         })}
-      </ul>
+      </TrainingList>
     </div>
   </>
 );

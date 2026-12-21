@@ -152,6 +152,18 @@
   list-style: none;
   margin: 0;
   padding: 0;
+
+  /* Collapsed: only the first COLLAPSED_COUNT (4) items are visible. */
+  &[data-expanded="false"] > li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+.moreButton {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
 }
 
 /* Mobile: year | title, organizer and category stacked. From tablet the
