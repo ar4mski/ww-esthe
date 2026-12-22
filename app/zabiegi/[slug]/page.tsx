@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -111,6 +111,10 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     ...(facts.finalEffectTime ? [facts.finalEffectTime] : []),
     facts.sessionCount,
   ];
+  const heroImageStyle: CSSProperties & Record<`--${string}`, string> =
+    treatment.heroImagePosition
+      ? { "--hero-image-position": treatment.heroImagePosition }
+      : {};
 
   return (
     <article className={styles.page}>
@@ -153,7 +157,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             </div>
           </div>
         </div>
-        <div className={styles.heroImage}>
+        <div className={styles.heroImage} style={heroImageStyle}>
           <Image
             className={styles.heroImageFile}
             src={getTreatmentImage(treatment.slug)}
@@ -161,7 +165,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             fill
             preload
             fetchPriority="high"
-            sizes="(min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </div>
       </section>

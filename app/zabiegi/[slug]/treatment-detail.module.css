@@ -139,19 +139,15 @@
   }
 }
 
-/* Phones get no justification here (word gaps grow too wide on a narrow
-   column); on tablet it only works with hyphenation. Both override the global
-   .text-justified, which stays as it is for the blog and /o-mnie. */
+/* Justified only on desktop: word gaps grow too wide in the single phone and
+   tablet column. Overrides the global .text-justified, which stays as it is
+   for the blog and /o-mnie. */
 .anchorSection:global(.text-justified) p {
+  hyphens: manual;
   text-align: start;
 
-  @media (min-width: 640px) {
-    hyphens: auto;
-    text-align: justify;
-  }
-
   @media (min-width: 1024px) {
-    hyphens: manual;
+    text-align: justify;
   }
 }
 
@@ -341,35 +337,86 @@
   }
 }
 
+/* Tablet keeps the phone order (title, photo, text) in one column, with a
+   wide photo instead of the phone's taller crop. */
 @media (min-width: 640px) {
-  .heroCopy {
-    display: block;
-  }
-
   .heroCopy .mobileHeroFacts {
     display: none;
   }
 
+  /* With the description's top padding: 3rem from the buttons to the numbers. */
   .hero {
-    column-gap: 3rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-block: 2.5rem;
+    padding-bottom: 0.5rem;
 
     @media (min-width: 1024px) {
       padding-block: 3.5rem;
     }
   }
 
+  .heroImage {
+    aspect-ratio: 16 / 9;
+    max-height: 28rem;
+  }
+
+  /* Set per treatment where the centred crop cuts off the face. */
+  .heroImageFile {
+    object-position: var(--hero-image-position, center);
+  }
+
+  .heroDetails {
+    margin-top: 2.25rem;
+  }
+
+  .heroActions {
+    flex-wrap: nowrap;
+
+    > * {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  .copyContent > h2 {
+    grid-row: 2;
+  }
+
+  .copyColumn {
+    grid-row: 3;
+  }
+
+  .copyContent .descriptionFacts {
+    display: grid;
+    grid-row: 1;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
   .heroCopy {
+    display: block;
     grid-column: 1;
     grid-row: 1;
+  }
+
+  .hero {
+    column-gap: 3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .heroImage {
     aspect-ratio: 5 / 4;
     grid-column: 2;
     grid-row: 1;
+    max-height: none;
     min-width: 0;
+  }
+
+  .heroImageFile {
+    object-position: center;
+  }
+
+  .heroDetails {
+    margin-top: 0;
   }
 
   .copyContent {
@@ -377,9 +424,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .copyContent > h2 {
+  .copyContent > h2,
+  .copyColumn,
+  .copyContent .descriptionFacts {
     grid-column: 1 / -1;
-    grid-row: 2;
   }
 
   .copyColumn {
@@ -389,17 +437,5 @@
     p {
       break-inside: avoid;
     }
-  }
-
-  .copyColumn {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-
-  .copyContent .descriptionFacts {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-row: 1;
-    margin-bottom: 2.5rem;
   }
 }

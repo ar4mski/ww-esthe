@@ -57,6 +57,8 @@ export type Treatment = {
   /** Short form, e.g. "4–5 tyg."; shown in the "Po zabiegu" numbers row. */
   finalEffectTime?: string;
   imageAlt: string;
+  /** CSS object-position for the wide tablet hero crop, when the centred crop cuts off the face. */
+  heroImagePosition?: string;
   /** Page title for search results; defaults to "{title} w Szczecinie". */
   seoTitle?: string;
   procedureVideo?: {
@@ -683,6 +685,7 @@ export const treatments: Treatment[] = withNbsp([
     recoveryTime: "1–3 dni",
     sessionCount: "1–3",
     imageAlt: "Zabieg stymulatorami tkankowymi.",
+    heroImagePosition: "center 12%",
     forWho: {
       heading: "Dla kogo przeznaczony jest zabieg?",
       paragraphs: [
@@ -968,6 +971,7 @@ export const treatments: Treatment[] = withNbsp([
     recoveryTime: "7–14 dni",
     sessionCount: "Ustalana indywidualnie",
     imageAlt: "Laserowe usuwanie makijażu permanentnego brwi.",
+    heroImagePosition: "center 10%",
     seoTitle: "Laserowe usuwanie makijażu permanentnego brwi – Szczecin",
     forWho: {
       heading: "Dla kogo jest zabieg?",
