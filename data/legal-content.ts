@@ -8,7 +8,7 @@ export type LegalSection = {
 
 const { company, address, email, phone, legal } = siteConfig;
 
-export const legalLastUpdated = "10 grudnia 2026";
+export const legalLastUpdated = "22 grudnia 2026";
 
 export const privacyPolicySections = [
   {
@@ -110,7 +110,7 @@ export const termsSections = [
   {
     heading: "Płatności",
     paragraphs: [
-      "Płatność za zabieg następuje w salonie, zgodnie z aktualnym cennikiem dostępnym na stronie. Akceptowane formy płatności ustalane są indywidualnie.",
+      "Płatność za zabieg następuje w salonie, gotówką lub przez BLIK, zgodnie z aktualnym cennikiem dostępnym na stronie.",
     ],
   },
   {

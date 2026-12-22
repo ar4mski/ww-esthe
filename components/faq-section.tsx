@@ -15,6 +15,8 @@ type FaqSectionProps = {
   className?: string;
   description?: string;
   eyebrow?: string;
+  /** Contact channels; leave out where `BookingCta` follows the FAQ. */
+  showContact?: boolean;
 };
 
 export const FaqSection = ({
@@ -24,6 +26,7 @@ export const FaqSection = ({
   className = "",
   description,
   eyebrow,
+  showContact = false,
 }: FaqSectionProps) => {
   const titleId = `${id}-title`;
 
@@ -41,25 +44,29 @@ export const FaqSection = ({
         {description && <p>{description}</p>}
       </header>
       <div className={styles.faqList}>
-        {faqs.map((faq, index) => (
-          <FaqItem key={faq.question} defaultOpen={index === 0} {...faq} />
+        {faqs.map((faq) => (
+          <FaqItem key={faq.question} {...faq} />
         ))}
       </div>
-      <div className={styles.contact} data-analytics-location="faq">
-        <h3 className="heading-text">Nie ma tu odpowiedzi na Twoje pytanie?</h3>
-        <p>Napisz, chętnie pomogę.</p>
-        <div className={styles.paths}>
-          <div>
-            <h4 className="eyebrow">Zapytaj</h4>
-            <ChannelLinks layout="column" />
-          </div>
-          <div>
-            <h4 className="eyebrow">Zarezerwuj</h4>
-            <p>Wiesz już, czego chcesz? Wybierz termin online.</p>
-            <BookingLink />
+      {showContact && (
+        <div className={styles.contact} data-analytics-location="faq">
+          <h3 className="heading-text">
+            Nie ma tu odpowiedzi na Twoje pytanie?
+          </h3>
+          <p>Napisz, chętnie pomogę.</p>
+          <div className={styles.paths}>
+            <div>
+              <h4 className="eyebrow">Zapytaj</h4>
+              <ChannelLinks layout="column" />
+            </div>
+            <div>
+              <h4 className="eyebrow">Zarezerwuj</h4>
+              <p>Wiesz już, czego chcesz? Wybierz termin online.</p>
+              <BookingLink />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

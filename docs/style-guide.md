@@ -151,7 +151,7 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 - Only a secondary button stands next to a primary one; never two primary buttons. A link never shares a row with buttons: it goes on its own line below.
 - Every button group is wrapped in `.button-group`, primary first: a full-width column on mobile, a row from 640px; `.button-group-center` centres it. The module only adds context (`margin-top`, `grid-area`).
 - External links (`target="_blank"`) always use `rel="noopener noreferrer"`.
-- The full list of channels appears only as `ChannelLinks` (`/kontakt`, footer, FAQ contact block).
+- The full list of channels appears only as `ChannelLinks` (`/kontakt`, including its FAQ, and the footer).
 - Touch targets: at least `2.75rem` (44px) high. For a text link, reach it with vertical padding `calc((2.75rem - 1lh) / 2)` and take the extra space out of the container.
 - Plain links: inherit colour, no underline at rest; hover/focus/current → `--beige` + underline (`--link-underline-thickness`, `--link-underline-offset`).
 
@@ -178,7 +178,7 @@ One pattern: the global `.filter-row` driven by `useFilterRow` (`hooks/use-filte
 
 ### Lists of items
 - **Hairline list**: items separated by `border-top: 1px solid var(--line)`, last item also `border-bottom`; vertical padding `1–1.75rem`. Trainings, price rows.
-- **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a rotating `▾`. Hairlines only between questions.
+- **FAQ**: native `<details>` via `FaqItem` / `FaqSection` with a rotating `▾`. Hairlines only between questions, all closed at first. `showContact` adds the contact channels; leave it out where `BookingCta` follows.
 - **Numbered steps**: `Steps` (`components/steps/`), an `<ol>` with circles carrying the number (§5): vertical below 1024px, a horizontal timeline from 1024px, steps aligned with `subgrid`. Centred with a heading and a sentence (`Visit`); `align="start"` when each step holds a list (aftercare on treatment pages), with an `.eyebrow` title and the last line running to the content edge. The filled first circle means "you start here"; turn it off (`highlightFirst={false}`) when all steps weigh the same.
 - **Grouped list**: a long list split under `.eyebrow` labels (`h4`), each group its own list (contraindications on treatment pages).
 - **Meta line**: items separated by `·` in `--muted`, `0.85rem`. Blog `PostMeta` uses decorative `1rem` icons (`CalendarDays`, `Clock`) instead of the dot.

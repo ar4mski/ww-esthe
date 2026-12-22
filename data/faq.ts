@@ -29,7 +29,7 @@ export const contactFaqs = withNbsp([
   {
     question: "Jakie formy płatności są dostępne?",
     answer:
-      "Akceptuję płatność gotówką oraz kartą płatniczą bezpośrednio w gabinecie.",
+      "Akceptuję płatność gotówką lub przez BLIK, bezpośrednio w gabinecie.",
   },
   {
     question: "Co jeśli muszę odwołać lub przełożyć wizytę?",

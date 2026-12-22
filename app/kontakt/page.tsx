@@ -28,6 +28,7 @@ export default function ContactPage() {
         id="contact-faq"
         title="Najczęstsze pytania"
         className="section-tinted"
+        showContact
       />
       <AboutMe
         title="Poznajmy się bliżej."
