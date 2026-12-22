@@ -50,16 +50,13 @@ a.row {
 .meta {
   align-items: center;
   border-top: 1px solid var(--line);
+  color: var(--muted);
   display: flex;
+  font-size: 0.9rem;
   gap: 1rem;
   justify-content: space-between;
   margin-top: 1.5rem;
   padding-top: 0.75rem;
-
-  > span {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
 }
 
 .action {
