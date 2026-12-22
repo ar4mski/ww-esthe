@@ -21,13 +21,10 @@ export const TreatmentFacts = ({
     className={`${styles.facts} ${serifFont.variable} ${className}`}
     aria-label={label}
   >
-    {facts.map(({ label: factLabel, value, long, note }) => (
+    {facts.map(({ label: factLabel, value }) => (
       <div key={factLabel}>
-        <dt className={long ? styles.longValue : undefined}>{value}</dt>
-        <dd>
-          {factLabel}
-          {note && <span className={styles.note}>{note}</span>}
-        </dd>
+        <dt>{value}</dt>
+        <dd>{factLabel}</dd>
       </div>
     ))}
   </dl>

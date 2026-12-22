@@ -57,7 +57,6 @@
 
 .heroImageFile {
   object-fit: cover;
-  object-position: center;
 }
 
 .heroCopy {
@@ -229,12 +228,7 @@
 /* Group labels in contraindications and the symptoms label. */
 .listLabel {
   font-weight: 500;
-  margin: 1.75rem 0 0.75rem;
-
-  .groupHeading + &,
-  &:first-child {
-    margin-top: 0;
-  }
+  margin: 0 0 0.75rem;
 }
 
 .aftercare {
@@ -245,38 +239,19 @@
   }
 }
 
-/* No hairline of its own: the FAQ below already starts with one. */
-.closing {
+/* Closes "Przed zabiegiem" and "Po zabiegu". */
+.contactLine {
   font-size: 0.95rem;
   margin-top: 2.5rem;
-}
 
-.note {
-  border-top: 1px solid var(--line);
-  margin-top: 2.5rem;
-  padding-top: 1.75rem;
-
-  .noteQuestion {
+  span {
     color: var(--foreground);
+    display: block;
     font-family: var(--font-display), var(--font-geist-sans), Arial, sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 300;
     line-height: 1.3;
     margin-bottom: 0.5rem;
-  }
-
-  .noteText {
-    font-size: 0.95rem;
-    margin: 0 0 1rem;
-  }
-}
-
-.noteButton {
-  justify-content: center;
-  width: 100%;
-
-  @media (min-width: 640px) {
-    width: auto;
   }
 }
 
@@ -304,13 +279,36 @@
   }
 }
 
-/* Long, scannable lists: smaller and denser. Two newspaper columns (read
-   top to bottom, no gaps after long items) only on tablet, where their block
-   spans the whole width. */
+/* Long, scannable lists: smaller and denser. */
 .denseList {
   font-size: 0.92rem;
   row-gap: 0.5rem;
+}
 
+/* On tablet, where the block spans the whole width, the groups flow into two
+   columns and each one stays whole. */
+.listGroups {
+  > :not(:last-child) {
+    margin-bottom: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    column-gap: 2rem;
+    columns: 2;
+
+    > * {
+      break-inside: avoid;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    columns: auto;
+  }
+}
+
+/* Short items: two newspaper columns (read top to bottom, no gaps after long
+   items), in the desktop half column too. */
+.symptoms {
   @media (min-width: 640px) {
     column-gap: 2rem;
     columns: 2;
@@ -324,43 +322,19 @@
       margin-top: 0.5rem;
     }
   }
-
-  @media (min-width: 1024px) {
-    columns: auto;
-  }
-}
-
-/* Short items: two columns stay in the desktop half column too. */
-.symptoms {
-  @media (min-width: 1024px) {
-    columns: 2;
-  }
 }
 
 /* Tablet keeps the phone order (title, photo, text) in one column, with a
-   wide photo instead of the phone's taller crop. */
+   photo low enough to keep the TreatmentFacts row on the first screen of a
+   portrait iPad. */
 @media (min-width: 640px) {
   .heroCopy .mobileHeroFacts {
     display: none;
   }
 
-  /* With the description's top padding: 3rem from the buttons to the numbers. */
-  .hero {
-    padding-bottom: 0.5rem;
-
-    @media (min-width: 1024px) {
-      padding-block: 3.5rem;
-    }
-  }
-
   .heroImage {
-    aspect-ratio: 16 / 9;
-    max-height: 28rem;
-  }
-
-  /* Set per treatment where the centred crop cuts off the face. */
-  .heroImageFile {
-    object-position: var(--hero-image-position, center);
+    aspect-ratio: 21 / 9;
+    max-height: 22rem;
   }
 
   .heroDetails {
@@ -384,22 +358,36 @@
     grid-row: 3;
   }
 
+  /* The space below equals the section's top padding, the space above. */
   .copyContent .descriptionFacts {
     display: grid;
     grid-row: 1;
     margin-bottom: 2.5rem;
+
+    @media (min-width: 1024px) {
+      margin-bottom: 3.5rem;
+    }
   }
 }
 
+/* The taller column sets the row height: the photo is at least 5 / 4 and
+   stretches to a longer text; with a shorter text the buttons drop to the
+   photo's bottom edge. */
 @media (min-width: 1024px) {
   .heroCopy {
-    display: block;
+    display: flex;
+    flex-direction: column;
     grid-column: 1;
     grid-row: 1;
+
+    .heroActions {
+      margin-top: auto;
+      padding-top: 2rem;
+    }
   }
 
   .hero {
-    column-gap: 3rem;
+    column-gap: 4rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -411,28 +399,16 @@
     min-width: 0;
   }
 
-  .heroImageFile {
-    object-position: center;
-  }
-
   .heroDetails {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     margin-top: 0;
-  }
-
-  .copyContent {
-    column-gap: 3rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .copyContent > h2,
-  .copyColumn,
-  .copyContent .descriptionFacts {
-    grid-column: 1 / -1;
   }
 
   .copyColumn {
     column-count: 2;
-    column-gap: 3rem;
+    column-gap: 4rem;
 
     p {
       break-inside: avoid;

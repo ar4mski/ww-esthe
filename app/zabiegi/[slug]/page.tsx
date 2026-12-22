@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -70,6 +69,21 @@ const SectionItems = ({
   );
 };
 
+const ContactLine = ({ question }: { question: string }) => (
+  <p className={styles.contactLine}>
+    <span>{question}</span>{" "}
+    <a
+      className="inline-link"
+      href={siteConfig.messageUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Napisz do mnie
+    </a>
+    , sprawdzimy to razem.
+  </p>
+);
+
 export function generateStaticParams() {
   return treatments.map(({ slug }) => ({ slug }));
 }
@@ -111,10 +125,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     ...(facts.finalEffectTime ? [facts.finalEffectTime] : []),
     facts.sessionCount,
   ];
-  const heroImageStyle: CSSProperties & Record<`--${string}`, string> =
-    treatment.heroImagePosition
-      ? { "--hero-image-position": treatment.heroImagePosition }
-      : {};
 
   return (
     <article className={styles.page}>
@@ -157,9 +167,10 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             </div>
           </div>
         </div>
-        <div className={styles.heroImage} style={heroImageStyle}>
+        <div className={styles.heroImage}>
           <Image
             className={styles.heroImageFile}
+            style={{ objectPosition: treatment.heroImagePosition }}
             src={getTreatmentImage(treatment.slug)}
             alt={treatment.imageAlt}
             fill
@@ -174,10 +185,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
         id="opis-zabiegu"
         className={`${styles.content} ${styles.copyContent} ${styles.anchorSection} section-shell text-justified`}
       >
-        <TreatmentFacts
-          className={styles.descriptionFacts}
-          facts={allFacts}
-        />
+        <TreatmentFacts className={styles.descriptionFacts} facts={allFacts} />
         <h2>{treatment.description.heading}</h2>
         <div className={styles.copyColumn}>
           {treatment.description.paragraphs.map((paragraph) => (
@@ -235,22 +243,20 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
             <h3 className={styles.groupHeading}>
               {treatment.contraindications.heading}
             </h3>
-            {treatment.contraindications.groups.map((group) => (
-              <Fragment key={group.heading}>
-                <h4 className={`eyebrow ${styles.listLabel}`}>
-                  {group.heading}
-                </h4>
-                <SectionItems
-                  className={styles.denseList}
-                  items={group.items}
-                />
-              </Fragment>
-            ))}
-            <aside className={styles.note}>
-              <p className={styles.noteQuestion}>{before.note.question}</p>
-              <p className={styles.noteText}>{before.note.text}</p>
-              <MessageButton className={styles.noteButton} />
-            </aside>
+            <div className={styles.listGroups}>
+              {treatment.contraindications.groups.map((group) => (
+                <div key={group.heading}>
+                  <h4 className={`eyebrow ${styles.listLabel}`}>
+                    {group.heading}
+                  </h4>
+                  <SectionItems
+                    className={styles.denseList}
+                    items={group.items}
+                  />
+                </div>
+              ))}
+            </div>
+            <ContactLine question={before.contactQuestion} />
           </div>
         </div>
       </PageSection>
@@ -310,18 +316,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
                 : [];
             })}
           />
-          <p className={styles.closing}>
-            {treatment.aftercare.contactQuestion}{" "}
-            <a
-              className="inline-link"
-              href={siteConfig.messageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {after.contact.link}
-            </a>
-            {after.contact.rest}
-          </p>
+          <ContactLine question={treatment.aftercare.contactQuestion} />
         </div>
       </PageSection>
 
