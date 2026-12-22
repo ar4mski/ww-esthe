@@ -60,6 +60,7 @@ Two extra fonts, each loaded only by the components that use it, never in the ro
 | `h2` | `--heading-2-size` (24 → 32px) | 1.15 | Montserrat 300, uppercase | Section titles |
 | Card title | `--heading-card-size` (18 → 24px) | 1.15 | Same value as `h3`; the roles stay distinct | Treatment cards, group headings in lists |
 | `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, fact columns, sub-headings |
+| Item title | `--heading-4-size` (16 → 18px) | 1.15 | Montserrat 300, uppercase | Names of items under an `h3`-sized heading or in a dense row (trainings on `/o-mnie`) |
 | Lead | `1.05rem` | 1.6 | `--accent` | First paragraph under a hero or quote heading |
 | Body | `1rem` | 1.6 | `--muted` (global `p`) | All paragraphs |
 | Article body | `1.0625rem` | 1.8 | `--accent`, measure `42rem` | Blog posts |
@@ -193,7 +194,7 @@ No box, border or background: an image on top, text below, aligned to the image 
 - In a multi-column grid, make the card a subgrid (`grid-row: span <children>; grid-template-rows: subgrid`) so titles, text and meta line up when a title wraps. The parent grid has `row-gap: 0` and the space between rows comes from the cards' `margin-top`; every wrapper between card and content is a subgrid too and sets `row-gap: 0` (see `blog-card`, `post-grid`, `treatment-card`).
 
 ### Carousel
-`Carousel` (`components/carousel/`) turns a row of cards into a horizontal scroller on small screens, for card rows on the home page; full lists on their own pages stay grids.
+`Carousel` (`components/carousel/`) turns a row of cards into a horizontal scroller on small screens, for card rows on the home page and the featured trainings on `/o-mnie`; full lists on their own pages stay grids.
 - Native horizontal scroll with `scroll-snap`; no arrows, dots, autoplay or looping (client: "light and premium"). The `counter` variant (reviews) is the exception: clickable segments, arrow keys and, from 1024px, arrow buttons.
 - Item width `90%` of the column on mobile, `47%` from 640px; gap `1.25rem`; the track bleeds to the right screen edge. Items stretch to equal heights.
 - Under the track a segmented 1px line, one segment per item: `--line`, the active one `--foreground`.

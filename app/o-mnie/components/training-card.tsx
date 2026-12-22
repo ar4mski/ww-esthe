@@ -27,7 +27,7 @@ export const TrainingCard = ({ training }: TrainingCardProps) => {
             src={media.src}
             alt={media.alt}
             fill
-            sizes="(min-width: 1024px) 380px, (min-width: 640px) 300px, 100vw"
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 47vw, 90vw"
           />
         )}
       </div>

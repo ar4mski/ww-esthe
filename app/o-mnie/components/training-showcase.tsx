@@ -1,3 +1,4 @@
+import { Carousel } from "@/components/carousel/carousel";
 import { allTrainings, featuredTrainings } from "@/data/trainings";
 
 import { getTrainingMeta, TrainingCard } from "./training-card";
@@ -9,11 +10,15 @@ const COLLAPSED_COUNT = 4;
 
 export const TrainingShowcase = () => (
   <>
-    <ul className={styles.featured}>
+    <Carousel
+      as="ul"
+      label="Wyróżnione szkolenia"
+      className={styles.featured}
+    >
       {featuredTrainings.map((training) => (
         <TrainingCard key={training.title} training={training} />
       ))}
-    </ul>
+    </Carousel>
     <div className={styles.list}>
       <h3>Wszystkie szkolenia</h3>
       <TrainingList hasMore={allTrainings.length > COLLAPSED_COUNT}>

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import styles from "./training-showcase.module.css";
 
 const motionQuery = "(prefers-reduced-motion: no-preference)";
-// Same value as the tablet breakpoint: below it the cards are one per row.
+// Same value as the tablet breakpoint: below it the carousel shows one card at a time.
 const tabletQuery = "(min-width: 640px)";
 
 const subscribeToQuery = (query: string) => (onChange: () => void) => {
