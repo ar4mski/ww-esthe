@@ -271,7 +271,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
         <TreatmentFacts
           className={styles.recoveryFacts}
           facts={recoveryFacts}
-          label="Gojenie i liczba zabiegów"
+          label="Gojenie i efekt zabiegu"
         />
         <div className={styles.groupColumns}>
           <div

@@ -49,7 +49,7 @@ Two families, both loaded in `app/layout.tsx`: **Geist** (`--font-geist-sans`) f
 
 **Which typeface:** Montserrat uppercase for short names: page and section titles, treatment, card, step and value titles. Geist in sentence case, through the `.heading-text` class, for titles that are a sentence or question meant to be read (blog titles and cards, most content headings on treatment pages), headings inside long documents (articles, legal pages) and small labels and UI chrome.
 
-Two extra fonts, each loaded only by the components that use it, never in the root layout: **Cormorant Garamond** 500 (`--font-serif`, `components/serif-font.ts`) for stat numbers (`AboutStats`, `TreatmentFacts`, the nursing stat on `/o-mnie`: `--beige`, `--brown` on the tint, `--heading-1-size`, `lining-nums`), and Montserrat 400 for the contact channels on `/kontakt`. Don't use either elsewhere.
+Two extra fonts, each loaded only by the components that use it, never in the root layout: **Cormorant Garamond** 500 (`--font-serif`, `components/serif-font.ts`) for stat numbers (`AboutStats`, `TreatmentFacts`: `--beige`, `--heading-1-size`, `lining-nums` where the numbers contain a "1"), and Montserrat 400 for the contact channels on `/kontakt`. Don't use either elsewhere.
 
 ### Scale
 
@@ -74,6 +74,7 @@ All heading sizes are fluid `clamp()` tokens; never write a new `clamp()` or a f
 - **Voucher rule** (from the client's gift voucher and business card): a horizontal line `1.5rem` long, 1px, square ends, in `currentColor`. It appears automatically under an eyebrow followed by an `h1`/`h2`, and above the heading of a `.section-heading` without an eyebrow. Elsewhere use the global `.rule-above` / `.rule-below` classes instead of drawing it in a module; to centre it set `--rule-inline: auto` next to `text-align: center`. Small labels get no line.
 - **Balanced headings**: `h1` and `h2` have `text-wrap: balance`.
 - **Full stop in headings**: only when the heading is a full sentence or a claim ("Estetyka poparta wiedzą medyczną.", "Poznajmy się bliżej."). Names of pages, sections and items get none ("Zabiegi", "Wiedza o pięknie").
+- **Full stop in lists**: items that are full sentences or instructions end with one (preparation, aftercare); items that are bare names or phrases do not (symptoms, contraindications). Every item starts with a capital letter, and one list never mixes the two forms.
 - **Readable measure**: headings in `.section-heading` max `38rem`; paragraphs about `28–42rem`; article body `42rem`. Long headings may be capped in `ch`.
 - **Justified text** (client request): only long running text, through the global `.text-justified` class on the wrapper (never on the global `p`). It justifies `p` descendants on mobile and desktop but not on tablet, where columns are too narrow. There is no automatic hyphenation (`hyphens: auto` looks poor in Polish), so keep justified blocks long and wide. Lists, headings, cards, the blog, legal pages, FAQ answers, hero descriptions and centred text are never justified.
 - Numbers in tables of hours or prices use `font-variant-numeric: tabular-nums`.
@@ -96,7 +97,7 @@ Every section uses the global classes; don't recreate them in modules.
 - Prefer `PageSection` (`components/page-section.tsx`) for a standard section: it renders `.section-shell`, the header, the eyebrow, the heading and `aria-labelledby`.
 - `--section-gutter` (`1.25rem`, `2rem` from 640px) is the single source of the side gutter. Anything that lines up with the content column outside `.section-shell` uses `--content-max-width`, never a literal `1180px`. Inset to the column with `max(var(--section-gutter), calc((100% - var(--content-max-width)) / 2 + var(--section-gutter)))`.
 - **Section rhythm**: sections sit directly on top of each other with their own padding. Alternate plain and tinted bands to separate topics; between two plain sections the voucher rule above the heading separates them, no hairline. Hairlines stay for lists, fact columns and frames.
-- Typical page: hero → content sections → `FaqSection` (tinted) and/or `BookingCta` (tinted) → footer. `BookingCta` can stand wherever a booking prompt fits; usually it closes the page. The section directly before it gets `2rem` more bottom padding from 640px (rule in `booking-cta.module.css`), so the space on both sides of the band edge matches; a section's last element must not add its own bottom margin.
+- Typical page: hero → content sections → `FaqSection` and/or `BookingCta` (tinted) → footer. `FaqSection` is plain by default; pass `className="section-tinted"` only where no tinted band follows it (`/kontakt`), never directly above `BookingCta` (treatment pages). `BookingCta` can stand wherever a booking prompt fits; usually it closes the page. The section directly before it gets `2rem` more bottom padding from 640px (rule in `booking-cta.module.css`), so the space on both sides of the band edge matches; a section's last element must not add its own bottom margin.
 - Full-bleed content breaks out of the column with `width: 100vw; margin-left: 50%; transform: translateX(-50%)`.
 
 ### Breakpoints and columns
@@ -150,9 +151,10 @@ Other link styles: `.text-link` (uppercase, centred block: "Zobacz więcej" unde
 - Booking: always `BookingButton`, questions: always `MessageButton` (`components/cta-buttons.tsx`). They use `siteConfig.bookingUrl` and `siteConfig.messageUrl`, which keeps analytics working.
 - Only a secondary button stands next to a primary one; never two primary buttons. A link never shares a row with buttons: it goes on its own line below.
 - Every button group is wrapped in `.button-group`, primary first: a full-width column on mobile, a row from 640px; `.button-group-center` centres it. The module only adds context (`margin-top`, `grid-area`).
+- Button widths from 640px: in a hero with two buttons they share the row equally (`flex: 1` on the buttons, set in the hero's module); everywhere else (`BookingCta`, sections) each button is as wide as its label.
 - External links (`target="_blank"`) always use `rel="noopener noreferrer"`.
 - The full list of channels appears only as `ChannelLinks` (`/kontakt`, including its FAQ, and the footer).
-- Touch targets: at least `2.75rem` (44px) high. For a text link, reach it with vertical padding `calc((2.75rem - 1lh) / 2)` and take the extra space out of the container.
+- Touch targets: at least `2.75rem` (44px) high. For a text link, reach it with vertical padding `calc((2.75rem - 1lh) / 2)` and take the extra space out of the container. `.text-link` already does this; to change its spacing in a module, subtract `--text-link-padding` from the margin.
 - Plain links: inherit colour, no underline at rest; hover/focus/current → `--beige` + underline (`--link-underline-thickness`, `--link-underline-offset`).
 
 **CTA icons**: the icon names the place the link opens, not the action.

@@ -52,7 +52,7 @@ export type Treatment = {
   duration: string;
   price: string;
   recoveryTime: string;
-  /** A number, a range ("3–6") or "kilka"; explain it in `description`. Omit to hide it. */
+  /** A number, a range ("3–6") or "kilka"; explain it in `description`. Omit for a single session: it is not shown. */
   sessionCount?: string;
   /** Short form, e.g. "4–5 tyg."; shown in the "Po zabiegu" numbers row. */
   finalEffectTime?: string;
@@ -93,292 +93,6 @@ export const treatmentImages: Record<string, string> = {
 export const treatments: Treatment[] = withNbsp(
   [
     {
-      slug: "wolumetria-twarzy",
-      title: "Wolumetria twarzy",
-      shortDescription:
-        "Przywrócenie objętości i podparcia tam, gdzie ich brakuje: policzki, broda, linia żuchwy, skronie. Subtelna poprawa proporcji, po której twarz wygląda na wypoczętą.",
-      duration: "30–50 minut",
-      price: "od 650 zł",
-      recoveryTime: "do 7 dni",
-      finalEffectTime: "2–4 tyg.",
-      imageAlt:
-        "Twarz kobiety z wyraźnie zarysowanymi kośćmi policzkowymi i linią żuchwy.",
-      forWho: {
-        heading: "Dla kogo jest zabieg?",
-        paragraphs: [
-          "Wolumetria jest dla Ciebie, jeśli Twoja twarz z czasem straciła objętość: policzki się spłaszczyły, skronie zapadły, a kontur żuchwy stał się mniej wyraźny. Sprawdzi się również wtedy, gdy z natury masz płaskie kości policzkowe, cofniętą brodę lub delikatną asymetrię i chcesz subtelnie poprawić proporcje.",
-        ],
-      },
-      description: {
-        heading: "Na czym polega zabieg?",
-        paragraphs: [
-          "Wolumetria twarzy to uzupełnianie utraconej objętości i podparcia tkanek preparatem na bazie kwasu hialuronowego, czyli substancji naturalnie występującej w organizmie.",
-          "Zaczynamy od konsultacji. Oglądam całą twarz, z przodu i z profilu, w spoczynku i w ruchu. Rozmawiamy o Twoich oczekiwaniach i sprawdzamy przeciwwskazania. Na tej podstawie dobieram okolice, technikę i ilość preparatu.",
-          "W zależności od potrzeb zabieg może obejmować kości policzkowe i środkową część twarzy, brodę, linię żuchwy lub skronie. Często przyczyna leży gdzie indziej niż to, co widać w lustrze: odbudowa podparcia policzków potrafi na przykład złagodzić bruzdy między nosem a ustami.",
-          "Preparat podaję igłą lub kaniulą, czyli cienką rurką z tępym końcem. Wolę zacząć od mniejszej ilości, bo zawsze można ją uzupełnić, gdy efekt się ustabilizuje.",
-          "Trwałość efektu jest indywidualna i zależy m.in. od okolicy, zastosowanego preparatu, metabolizmu i stylu życia. Zazwyczaj efekt utrzymuje się od kilku miesięcy do ponad roku.",
-        ],
-      },
-      preparation: {
-        heading: "Przygotowanie",
-        items: [
-          "Na 2–3 dni przed zabiegiem zadbaj o odpowiednie nawodnienie organizmu.",
-          "Na minimum 48 godzin przed zabiegiem nie pij alkoholu.",
-          "Na minimum 48 godzin przed zabiegiem, o ile jest to możliwe i bezpieczne, unikaj leków przeciwbólowych i przeciwzapalnych z grupy NLPZ. Leków przyjmowanych na stałe nie odstawiaj samodzielnie.",
-          "Powiedz mi o przyjmowanych lekach, chorobach, skłonności do opryszczki oraz wcześniejszych zabiegach z użyciem wypełniaczy.",
-          "W przypadku infekcji, gorączki, złego samopoczucia lub antybiotykoterapii przełóż wizytę.",
-          "W dniu zabiegu ogranicz kawę i napoje energetyczne oraz zrezygnuj z intensywnego wysiłku fizycznego.",
-        ],
-      },
-      contraindications: {
-        heading: "Przeciwwskazania",
-        groups: [
-          {
-            heading: "Skóra",
-            items: [
-              "Aktywna opryszczka.",
-              "Aktywne infekcje i stany zapalne w miejscu planowanego zabiegu.",
-              "Łuszczyca i inne aktywne choroby skóry w miejscu zabiegu.",
-              "Ziarniniakowe choroby skóry.",
-              "Skłonność do powstawania bliznowców.",
-            ],
-          },
-          {
-            heading: "Zdrowie",
-            items: [
-              "Ciąża i okres karmienia piersią.",
-              "Infekcja, przeziębienie lub osłabienie organizmu.",
-              "Niewyrównana cukrzyca.",
-              "Epilepsja oraz niektóre choroby psychiczne.",
-              "Choroby autoimmunologiczne.",
-              "Choroby nowotworowe.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Nadwrażliwość na kwas hialuronowy lub inny składnik preparatu.",
-            ],
-          },
-          {
-            heading: "Leki i zabiegi",
-            items: [
-              "Przyjmowanie leków przeciwzakrzepowych i innych zwiększających ryzyko krwawienia.",
-              "Trwająca antybiotykoterapia.",
-              "Leczenie izotretynoiną.",
-              "Stały wypełniacz w miejscu planowanego zabiegu.",
-            ],
-          },
-          {
-            heading: "Pozostałe",
-            items: [
-              "Wiek poniżej 18 lat.",
-              "Dysmorfofobia.",
-              "Nierealistyczne oczekiwania wobec efektu zabiegu.",
-            ],
-          },
-        ],
-      },
-      recovery: {
-        heading: "Reakcje pozabiegowe",
-        paragraphs: [
-          "Obrzęk i tkliwość utrzymują się zwykle od kilku dni do tygodnia. Po zabiegu w okolicy policzków i żuchwy możesz odczuwać dyskomfort przy żuciu.",
-          "Preparat układa się w tkankach stopniowo, dlatego efekt końcowy oceniamy po około 2–4 tygodniach.",
-          "Jeśli ból się nasila, skóra staje się blada, sina lub marmurkowa albo pojawiają się zaburzenia widzenia, skontaktuj się ze mną natychmiast. Jeśli nie możesz się dodzwonić, nie czekaj i od razu poszukaj pomocy medycznej. Takie sytuacje są rzadkie, ale wymagają szybkiej reakcji.",
-        ],
-        symptomsHeading: "Najczęstsze objawy",
-        symptoms: [
-          "Obrzęk.",
-          "Zaczerwienienie skóry.",
-          "Siniaki i krwiaki.",
-          "Tkliwość w miejscach wkłuć.",
-          "Uczucie napięcia.",
-          "Dyskomfort przy żuciu.",
-          "Przejściowe nierówności lub zgrubienia.",
-        ],
-      },
-      aftercare: {
-        heading: "Zalecenia pozabiegowe",
-        stages: {
-          firstTwoDays: [
-            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
-            "Przez minimum 24–48 godzin nie pij alkoholu.",
-          ],
-          untilHealed: [
-            "Nie masuj i nie uciskaj miejsca zabiegu.",
-            "Przez kilka dni unikaj spania na twarzy i intensywnych treningów.",
-            "Dbaj o higienę: zmień ręcznik do twarzy i poszewkę na poduszkę.",
-            "Bez konsultacji nie przyjmuj leków zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
-            "Przez minimum 2 tygodnie unikaj sauny, solarium i intensywnego nagrzewania twarzy.",
-          ],
-        },
-        contactQuestion: "Masz wątpliwości w trakcie gojenia?",
-      },
-
-      faqs: [
-        {
-          question: "Czy po wolumetrii będę wyglądać naturalnie?",
-          answer:
-            "Taki jest cel zabiegu. Patrzę na proporcje całej twarzy, a nie na pojedynczą bruzdę, i wolę zacząć od mniejszej ilości preparatu. Jeśli uznam, że zabieg Ci nie pomoże, powiem Ci o tym wprost.",
-        },
-        {
-          question: "Czym wolumetria różni się od stymulatorów tkankowych?",
-          answer:
-            "Wolumetria uzupełnia objętość i podparcie w konkretnych miejscach twarzy. Stymulatory tkankowe wspierają regenerację i poprawiają jakość skóry: jej napięcie, elastyczność i gęstość.",
-        },
-        {
-          question: "Kiedy zobaczę ostateczny efekt?",
-          answer:
-            "Zmiana jest widoczna od razu, ale początkowo towarzyszy jej obrzęk. Efekt końcowy oceniamy po około 2–4 tygodniach, gdy obrzęk ustąpi, a preparat ułoży się w tkankach.",
-        },
-        {
-          question: "Jak długo utrzymuje się efekt?",
-          answer:
-            "Zazwyczaj od kilku miesięcy do ponad roku. Zależy to między innymi od okolicy, zastosowanego preparatu, metabolizmu i stylu życia.",
-        },
-      ],
-    },
-    {
-      slug: "makijaz-permanentny-brwi",
-      title: "Makijaż permanentny brwi",
-      shortDescription:
-        "Naturalnie podkreślone brwi, dopasowane do rysów twarzy i typu urody. Indywidualny dobór kształtu, koloru i techniki to klucz do perfekcyjnego efektu.",
-      duration: "2–3 godziny",
-      price: "800 zł",
-      recoveryTime: "14 dni",
-      sessionCount: "2",
-      imageAlt: "Makijaż permanentny brwi.",
-      procedureVideo: {
-        src: "/video/brows-pmu.mp4",
-        title: "Makijaż permanentny brwi w praktyce",
-        description:
-          "Zobacz krótki fragment pigmentacji i poznaj zabieg z bliska.",
-      },
-      forWho: {
-        heading: "Dla kogo jest zabieg?",
-        paragraphs: [
-          "Zabieg przeznaczony jest dla osób, które chcą podkreślić naturalny kształt brwi, poprawić ich proporcje oraz nadać im bardziej wyrazisty i uporządkowany wygląd. Makijaż permanentny sprawdzi się również u osób, które mają rzadkie, jasne lub asymetryczne brwi i chcą optycznie nadać im większą gęstość oraz odpowiednio zdefiniować ich kształt.",
-        ],
-      },
-      description: {
-        heading: "Na czym polega zabieg?",
-        paragraphs: [
-          "Makijaż permanentny brwi polega na wprowadzeniu pigmentu do powierzchownych warstw skóry przy pomocy jednorazowego kartridżu.",
-          "Przed rozpoczęciem pigmentacji wykonywany jest szczegółowy rysunek wstępny, który pozwala określić odpowiedni kształt, proporcje oraz dopasowanie brwi do rysów twarzy. Po zaakceptowaniu projektu dobierany jest odpowiedni odcień pigmentu, a następnie wykonywana jest właściwa pigmentacja.",
-          "Po zabiegu kolor brwi może być początkowo bardziej intensywny. W trakcie gojenia pigment stopniowo jaśnieje i stabilizuje się, tworząc bardziej naturalny efekt.",
-          "Makijaż permanentny brwi wymaga 2 zabiegów, ponieważ podczas gojenia skóra przyjmuje pigment nierównomiernie. Po kilku tygodniach wykonywane jest dopigmentowanie, które wyrównuje kolor i utrwala efekt.",
-        ],
-      },
-      preparation: {
-        heading: "Przygotowanie",
-        items: [
-          "Na minimum 48 godzin przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
-          "Na kilka dni przed zabiegiem należy unikać intensywnego opalania oraz korzystania z solarium.",
-          "Przed zabiegiem należy zadbać o odpowiednie nawodnienie organizmu.",
-          "W dniu pigmentacji zaleca się ograniczenie kawy oraz napojów energetycznych.",
-          "Nie należy wykonywać intensywnych peelingów ani stosować silnie złuszczających preparatów w obrębie brwi przed zabiegiem.",
-          "Skóra w miejscu pigmentacji powinna być zdrowa, bez ran, podrażnień, aktywnych stanów zapalnych i innych zmian.",
-        ],
-      },
-      contraindications: {
-        heading: "Przeciwwskazania",
-        groups: [
-          {
-            heading: "Skóra",
-            items: [
-              "Aktywne infekcje i stany zapalne skóry w miejscu wykonywania zabiegu.",
-              "Choroby skóry w aktywnej fazie.",
-              "Uszkodzenia, rany lub podrażnienia skóry w miejscu pigmentacji.",
-              "Skłonność do powstawania bliznowców.",
-            ],
-          },
-          {
-            heading: "Leki i zabiegi",
-            items: [
-              "Przyjmowanie leków przeciwzakrzepowych.",
-              "Terapia doustnymi antybiotykami.",
-              "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
-            ],
-          },
-          {
-            heading: "Zdrowie",
-            items: [
-              "Ciąża.",
-              "Aktywne infekcje organizmu.",
-              "Choroby autoimmunologiczne.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Choroby nowotworowe.",
-              "Niewyrównana cukrzyca.",
-              "Epilepsja.",
-              "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
-            ],
-          },
-          {
-            heading: "Pozostałe",
-            items: [
-              "Wiek poniżej 18. roku życia.",
-              "Nierealistyczne oczekiwania wobec efektu zabiegu.",
-            ],
-          },
-        ],
-      },
-      recovery: {
-        heading: "Reakcje pozabiegowe",
-        paragraphs: [
-          "Bezpośrednio po zabiegu skóra w okolicy brwi może być lekko zaczerwieniona, podrażniona lub obrzęknięta, a pigment może wydawać się znacznie intensywniejszy niż kolor docelowy.",
-          "W kolejnych dniach rozpoczyna się proces regeneracji i delikatnego złuszczania naskórka. Kolor stopniowo się rozjaśnia, a jego ostateczny wygląd stabilizuje się wraz z zakończeniem procesu gojenia. Czas i sposób gojenia mogą różnić się w zależności od rodzaju skóry oraz indywidualnych predyspozycji.",
-        ],
-        symptomsHeading: "Najczęstsze objawy",
-        symptoms: [
-          "Delikatny obrzęk.",
-          "Zaczerwienienie skóry.",
-          "Podrażnienie.",
-          "Uczucie napięcia skóry.",
-          "Delikatne pieczenie lub szczypanie.",
-          "Tkliwość w miejscu pigmentacji.",
-          "Początkowo bardzo intensywny kolor brwi.",
-          "Suchość skóry.",
-          "Delikatne złuszczanie naskórka.",
-          "Niewielkie strupki podczas procesu gojenia.",
-          "Nierównomierne złuszczanie pigmentu w trakcie regeneracji.",
-          "Możliwość wystąpienia reakcji alergicznej na składniki preparatów.",
-          "W przypadku nieprzestrzegania zasad higieny istnieje ryzyko wystąpienia infekcji.",
-        ],
-      },
-      aftercare: {
-        heading: "Zalecenia pozabiegowe",
-        stages: {
-          firstTwoDays: ["Przez minimum 24–48 godzin nie pij alkoholu."],
-          untilHealed: [
-            "Trzeciego dnia możesz delikatnie posmarować brwi wazeliną.",
-            "Nie dotykaj brwi bez wcześniejszego umycia rąk.",
-            "Nie zdrapuj ani nie odrywaj skórek i strupków.",
-            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
-            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
-            "Nie nakładaj makijażu na pigmentowany obszar.",
-            "Nie stosuj peelingów, kosmetyków złuszczających ani drażniących w okolicy brwi.",
-            "Nie wykonuj innych zabiegów w obrębie brwi.",
-          ],
-          afterHealing: ["Chroń brwi przed słońcem kremem z SPF 50."],
-        },
-        contactQuestion: "Masz wątpliwości w trakcie gojenia?",
-      },
-
-      faqs: [
-        {
-          question: "Jak dobierany jest kształt brwi?",
-          answer:
-            "Przed pigmentacją wykonywany jest szczegółowy rysunek wstępny, który pozwala określić kształt, proporcje i dopasowanie brwi do rysów twarzy.",
-        },
-        {
-          question: "Czy kolor brwi od razu po zabiegu jest ostateczny?",
-          answer:
-            "Po zabiegu kolor może być początkowo bardziej intensywny. W trakcie gojenia pigment stopniowo jaśnieje i stabilizuje się.",
-        },
-        {
-          question: "Jakie reakcje mogą wystąpić podczas gojenia?",
-          answer:
-            "Może wystąpić zaczerwienienie, obrzęk, suchość i delikatne złuszczanie naskórka. Czas i sposób gojenia różnią się w zależności od skóry i indywidualnych predyspozycji.",
-        },
-      ],
-    },
-    {
       slug: "modelowanie-ust",
       title: "Modelowanie ust",
       shortDescription:
@@ -386,7 +100,6 @@ export const treatments: Treatment[] = withNbsp(
       duration: "50 minut",
       price: "700 zł",
       recoveryTime: "2–7 dni",
-      sessionCount: "1",
       finalEffectTime: "4–5 tyg.",
       imageAlt: "Zdjęcie ust związane z zabiegiem modelowania.",
       seoTitle: "Powiększanie i modelowanie ust w Szczecinie",
@@ -397,7 +110,7 @@ export const treatments: Treatment[] = withNbsp(
         ],
       },
       description: {
-        heading: "Na czym polega zabieg",
+        heading: "Na czym polega zabieg?",
         paragraphs: [
           "To zabieg, którego celem jest poprawa kształtu, proporcji oraz objętości ust z zachowaniem naturalnej harmonii.",
           "Zabieg wykonywany jest z wykorzystaniem preparatu na bazie kwasu hialuronowego – substancji naturalnie występującej w organizmie, odpowiedzialnej m.in. za utrzymanie odpowiedniego poziomu nawilżenia i objętości tkanek.",
@@ -472,12 +185,12 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "opuchlizna,",
-          "siniaki,",
-          "krwiaki,",
-          "tkliwość w miejscach wkłuć,",
-          "uczucie napięcia,",
-          "przejściowe nierówności lub zgrubienia.",
+          "Opuchlizna",
+          "Siniaki",
+          "Krwiaki",
+          "Tkliwość w miejscach wkłuć",
+          "Uczucie napięcia",
+          "Przejściowe nierówności lub zgrubienia",
         ],
       },
       aftercare: {
@@ -489,7 +202,7 @@ export const treatments: Treatment[] = withNbsp(
             "Przez minimum 24–48 godzin nie pij alkoholu.",
           ],
           untilHealed: [
-            "Dbaj o higienę okolicy ust. Zmień ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
+            "Szczególnie dbaj o higienę okolicy ust. Zmień ręcznik do twarzy na czysty lub jednorazowy oraz poszewkę na poduszkę.",
             "Regularnie nawilżaj usta zaleconym preparatem.",
             "Nie układaj ust w „dziubek”, nie pocieraj warg o siebie, nie zagryzaj ich, nie masuj ani nie uciskaj.",
             "Przez kilka dni unikaj spania w pozycji, w której uciskasz usta.",
@@ -524,6 +237,150 @@ export const treatments: Treatment[] = withNbsp(
       ],
     },
     {
+      slug: "makijaz-permanentny-brwi",
+      title: "Makijaż permanentny brwi",
+      shortDescription:
+        "Naturalnie podkreślone brwi, dopasowane do rysów twarzy i typu urody. Indywidualny dobór kształtu, koloru i techniki to klucz do perfekcyjnego efektu.",
+      duration: "2–3 godziny",
+      price: "800 zł",
+      recoveryTime: "14 dni",
+      sessionCount: "2",
+      imageAlt: "Makijaż permanentny brwi.",
+      procedureVideo: {
+        src: "/video/brows-pmu.mp4",
+        title: "Makijaż permanentny brwi w praktyce",
+        description:
+          "Zobacz krótki fragment pigmentacji i poznaj zabieg z bliska.",
+      },
+      forWho: {
+        heading: "Dla kogo jest zabieg?",
+        paragraphs: [
+          "Zabieg przeznaczony jest dla osób, które chcą podkreślić naturalny kształt brwi, poprawić ich proporcje oraz nadać im bardziej wyrazisty i uporządkowany wygląd. Makijaż permanentny sprawdzi się również u osób, które mają rzadkie, jasne lub asymetryczne brwi i chcą optycznie nadać im większą gęstość oraz odpowiednio zdefiniować ich kształt.",
+        ],
+      },
+      description: {
+        heading: "Na czym polega zabieg?",
+        paragraphs: [
+          "Makijaż permanentny brwi polega na wprowadzeniu pigmentu do powierzchownych warstw skóry przy pomocy jednorazowego kartridżu.",
+          "Przed rozpoczęciem pigmentacji wykonywany jest szczegółowy rysunek wstępny, który pozwala określić odpowiedni kształt, proporcje oraz dopasowanie brwi do rysów twarzy. Po zaakceptowaniu projektu dobierany jest odpowiedni odcień pigmentu, a następnie wykonywana jest właściwa pigmentacja.",
+          "Po zabiegu kolor brwi może być początkowo bardziej intensywny. W trakcie gojenia pigment stopniowo jaśnieje i stabilizuje się, tworząc bardziej naturalny efekt.",
+          "Makijaż permanentny brwi wymaga 2 zabiegów, ponieważ podczas gojenia skóra przyjmuje pigment nierównomiernie. Po kilku tygodniach wykonywane jest dopigmentowanie, które wyrównuje kolor i utrwala efekt.",
+        ],
+      },
+      preparation: {
+        heading: "Przygotowanie",
+        items: [
+          "Na minimum 48 godzin przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
+          "Na kilka dni przed zabiegiem należy unikać intensywnego opalania oraz korzystania z solarium.",
+          "Przed zabiegiem należy zadbać o odpowiednie nawodnienie organizmu.",
+          "W dniu pigmentacji zaleca się ograniczenie kawy oraz napojów energetycznych.",
+          "Nie należy wykonywać intensywnych peelingów ani stosować silnie złuszczających preparatów w obrębie brwi przed zabiegiem.",
+          "Skóra w miejscu pigmentacji powinna być zdrowa, bez ran, podrażnień, aktywnych stanów zapalnych i innych zmian.",
+        ],
+      },
+      contraindications: {
+        heading: "Przeciwwskazania",
+        groups: [
+          {
+            heading: "Skóra",
+            items: [
+              "Aktywne infekcje i stany zapalne skóry w miejscu wykonywania zabiegu",
+              "Choroby skóry w aktywnej fazie",
+              "Uszkodzenia, rany lub podrażnienia skóry w miejscu pigmentacji",
+              "Skłonność do powstawania bliznowców",
+            ],
+          },
+          {
+            heading: "Leki i zabiegi",
+            items: [
+              "Przyjmowanie leków przeciwzakrzepowych",
+              "Terapia doustnymi antybiotykami",
+              "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi",
+            ],
+          },
+          {
+            heading: "Zdrowie",
+            items: [
+              "Ciąża",
+              "Aktywne infekcje organizmu",
+              "Choroby autoimmunologiczne",
+              "Zaburzenia krzepnięcia krwi",
+              "Choroby nowotworowe",
+              "Niewyrównana cukrzyca",
+              "Epilepsja",
+              "Alergia lub nadwrażliwość na składniki stosowanych preparatów",
+            ],
+          },
+          {
+            heading: "Pozostałe",
+            items: [
+              "Wiek poniżej 18. roku życia",
+              "Nierealistyczne oczekiwania wobec efektu zabiegu",
+            ],
+          },
+        ],
+      },
+      recovery: {
+        heading: "Reakcje pozabiegowe",
+        paragraphs: [
+          "Bezpośrednio po zabiegu skóra w okolicy brwi może być lekko zaczerwieniona, podrażniona lub obrzęknięta, a pigment może wydawać się znacznie intensywniejszy niż kolor docelowy.",
+          "W kolejnych dniach rozpoczyna się proces regeneracji i delikatnego złuszczania naskórka. Kolor stopniowo się rozjaśnia, a jego ostateczny wygląd stabilizuje się wraz z zakończeniem procesu gojenia. Czas i sposób gojenia mogą różnić się w zależności od rodzaju skóry oraz indywidualnych predyspozycji.",
+        ],
+        symptomsHeading: "Najczęstsze objawy",
+        symptoms: [
+          "Delikatny obrzęk",
+          "Zaczerwienienie skóry",
+          "Podrażnienie",
+          "Uczucie napięcia skóry",
+          "Delikatne pieczenie lub szczypanie",
+          "Tkliwość w miejscu pigmentacji",
+          "Początkowo bardzo intensywny kolor brwi",
+          "Suchość skóry",
+          "Delikatne złuszczanie naskórka",
+          "Niewielkie strupki podczas procesu gojenia",
+          "Nierównomierne złuszczanie pigmentu w trakcie regeneracji",
+          "Możliwość wystąpienia reakcji alergicznej na składniki preparatów",
+          "Ryzyko infekcji w przypadku nieprzestrzegania zasad higieny",
+        ],
+      },
+      aftercare: {
+        heading: "Zalecenia pozabiegowe",
+        stages: {
+          firstTwoDays: ["Przez minimum 24–48 godzin nie pij alkoholu."],
+          untilHealed: [
+            "Trzeciego dnia możesz delikatnie posmarować brwi wazeliną.",
+            "Nie dotykaj brwi bez wcześniejszego umycia rąk.",
+            "Nie zdrapuj ani nie odrywaj skórek i strupków.",
+            "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
+            "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
+            "Nie nakładaj makijażu na pigmentowany obszar.",
+            "Nie stosuj peelingów, kosmetyków złuszczających ani drażniących w okolicy brwi.",
+            "Nie wykonuj innych zabiegów w obrębie brwi.",
+          ],
+          afterHealing: ["Chroń brwi przed słońcem kremem z SPF 50."],
+        },
+        contactQuestion: "Masz wątpliwości w trakcie gojenia?",
+      },
+
+      faqs: [
+        {
+          question: "Jak dobierany jest kształt brwi?",
+          answer:
+            "Przed pigmentacją wykonywany jest szczegółowy rysunek wstępny, który pozwala określić kształt, proporcje i dopasowanie brwi do rysów twarzy.",
+        },
+        {
+          question: "Czy kolor brwi od razu po zabiegu jest ostateczny?",
+          answer:
+            "Po zabiegu kolor może być początkowo bardziej intensywny. W trakcie gojenia pigment stopniowo jaśnieje i stabilizuje się.",
+        },
+        {
+          question: "Jakie reakcje mogą wystąpić podczas gojenia?",
+          answer:
+            "Może wystąpić zaczerwienienie, obrzęk, suchość i delikatne złuszczanie naskórka. Czas i sposób gojenia różnią się w zależności od skóry i indywidualnych predyspozycji.",
+        },
+      ],
+    },
+    {
       slug: "makijaz-permanentny-ust",
       title: "Makijaż permanentny ust",
       shortDescription:
@@ -553,7 +410,7 @@ export const treatments: Treatment[] = withNbsp(
         heading: "Przygotowanie",
         items: [
           "Na minimum 72 godziny przed zabiegiem należy unikać spożywania alkoholu oraz, jeśli jest to możliwe i bezpieczne, leków mogących zwiększać ryzyko krwawienia.",
-          "2 dni przed zabiegiem zaleca sie przyjąć Heviran w dawce 400mg",
+          "2 dni przed zabiegiem zaleca się przyjąć Heviran w dawce 400mg.",
           "Przez kilka dni przed zabiegiem należy zadbać o odpowiednie nawodnienie organizmu.",
           "Na kilka dni przed pigmentacją należy unikać intensywnego opalania oraz korzystania z solarium.",
           "W dniu zabiegu zaleca się ograniczenie kawy i napojów energetycznych.",
@@ -566,37 +423,37 @@ export const treatments: Treatment[] = withNbsp(
           {
             heading: "Skóra",
             items: [
-              "Aktywna opryszczka lub inne infekcje w obrębie ust.",
-              "Stany zapalne i zmiany skórne w miejscu wykonywania zabiegu.",
-              "Choroby skóry w aktywnej fazie.",
-              "Uszkodzenia, rany lub podrażnienia skóry ust.",
-              "Skłonność do powstawania bliznowców.",
+              "Aktywna opryszczka lub inne infekcje w obrębie ust",
+              "Stany zapalne i zmiany skórne w miejscu wykonywania zabiegu",
+              "Choroby skóry w aktywnej fazie",
+              "Uszkodzenia, rany lub podrażnienia skóry ust",
+              "Skłonność do powstawania bliznowców",
             ],
           },
           {
             heading: "Leki i zabiegi",
             items: [
-              "Przyjmowanie leków przeciwzakrzepowych.",
-              "Przyjmowanie doustnych antybiotyków.",
-              "Świeżo wykonane zabiegi medycyny estetycznej w obrębie ust.",
+              "Przyjmowanie leków przeciwzakrzepowych",
+              "Przyjmowanie doustnych antybiotyków",
+              "Świeżo wykonane zabiegi medycyny estetycznej w obrębie ust",
             ],
           },
           {
             heading: "Zdrowie",
             items: [
-              "Ciąża i okres karmienia piersią.",
-              "Aktywne infekcje organizmu.",
-              "Choroby autoimmunologiczne.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Choroby nowotworowe.",
-              "Niewyrównana cukrzyca.",
-              "Epilepsja.",
-              "Alergia lub nadwrażliwość na składniki stosowanych preparatów.",
+              "Ciąża i okres karmienia piersią",
+              "Aktywne infekcje organizmu",
+              "Choroby autoimmunologiczne",
+              "Zaburzenia krzepnięcia krwi",
+              "Choroby nowotworowe",
+              "Niewyrównana cukrzyca",
+              "Epilepsja",
+              "Alergia lub nadwrażliwość na składniki stosowanych preparatów",
             ],
           },
           {
             heading: "Pozostałe",
-            items: ["Nierealistyczne oczekiwania wobec efektu zabiegu."],
+            items: ["Nierealistyczne oczekiwania wobec efektu zabiegu"],
           },
         ],
       },
@@ -608,19 +465,19 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "Obrzęk ust.",
-          "Zaczerwienienie.",
-          "Uczucie napięcia skóry.",
-          "Delikatne pieczenie lub szczypanie.",
-          "Tkliwość i dyskomfort.",
-          "Przejściowo intensywniejszy kolor pigmentu.",
-          "Suchość ust.",
-          "Delikatne złuszczanie naskórka.",
-          "Niewielkie strupki podczas procesu gojenia.",
-          "Nierównomierne złuszczanie pigmentu w trakcie regeneracji.",
-          "Możliwość wystąpienia opryszczki u osób z predyspozycją.",
-          "Reakcja alergiczna na składniki stosowanych preparatów.",
-          "W przypadku nieprzestrzegania zasad higieny istnieje ryzyko wystąpienia infekcji.",
+          "Obrzęk ust",
+          "Zaczerwienienie",
+          "Uczucie napięcia skóry",
+          "Delikatne pieczenie lub szczypanie",
+          "Tkliwość i dyskomfort",
+          "Przejściowo intensywniejszy kolor pigmentu",
+          "Suchość ust",
+          "Delikatne złuszczanie naskórka",
+          "Niewielkie strupki podczas procesu gojenia",
+          "Nierównomierne złuszczanie pigmentu w trakcie regeneracji",
+          "Możliwość wystąpienia opryszczki u osób z predyspozycją",
+          "Reakcja alergiczna na składniki stosowanych preparatów",
+          "Ryzyko infekcji w przypadku nieprzestrzegania zasad higieny",
         ],
       },
       aftercare: {
@@ -634,7 +491,7 @@ export const treatments: Treatment[] = withNbsp(
             "Nie dotykaj ust bez umycia rąk.",
             "Nie usuwaj samodzielnie skórek ani strupków.",
             "Stosuj preparat do pielęgnacji ust po pigmentacji.",
-            "Przez kilka dni unikaj gorących napojów oraz bardzo gorących, pikantnych i drażniących potraw.",
+            "Nie pij gorących napojów. Przez kilka dni unikaj też bardzo gorących, pikantnych i drażniących potraw.",
             "Nie używaj pomadek i kosmetyków do ust, które mogą podrażniać skórę, ani peelingów i produktów złuszczających.",
             "Unikaj basenu, sauny i intensywnego wysiłku fizycznego.",
             "Przez minimum 2 tygodnie zrezygnuj z opalania i solarium.",
@@ -661,6 +518,148 @@ export const treatments: Treatment[] = withNbsp(
             "Czy przy skłonności do opryszczki należy o tym powiedzieć przed wizytą?",
           answer:
             "Tak. W przygotowaniu do zabiegu wskazano, że usta powinny być bez aktywnej opryszczki, a wśród możliwych reakcji wymieniono jej wystąpienie u osób z predyspozycją.",
+        },
+      ],
+    },
+    {
+      slug: "wolumetria-twarzy",
+      title: "Wolumetria twarzy",
+      shortDescription:
+        "Przywrócenie objętości i podparcia tam, gdzie ich brakuje: policzki, broda, linia żuchwy, skronie. Subtelna poprawa proporcji, po której twarz wygląda na wypoczętą.",
+      duration: "30–50 minut",
+      price: "od 650 zł",
+      recoveryTime: "do 7 dni",
+      finalEffectTime: "2–4 tyg.",
+      imageAlt:
+        "Twarz kobiety z wyraźnie zarysowanymi kośćmi policzkowymi i linią żuchwy.",
+      forWho: {
+        heading: "Dla kogo jest zabieg?",
+        paragraphs: [
+          "Wolumetria jest dla Ciebie, jeśli Twoja twarz z czasem straciła objętość: policzki się spłaszczyły, skronie zapadły, a kontur żuchwy stał się mniej wyraźny. Sprawdzi się również wtedy, gdy z natury masz płaskie kości policzkowe, cofniętą brodę lub delikatną asymetrię i chcesz subtelnie poprawić proporcje.",
+        ],
+      },
+      description: {
+        heading: "Na czym polega zabieg?",
+        paragraphs: [
+          "Wolumetria twarzy to uzupełnianie utraconej objętości i podparcia tkanek preparatem na bazie kwasu hialuronowego, czyli substancji naturalnie występującej w organizmie.",
+          "Zaczynamy od konsultacji. Oglądam całą twarz, z przodu i z profilu, w spoczynku i w ruchu. Rozmawiamy o Twoich oczekiwaniach i sprawdzamy przeciwwskazania. Na tej podstawie dobieram okolice, technikę i ilość preparatu.",
+          "W zależności od potrzeb zabieg może obejmować kości policzkowe i środkową część twarzy, brodę, linię żuchwy lub skronie. Często przyczyna leży gdzie indziej niż to, co widać w lustrze: odbudowa podparcia policzków potrafi na przykład złagodzić bruzdy między nosem a ustami.",
+          "Preparat podaję igłą lub kaniulą, czyli cienką rurką z tępym końcem. Wolę zacząć od mniejszej ilości, bo zawsze można ją uzupełnić, gdy efekt się ustabilizuje.",
+          "Trwałość efektu jest indywidualna i zależy m.in. od okolicy, zastosowanego preparatu, metabolizmu i stylu życia. Zazwyczaj efekt utrzymuje się od kilku miesięcy do ponad roku.",
+        ],
+      },
+      preparation: {
+        heading: "Przygotowanie",
+        items: [
+          "Na 2–3 dni przed zabiegiem zadbaj o odpowiednie nawodnienie organizmu.",
+          "Na minimum 48 godzin przed zabiegiem nie pij alkoholu.",
+          "Na minimum 48 godzin przed zabiegiem, o ile jest to możliwe i bezpieczne, unikaj leków przeciwbólowych i przeciwzapalnych z grupy NLPZ. Leków przyjmowanych na stałe nie odstawiaj samodzielnie.",
+          "Powiedz mi o przyjmowanych lekach, chorobach, skłonności do opryszczki oraz wcześniejszych zabiegach z użyciem wypełniaczy.",
+          "W przypadku infekcji, gorączki, złego samopoczucia lub antybiotykoterapii przełóż wizytę.",
+          "W dniu zabiegu ogranicz kawę i napoje energetyczne oraz zrezygnuj z intensywnego wysiłku fizycznego.",
+        ],
+      },
+      contraindications: {
+        heading: "Przeciwwskazania",
+        groups: [
+          {
+            heading: "Skóra",
+            items: [
+              "Aktywna opryszczka",
+              "Aktywne infekcje i stany zapalne w miejscu planowanego zabiegu",
+              "Łuszczyca i inne aktywne choroby skóry w miejscu zabiegu",
+              "Ziarniniakowe choroby skóry",
+              "Skłonność do powstawania bliznowców",
+            ],
+          },
+          {
+            heading: "Zdrowie",
+            items: [
+              "Ciąża i okres karmienia piersią",
+              "Infekcja, przeziębienie lub osłabienie organizmu",
+              "Niewyrównana cukrzyca",
+              "Epilepsja oraz niektóre choroby psychiczne",
+              "Choroby autoimmunologiczne",
+              "Choroby nowotworowe",
+              "Zaburzenia krzepnięcia krwi",
+              "Nadwrażliwość na kwas hialuronowy lub inny składnik preparatu",
+            ],
+          },
+          {
+            heading: "Leki i zabiegi",
+            items: [
+              "Przyjmowanie leków przeciwzakrzepowych i innych zwiększających ryzyko krwawienia",
+              "Trwająca antybiotykoterapia",
+              "Leczenie izotretynoiną",
+              "Stały wypełniacz w miejscu planowanego zabiegu",
+            ],
+          },
+          {
+            heading: "Pozostałe",
+            items: [
+              "Wiek poniżej 18 lat",
+              "Dysmorfofobia",
+              "Nierealistyczne oczekiwania wobec efektu zabiegu",
+            ],
+          },
+        ],
+      },
+      recovery: {
+        heading: "Reakcje pozabiegowe",
+        paragraphs: [
+          "Obrzęk i tkliwość utrzymują się zwykle od kilku dni do tygodnia. Po zabiegu w okolicy policzków i żuchwy możesz odczuwać dyskomfort przy żuciu.",
+          "Preparat układa się w tkankach stopniowo, dlatego efekt końcowy oceniamy po około 2–4 tygodniach.",
+          "Jeśli ból się nasila, skóra staje się blada, sina lub marmurkowa albo pojawiają się zaburzenia widzenia, skontaktuj się ze mną natychmiast. Jeśli nie możesz się dodzwonić, nie czekaj i od razu poszukaj pomocy medycznej. Takie sytuacje są rzadkie, ale wymagają szybkiej reakcji.",
+        ],
+        symptomsHeading: "Najczęstsze objawy",
+        symptoms: [
+          "Obrzęk",
+          "Zaczerwienienie skóry",
+          "Siniaki i krwiaki",
+          "Tkliwość w miejscach wkłuć",
+          "Uczucie napięcia",
+          "Dyskomfort przy żuciu",
+          "Przejściowe nierówności lub zgrubienia",
+        ],
+      },
+      aftercare: {
+        heading: "Zalecenia pozabiegowe",
+        stages: {
+          firstTwoDays: [
+            "Przez minimum 24 godziny nie nakładaj makijażu w miejscu zabiegu.",
+            "Przez minimum 24–48 godzin nie pij alkoholu.",
+          ],
+          untilHealed: [
+            "Nie masuj i nie uciskaj miejsca zabiegu.",
+            "Przez kilka dni unikaj spania na twarzy i intensywnych treningów.",
+            "Dbaj o higienę: zmień ręcznik do twarzy i poszewkę na poduszkę.",
+            "Bez konsultacji nie przyjmuj leków zwiększających ryzyko krwawienia (np. aspiryny, ibuprofenu).",
+            "Przez minimum 2 tygodnie unikaj sauny, solarium i intensywnego nagrzewania twarzy.",
+          ],
+        },
+        contactQuestion: "Masz wątpliwości w trakcie gojenia?",
+      },
+
+      faqs: [
+        {
+          question: "Czy po wolumetrii będę wyglądać naturalnie?",
+          answer:
+            "Taki jest cel zabiegu. Patrzę na proporcje całej twarzy, a nie na pojedynczą bruzdę, i wolę zacząć od mniejszej ilości preparatu. Jeśli uznam, że zabieg Ci nie pomoże, powiem Ci o tym wprost.",
+        },
+        {
+          question: "Czym wolumetria różni się od stymulatorów tkankowych?",
+          answer:
+            "Wolumetria uzupełnia objętość i podparcie w konkretnych miejscach twarzy. Stymulatory tkankowe wspierają regenerację i poprawiają jakość skóry: jej napięcie, elastyczność i gęstość.",
+        },
+        {
+          question: "Kiedy zobaczę ostateczny efekt?",
+          answer:
+            "Zmiana jest widoczna od razu, ale początkowo towarzyszy jej obrzęk. Efekt końcowy oceniamy po około 2–4 tygodniach, gdy obrzęk ustąpi, a preparat ułoży się w tkankach.",
+        },
+        {
+          question: "Jak długo utrzymuje się efekt?",
+          answer:
+            "Zazwyczaj od kilku miesięcy do ponad roku. Zależy to między innymi od okolicy, zastosowanego preparatu, metabolizmu i stylu życia.",
         },
       ],
     },
@@ -707,38 +706,38 @@ export const treatments: Treatment[] = withNbsp(
           {
             heading: "Skóra",
             items: [
-              "Aktywne infekcje i stany zapalne skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
-              "Choroby skóry w aktywnej fazie.",
-              "Aktywna opryszczka.",
-              "Stany zapalne lub uszkodzenia skóry w miejscu planowanego zabiegu.",
-              "Skłonność do powstawania bliznowców.",
+              "Aktywne infekcje i stany zapalne skóry o podłożu bakteryjnym, wirusowym lub grzybiczym",
+              "Choroby skóry w aktywnej fazie",
+              "Aktywna opryszczka",
+              "Stany zapalne lub uszkodzenia skóry w miejscu planowanego zabiegu",
+              "Skłonność do powstawania bliznowców",
             ],
           },
           {
             heading: "Leki i zabiegi",
             items: [
-              "Przyjmowanie leków przeciwzakrzepowych.",
-              "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
-              "Trwająca antybiotykoterapia doustna.",
-              "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w miejscu planowanego zabiegu.",
+              "Przyjmowanie leków przeciwzakrzepowych",
+              "Przyjmowanie niesteroidowych leków przeciwzapalnych",
+              "Trwająca antybiotykoterapia doustna",
+              "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w miejscu planowanego zabiegu",
             ],
           },
           {
             heading: "Zdrowie",
             items: [
-              "Ciąża i okres karmienia piersią.",
-              "Choroby autoimmunologiczne.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Choroby nowotworowe.",
-              "Niewyrównana cukrzyca.",
-              "Epilepsja.",
-              "Wybrane choroby psychiczne.",
-              "Alergia lub nadwrażliwość na składniki stosowanego preparatu.",
+              "Ciąża i okres karmienia piersią",
+              "Choroby autoimmunologiczne",
+              "Zaburzenia krzepnięcia krwi",
+              "Choroby nowotworowe",
+              "Niewyrównana cukrzyca",
+              "Epilepsja",
+              "Wybrane choroby psychiczne",
+              "Alergia lub nadwrażliwość na składniki stosowanego preparatu",
             ],
           },
           {
             heading: "Pozostałe",
-            items: ["Nierealistyczne oczekiwania wobec efektów terapii."],
+            items: ["Nierealistyczne oczekiwania wobec efektów terapii"],
           },
         ],
       },
@@ -750,19 +749,19 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "Zaczerwienienie skóry.",
-          "Delikatny obrzęk.",
-          "Podrażnienie.",
-          "Uczucie ciepła lub pieczenia.",
-          "Tkliwość skóry.",
-          "Niewielki ból w miejscu wkłuć.",
-          "Drobne siniaki lub krwiaki.",
-          "Widoczne punkty po wkłuciach.",
-          "Uczucie napięcia skóry.",
-          "Przejściowa suchość skóry.",
-          "Delikatne złuszczanie naskórka.",
-          "Reakcje alergiczne na składniki preparatu.",
-          "W przypadku nieprzestrzegania zasad higieny istnieje ryzyko wystąpienia infekcji.",
+          "Zaczerwienienie skóry",
+          "Delikatny obrzęk",
+          "Podrażnienie",
+          "Uczucie ciepła lub pieczenia",
+          "Tkliwość skóry",
+          "Niewielki ból w miejscu wkłuć",
+          "Drobne siniaki lub krwiaki",
+          "Widoczne punkty po wkłuciach",
+          "Uczucie napięcia skóry",
+          "Przejściowa suchość skóry",
+          "Delikatne złuszczanie naskórka",
+          "Reakcje alergiczne na składniki preparatu",
+          "Ryzyko infekcji w przypadku nieprzestrzegania zasad higieny",
         ],
       },
       aftercare: {
@@ -817,7 +816,7 @@ export const treatments: Treatment[] = withNbsp(
       imageAlt: "Zabieg stymulatorami tkankowymi.",
       heroImagePosition: "center 12%",
       forWho: {
-        heading: "Dla kogo przeznaczony jest zabieg?",
+        heading: "Dla kogo jest zabieg?",
         paragraphs: [
           "Zabieg przeznaczony jest dla osób, które chcą poprawić kondycję i wygląd skóry, zmniejszyć jej wiotkość oraz poprawić kontur twarzy. Stymulatory mogą być stosowane również w celu wygładzenia drobnych zmarszczek, poprawy gęstości i napięcia skóry, a także nadania jej bardziej zdrowego i świeżego wyglądu.",
         ],
@@ -845,39 +844,39 @@ export const treatments: Treatment[] = withNbsp(
           {
             heading: "Skóra",
             items: [
-              "Aktywne infekcje i choroby skóry o podłożu bakteryjnym, wirusowym lub grzybiczym.",
-              "Aktywna opryszczka.",
-              "Aktywne stany zapalne w miejscu planowanego zabiegu.",
-              "Ziarniniakowe choroby skóry.",
-              "Skłonność do powstawania bliznowców.",
+              "Aktywne infekcje i choroby skóry o podłożu bakteryjnym, wirusowym lub grzybiczym",
+              "Aktywna opryszczka",
+              "Aktywne stany zapalne w miejscu planowanego zabiegu",
+              "Ziarniniakowe choroby skóry",
+              "Skłonność do powstawania bliznowców",
             ],
           },
           {
             heading: "Leki i zabiegi",
             items: [
-              "Przyjmowanie leków przeciwzakrzepowych.",
-              "Przyjmowanie niesteroidowych leków przeciwzapalnych.",
-              "Trwająca antybiotykoterapia doustna.",
+              "Przyjmowanie leków przeciwzakrzepowych",
+              "Przyjmowanie niesteroidowych leków przeciwzapalnych",
+              "Trwająca antybiotykoterapia doustna",
             ],
           },
           {
             heading: "Zdrowie",
             items: [
-              "Ciąża i okres karmienia piersią.",
-              "Choroby autoimmunologiczne.",
-              "Wybrane choroby tkanki łącznej, m.in. RZS, MIZS, toczeń rumieniowaty, twardzina układowa, zapalenie skórno-mięśniowe oraz zapalenie naczyń.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Choroby nowotworowe.",
-              "Epilepsja oraz niektóre choroby psychiczne.",
-              "Nadwrażliwość lub uczulenie na składniki preparatu.",
+              "Ciąża i okres karmienia piersią",
+              "Choroby autoimmunologiczne",
+              "Wybrane choroby tkanki łącznej, m.in. RZS, MIZS, toczeń rumieniowaty, twardzina układowa, zapalenie skórno-mięśniowe oraz zapalenie naczyń",
+              "Zaburzenia krzepnięcia krwi",
+              "Choroby nowotworowe",
+              "Epilepsja oraz niektóre choroby psychiczne",
+              "Nadwrażliwość lub uczulenie na składniki preparatu",
             ],
           },
           {
             heading: "Pozostałe",
             items: [
-              "Wiek poniżej 18 lat.",
-              "Dysmorfofobia.",
-              "Nierealistyczne oczekiwania wobec efektów zabiegu.",
+              "Wiek poniżej 18 lat",
+              "Dysmorfofobia",
+              "Nierealistyczne oczekiwania wobec efektów zabiegu",
             ],
           },
         ],
@@ -889,19 +888,19 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "Delikatny obrzęk.",
-          "Zaczerwienienie skóry.",
-          "Przejściowe podrażnienie.",
-          "Dyskomfort lub ból w miejscu wkłuć.",
-          "Pieczenie lub uczucie rozpierania.",
-          "Miejscowa reakcja zapalna.",
-          "Zasinienia i krwiaki.",
-          "Przejściowe uczucie napięcia skóry.",
-          "Reakcje alergiczne.",
-          "Przejściowe przebarwienia.",
-          "Wyczuwalne pod skórą depozyty preparatu.",
-          "Widoczne niewielkie grudki lub depozyty w miejscu podania.",
-          "W przypadku nieprzestrzegania zasad higieny i aseptyki istnieje również ryzyko wystąpienia infekcji.",
+          "Delikatny obrzęk",
+          "Zaczerwienienie skóry",
+          "Przejściowe podrażnienie",
+          "Dyskomfort lub ból w miejscu wkłuć",
+          "Pieczenie lub uczucie rozpierania",
+          "Miejscowa reakcja zapalna",
+          "Zasinienia i krwiaki",
+          "Przejściowe uczucie napięcia skóry",
+          "Reakcje alergiczne",
+          "Przejściowe przebarwienia",
+          "Wyczuwalne pod skórą depozyty preparatu",
+          "Widoczne niewielkie grudki lub depozyty w miejscu podania",
+          "Ryzyko infekcji w przypadku nieprzestrzegania zasad higieny i aseptyki",
         ],
       },
       aftercare: {
@@ -916,7 +915,7 @@ export const treatments: Treatment[] = withNbsp(
             "Pij więcej wody niż zwykle.",
             "Nie stosuj leków przeciwzapalnych bez wcześniejszej konsultacji. W razie bólu możesz przyjąć paracetamol.",
             "Przy skłonności do opryszczki możesz zastosować Heviran, a przy tendencji do obrzęków lub siniaków Aescin.",
-            "Do pełnej regeneracji skóry ogranicz treningi, basen, depilację oraz peelingi i silnie złuszczające preparaty.",
+            "Do pełnej regeneracji skóry ogranicz intensywny wysiłek fizyczny, treningi, basen, depilację oraz peelingi i silnie złuszczające preparaty.",
             "Stosuj produkty do regeneracji bariery skóry.",
             "Przez minimum 2 tygodnie unikaj intensywnego nagrzewania organizmu, opalania i sauny. Chroń skórę kremem z SPF 50.",
           ],
@@ -984,43 +983,43 @@ export const treatments: Treatment[] = withNbsp(
           {
             heading: "Skóra",
             items: [
-              "Aktywne infekcje i stany zapalne skóry.",
-              "Choroby skóry w aktywnej fazie.",
-              "Aktywna opryszczka w miejscu zabiegu.",
-              "Uszkodzenia, rany lub podrażnienia skóry w miejscu zabiegu.",
-              "Skłonność do powstawania bliznowców.",
+              "Aktywne infekcje i stany zapalne skóry",
+              "Choroby skóry w aktywnej fazie",
+              "Aktywna opryszczka w miejscu zabiegu",
+              "Uszkodzenia, rany lub podrażnienia skóry w miejscu zabiegu",
+              "Skłonność do powstawania bliznowców",
             ],
           },
           {
             heading: "Zdrowie",
             items: [
-              "Ciąża i okres karmienia piersią.",
-              "Choroby autoimmunologiczne.",
-              "Choroby nowotworowe.",
-              "Zaburzenia krzepnięcia krwi.",
-              "Niewyrównana cukrzyca.",
-              "Epilepsja.",
-              "Alergia lub nadwrażliwość na stosowane preparaty.",
+              "Ciąża i okres karmienia piersią",
+              "Choroby autoimmunologiczne",
+              "Choroby nowotworowe",
+              "Zaburzenia krzepnięcia krwi",
+              "Niewyrównana cukrzyca",
+              "Epilepsja",
+              "Alergia lub nadwrażliwość na stosowane preparaty",
             ],
           },
           {
             heading: "Implanty",
             items: [
-              "Wszczepiony rozrusznik serca lub inne aktywne implanty elektroniczne.",
-              "Implanty metalowe w obszarze poddawanym zabiegowi.",
+              "Wszczepiony rozrusznik serca lub inne aktywne implanty elektroniczne",
+              "Implanty metalowe w obszarze poddawanym zabiegowi",
             ],
           },
           {
             heading: "Leki i zabiegi",
             items: [
-              "Przyjmowanie leków przeciwzakrzepowych.",
-              "Trwająca antybiotykoterapia doustna.",
-              "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w obszarze zabiegowym.",
+              "Przyjmowanie leków przeciwzakrzepowych",
+              "Trwająca antybiotykoterapia doustna",
+              "Świeżo wykonane zabiegi medycyny estetycznej lub kosmetologiczne w obszarze zabiegowym",
             ],
           },
           {
             heading: "Pozostałe",
-            items: ["Nierealistyczne oczekiwania wobec efektów zabiegu."],
+            items: ["Nierealistyczne oczekiwania wobec efektów zabiegu"],
           },
         ],
       },
@@ -1032,19 +1031,19 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "Zaczerwienienie skóry.",
-          "Delikatny obrzęk.",
-          "Uczucie ciepła.",
-          "Pieczenie lub szczypanie.",
-          "Podrażnienie i tkliwość skóry.",
-          "Uczucie napięcia.",
-          "Drobne punkty lub ślady po wkłuciach.",
-          "Niewielkie siniaki lub krwiaki.",
-          "Suchość skóry.",
-          "Delikatne złuszczanie naskórka.",
-          "Przejściowa nadwrażliwość skóry.",
-          "Przebarwienia lub odbarwienia skóry.",
-          "W przypadku nieprzestrzegania zasad higieny istnieje ryzyko wystąpienia infekcji.",
+          "Zaczerwienienie skóry",
+          "Delikatny obrzęk",
+          "Uczucie ciepła",
+          "Pieczenie lub szczypanie",
+          "Podrażnienie i tkliwość skóry",
+          "Uczucie napięcia",
+          "Drobne punkty lub ślady po wkłuciach",
+          "Niewielkie siniaki lub krwiaki",
+          "Suchość skóry",
+          "Delikatne złuszczanie naskórka",
+          "Przejściowa nadwrażliwość skóry",
+          "Przebarwienia lub odbarwienia skóry",
+          "Ryzyko infekcji w przypadku nieprzestrzegania zasad higieny",
         ],
       },
       aftercare: {
@@ -1131,35 +1130,35 @@ export const treatments: Treatment[] = withNbsp(
           {
             heading: "Zdrowie",
             items: [
-              "Ciąża i okres karmienia piersią.",
-              "Niektóre choroby autoimmunologiczne.",
-              "Niewyrównana cukrzyca.",
-              "Choroby nowotworowe – wymagają indywidualnej kwalifikacji.",
-              "Epilepsja, szczególnie jeżeli występuje nadwrażliwość na bodźce świetlne.",
+              "Ciąża i okres karmienia piersią",
+              "Niektóre choroby autoimmunologiczne",
+              "Niewyrównana cukrzyca",
+              "Choroby nowotworowe – wymagają indywidualnej kwalifikacji",
+              "Epilepsja, szczególnie jeżeli występuje nadwrażliwość na bodźce świetlne",
             ],
           },
           {
             heading: "Leki i zabiegi",
             items: [
-              "Przyjmowanie leków i stosowanie preparatów o działaniu fotouczulającym.",
-              "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi.",
+              "Przyjmowanie leków i stosowanie preparatów o działaniu fotouczulającym",
+              "Świeżo wykonane zabiegi kosmetologiczne lub medycyny estetycznej w obrębie brwi",
             ],
           },
           {
             heading: "Skóra",
             items: [
-              "Aktywne infekcje i stany zapalne skóry w miejscu zabiegowym.",
-              "Choroby skóry w aktywnej fazie.",
-              "Świeża opalenizna lub niedawne korzystanie z solarium.",
-              "Aktywna opryszczka w obrębie miejsca zabiegowego.",
-              "Skłonność do powstawania bliznowców.",
-              "Zaburzenia gojenia skóry.",
-              "Wszelkie zmiany skórne wymagające wcześniejszej diagnostyki.",
+              "Aktywne infekcje i stany zapalne skóry w miejscu zabiegowym",
+              "Choroby skóry w aktywnej fazie",
+              "Świeża opalenizna lub niedawne korzystanie z solarium",
+              "Aktywna opryszczka w obrębie miejsca zabiegowego",
+              "Skłonność do powstawania bliznowców",
+              "Zaburzenia gojenia skóry",
+              "Wszelkie zmiany skórne wymagające wcześniejszej diagnostyki",
             ],
           },
           {
             heading: "Pozostałe",
-            items: ["Wiek poniżej 18. roku życia."],
+            items: ["Wiek poniżej 18. roku życia"],
           },
         ],
       },
@@ -1174,16 +1173,16 @@ export const treatments: Treatment[] = withNbsp(
         ],
         symptomsHeading: "Najczęstsze objawy",
         symptoms: [
-          "Zaczerwienienie skóry.",
-          "Delikatny obrzęk.",
-          "Uczucie ciepła lub pieczenia.",
-          "Przejściowe zbielenie skóry bezpośrednio po impulsie lasera.",
-          "Zwiększona wrażliwość okolicy zabiegowej.",
-          "Delikatne złuszczanie naskórka.",
-          "Niewielkie strupki.",
-          "Przejściowe zmiany pigmentacyjne.",
-          "Przejściowe przyciemnienie niektórych pigmentów.",
-          "Rzadziej pęcherzyki, nadżerki lub zaburzenia pigmentacji skóry.",
+          "Zaczerwienienie skóry",
+          "Delikatny obrzęk",
+          "Uczucie ciepła lub pieczenia",
+          "Przejściowe zbielenie skóry bezpośrednio po impulsie lasera",
+          "Zwiększona wrażliwość okolicy zabiegowej",
+          "Delikatne złuszczanie naskórka",
+          "Niewielkie strupki",
+          "Przejściowe zmiany pigmentacyjne",
+          "Przejściowe przyciemnienie niektórych pigmentów",
+          "Rzadziej pęcherzyki, nadżerki lub zaburzenia pigmentacji skóry",
         ],
       },
       aftercare: {
@@ -1285,11 +1284,6 @@ const factLabels = {
 // Words such as "kilka" are not a number and end up with "zabiegów".
 const getSessionLabel = (sessionCount: string) => {
   const count = Number(sessionCount.split("–").at(-1));
-
-  if (count === 1) {
-    return "zabieg";
-  }
-
   const lastDigit = count % 10;
   const lastTwoDigits = count % 100;
   const isFew =
@@ -1325,8 +1319,8 @@ export function getTreatment(slug: string) {
 // Promoted first on /zabiegi, in this order.
 export const featuredTreatmentSlugs = [
   "modelowanie-ust",
-  "wolumetria-twarzy",
   "makijaz-permanentny-brwi",
+  "makijaz-permanentny-ust",
 ];
 
 export function getTreatmentImage(slug: string) {
