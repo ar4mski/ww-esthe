@@ -54,6 +54,14 @@ const priceCategories: PriceCategory[] = [
     ],
   },
   {
+    name: "Wolumetria twarzy",
+    href: "/zabiegi/wolumetria-twarzy",
+    items: [
+      { name: "Broda", price: "od 650 zł" },
+      { name: "Policzki 1 ml", price: "od 650 zł" },
+    ],
+  },
+  {
     name: "BTX",
     items: [
       { name: "Jedna okolica", price: "450 zł" },

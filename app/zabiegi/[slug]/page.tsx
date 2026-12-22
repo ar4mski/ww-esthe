@@ -119,11 +119,12 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
   const showcase = getTreatmentShowcase(treatment.slug);
   const facts = getTreatmentFacts(treatment);
   const basicFacts = [facts.price, facts.duration];
-  const allFacts = [...basicFacts, facts.recoveryTime, facts.sessionCount];
+  const sessionFacts = facts.sessionCount ? [facts.sessionCount] : [];
+  const allFacts = [...basicFacts, facts.recoveryTime, ...sessionFacts];
   const recoveryFacts = [
     facts.recoveryTime,
     ...(facts.finalEffectTime ? [facts.finalEffectTime] : []),
-    facts.sessionCount,
+    ...sessionFacts,
   ];
 
   return (
