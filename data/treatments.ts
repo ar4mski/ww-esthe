@@ -669,8 +669,8 @@ export const treatments: Treatment[] = withNbsp(
       title: "Mezoterapia igłowa i mikroigłowa",
       shortDescription:
         "Intensywna pielęgnacja skóry od wewnątrz, ukierunkowana na poprawę nawilżenia, jędrności i promienności. Skóra, która wygląda zdrowo, świeżo i naturalnie.",
-      duration: "60–90 minut",
-      price: "350–600 zł",
+      duration: "45–60 minut",
+      price: "od 300 zł",
       recoveryTime: "1–3 dni",
       sessionCount: "3–6",
       imageAlt: "Zabieg mezoterapii igłowej i mikroigłowej.",
@@ -810,8 +810,8 @@ export const treatments: Treatment[] = withNbsp(
       title: "Stymulatory tkankowe",
       shortDescription:
         "Wsparcie naturalnych procesów regeneracji skóry, poprawa jej jędrności i elastyczności. Subtelne efekty, które podkreślają piękno i pomagają zachować świeży wygląd.",
-      duration: "50 minut",
-      price: "350–900 zł",
+      duration: "30 minut",
+      price: "od 450 zł",
       recoveryTime: "1–3 dni",
       sessionCount: "1–3",
       imageAlt: "Zabieg stymulatorami tkankowymi.",
@@ -948,8 +948,8 @@ export const treatments: Treatment[] = withNbsp(
       title: "Radiofrekwencja mikroigłowa",
       shortDescription:
         "Połączenie mikronakłuwania i energii fal radiowych, wspierające regenerację oraz poprawę jędrności skóry. Skóra gładsza, bardziej napięta i pełna blasku.",
-      duration: "60–90 minut",
-      price: "350–700 zł",
+      duration: "50–75 minut",
+      price: "450–600 zł",
       recoveryTime: "3–7 dni",
       sessionCount: "3–4",
       imageAlt: "Zabieg radiofrekwencji mikroigłowej.",
@@ -1091,8 +1091,8 @@ export const treatments: Treatment[] = withNbsp(
       title: "Laserowe usuwanie makijażu permanentnego brwi",
       shortDescription:
         "Stopniowe rozjaśnienie lub usunięcie nieudanego, przebarwionego albo nieaktualnego makijażu permanentnego brwi laserem pikosekundowym w Szczecinie.",
-      duration: "15–30 minut",
-      price: "od 200 zł",
+      duration: "30 minut",
+      price: "200 zł",
       recoveryTime: "7–14 dni",
       sessionCount: "kilka",
       imageAlt: "Laserowe usuwanie makijażu permanentnego brwi.",

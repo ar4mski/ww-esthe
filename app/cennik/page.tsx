@@ -89,7 +89,7 @@ const priceCategories: PriceCategory[] = [
     ],
   },
   {
-    name: "Stymulatory / mezoterapia igłowa",
+    name: "Stymulatory tkankowe",
     href: "/zabiegi/stymulatory-tkankowe",
     items: [
       { name: "Twarz", price: "od 500 zł" },
@@ -105,7 +105,7 @@ const priceCategories: PriceCategory[] = [
     ],
   },
   {
-    name: "Laserowe usuwanie brwi",
+    name: "Laserowe usuwanie makijażu permanentnego brwi",
     href: "/zabiegi/laserowe-usuwanie-brwi",
     items: [{ name: "1 sesja", price: "200 zł" }],
   },
