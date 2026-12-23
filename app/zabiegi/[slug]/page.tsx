@@ -226,7 +226,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
 
       <PageSection
         id="przed-zabiegiem"
-        className={`${styles.group} ${styles.beforeGroup} section-surface`}
+        className={`${styles.group} ${styles.beforeGroup} ${styles.anchorSection} section-surface`}
         eyebrow={before.eyebrow}
         title={before.title}
       >
@@ -264,7 +264,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
 
       <PageSection
         id="po-zabiegu"
-        className={`${styles.group} ${styles.afterGroup}`}
+        className={`${styles.group} ${styles.afterGroup} ${styles.anchorSection}`}
         eyebrow={after.eyebrow}
         title={after.title}
       >
