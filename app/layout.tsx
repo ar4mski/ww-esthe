@@ -56,9 +56,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${montserrat.variable}`}
     >
-      <body className="min-h-full flex flex-col">
+      <body>
         <div id="top">
           <SiteHeader />
           <main id="main-content" tabIndex={-1}>
