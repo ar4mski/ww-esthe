@@ -54,7 +54,7 @@ export type Treatment = {
   recoveryTime: string;
   /** A number, a range ("3–6") or "kilka"; explain it in `description`. Omit for a single session: it is not shown. */
   sessionCount?: string;
-  /** Short form, e.g. "4–5 tyg."; shown in the "Po zabiegu" numbers row. */
+  /** Short form, e.g. "3–4 tyg."; shown in the "Po zabiegu" numbers row. */
   finalEffectTime?: string;
   imageAlt: string;
   /** CSS object-position of the hero photo, when the centred crop cuts off the face. */
@@ -100,7 +100,7 @@ export const treatments: Treatment[] = withNbsp(
       duration: "50 minut",
       price: "700 zł",
       recoveryTime: "2–7 dni",
-      finalEffectTime: "4–5 tyg.",
+      finalEffectTime: "3–4 tyg.",
       imageAlt: "Zdjęcie ust związane z zabiegiem modelowania.",
       seoTitle: "Powiększanie i modelowanie ust w Szczecinie",
       forWho: {
@@ -180,7 +180,7 @@ export const treatments: Treatment[] = withNbsp(
         heading: "Reakcje pozabiegowe",
         paragraphs: [
           "Techniki iniekcji stosowane podczas zabiegu nie są mocno traumatyczne dla tkanek. Po zabiegu może jednak wystąpić przejściowy obrzęk i tkliwość.",
-          "Preparat stabilizuje się w tkankach w kolejnych tygodniach, dlatego efekt końcowy oceniamy po około 4–5 tygodniach od zabiegu.",
+          "Preparat stabilizuje się w tkankach w kolejnych tygodniach, dlatego efekt końcowy oceniamy po około 3–4 tygodniach od zabiegu.",
           "Do około 2 tygodni mogą być wyczuwalne niewielkie nierówności lub zgrubienia, które w większości przypadków ustępują samoistnie.",
         ],
         symptomsHeading: "Najczęstsze objawy",
@@ -227,7 +227,7 @@ export const treatments: Treatment[] = withNbsp(
         {
           question: "Kiedy można ocenić ostateczny efekt?",
           answer:
-            "Efekt końcowy ocenia się po ustąpieniu obrzęku i ułożeniu preparatu w tkankach. Preparat stabilizuje się w kolejnych tygodniach.",
+            "Efekt końcowy ocenia się po ustąpieniu obrzęku i ułożeniu preparatu w tkankach, zazwyczaj po około 3–4 tygodniach.",
         },
         {
           question: "Jak długo utrzymuje się efekt modelowania?",
