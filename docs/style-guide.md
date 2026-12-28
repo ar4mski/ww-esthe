@@ -56,7 +56,7 @@ Two extra fonts, each loaded only by the components that use it, never in the ro
 | Role | Size | Line height | Other | Where |
 | --- | --- | --- | --- | --- |
 | Display (hero `h1`) | `--heading-display-size` (32 → 48px) | 1.15 | — | `/o-mnie` hero |
-| `h1` | `--heading-1-size` (28 → 40px) | 1.15 | Montserrat 300, uppercase | Page titles; large quotes |
+| `h1` | `--heading-1-size` (28 → 40px, down to 25px below 360px) | 1.15 | Montserrat 300, uppercase | Page titles; large quotes |
 | `h2` | `--heading-2-size` (24 → 32px) | 1.15 | Montserrat 300, uppercase | Section titles |
 | Card title | `--heading-card-size` (18 → 24px) | 1.15 | Same value as `h3`; the roles stay distinct | Treatment cards, group headings in lists |
 | `h3` | `--heading-3-size` (18 → 24px) | 1.15 | Montserrat 300, uppercase | Step titles, fact columns, sub-headings |

@@ -51,6 +51,8 @@
 }
 
 .section a {
+  /* Full URLs in the text are wider than a phone screen. */
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

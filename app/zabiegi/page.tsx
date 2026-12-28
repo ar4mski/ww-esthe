@@ -13,7 +13,7 @@ import {
 import styles from "./treatment.module.css";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Zabiegi: brwi, usta, laser, kosmetologia estetyczna – Szczecin",
+  title: "Zabiegi: brwi, usta, laser i kosmetologia – Szczecin",
   description:
     "Makijaż permanentny, modelowanie ust i zabiegi kosmetologii estetycznej w Szczecinie. Poznaj przebieg zabiegów, przygotowanie i zalecenia pozabiegowe.",
   path: "/zabiegi",

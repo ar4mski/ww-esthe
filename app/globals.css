@@ -22,7 +22,8 @@
   --text: #f7f4ef;
   --image-hover-scale: 1.24;
   --heading-display-size: clamp(2rem, 4vw, 3rem);
-  --heading-1-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  /* 7.8vw takes over below 360px, so "Radiofrekwencja" fits a 320px screen. */
+  --heading-1-size: min(7.8vw, clamp(1.75rem, 3.5vw, 2.5rem));
   --heading-2-size: clamp(1.5rem, 2vw, 2rem);
   --heading-3-size: clamp(1.125rem, 1.75vw, 1.5rem);
   --heading-4-size: clamp(1rem, 1.25vw, 1.125rem);

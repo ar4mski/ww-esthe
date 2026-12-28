@@ -71,7 +71,7 @@ export const siteConfig = {
     },
   ],
   legal: {
-    copyrightYear: 2026,
+    copyrightYear: new Date().getFullYear(),
     privacyPolicyPath: "/polityka-prywatnosci",
     termsPath: "/regulamin",
   },
