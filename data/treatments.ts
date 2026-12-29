@@ -88,6 +88,8 @@ export const treatmentImages: Record<string, string> = {
     "/images/treatments/mezoterapia-mikroiglowa/cover.jpg",
   "rf-radiofrekwencja": "/images/treatments/rf-radiofrekwencja/cover.jpg",
   "wolumetria-twarzy": "/images/treatments/wolumetria-twarzy/cover.jpg",
+  "laserowe-usuwanie-brwi":
+    "/images/treatments/laserowe-usuwanie-brwi/cover.jpg",
 };
 
 export const treatments: Treatment[] = withNbsp(
@@ -1094,8 +1096,7 @@ export const treatments: Treatment[] = withNbsp(
       price: "200 zł",
       recoveryTime: "7–14 dni",
       sessionCount: "kilka",
-      imageAlt: "Laserowe usuwanie makijażu permanentnego brwi.",
-      heroImagePosition: "center 10%",
+      imageAlt: "Zbliżenie na brew z makijażem permanentnym.",
       seoTitle: "Laserowe usuwanie makijażu permanentnego brwi – Szczecin",
       forWho: {
         heading: "Dla kogo jest zabieg?",

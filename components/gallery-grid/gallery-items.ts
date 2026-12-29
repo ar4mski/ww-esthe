@@ -16,7 +16,7 @@ export const galleryItems = [
   {
     src: "/images/gallery/inne/social-10.jpg",
     category: "inne",
-    alt: "Kosmetolog w brązowym uniformie w lustrze w swoim gabinecie",
+    alt: "Wiktoria w brązowym uniformie w lustrze w swoim gabinecie",
   },
   {
     src: "/images/gallery/inne/social-09.jpg",
