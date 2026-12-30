@@ -211,6 +211,9 @@ No box, border or background: an image on top, text below, aligned to the image 
 - Photo tiles: the focus ring is inset (`--focus-offset: -3px`) and painted over the photo.
 - Hover zoom: `transform: scale(var(--image-hover-scale))` over 250ms on gallery and treatment images; a subtle `1.03–1.04` over 500–600ms on blog images.
 
+### Base reset
+Elements start unstyled: the `base` layer in `app/globals.css` removes margins, padding, borders, list markers and form control styles, and makes images, SVGs and videos blocks. Every module adds what it needs. `.sr-only` hides text visually but keeps it for screen readers.
+
 ### Icons
 lucide-react only, always `className="icon"`, size through `--icon-size` on a parent (default `1.15rem`; `1rem` in dense rows, `1.25–1.5rem` in badges and quotes). Line icons in `currentColor`; accent icons are `--beige`. Brand glyphs come from `components/icons/`, filled in `currentColor`.
 

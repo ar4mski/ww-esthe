@@ -2,6 +2,7 @@
   align-items: center;
   border-bottom: 1px solid var(--beige);
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   justify-content: space-between;
   left: 0;
