@@ -8,12 +8,12 @@
   row-gap: 2.5rem;
 
   @media (min-width: 640px) {
-    column-gap: 1.25rem;
+    column-gap: 1.5rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 0;
 
     > :nth-child(n + 4) {
-      margin-top: 2.5rem;
+      margin-top: 3rem;
     }
 
     h2 {
@@ -22,14 +22,14 @@
   }
 
   @media (min-width: 1024px) {
-    column-gap: 1.5rem;
+    column-gap: 2rem;
 
     h2 {
       hyphens: manual;
     }
 
     > :nth-child(n + 4) {
-      margin-top: 3rem;
+      margin-top: 3.5rem;
     }
   }
 }

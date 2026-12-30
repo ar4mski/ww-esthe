@@ -66,9 +66,10 @@
    treatment is shown only in the carousel. */
 .grid {
   @media (min-width: 1024px) {
+    column-gap: 2rem;
     display: grid;
-    gap: 1.5rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
 
     > :nth-child(n + 4) {
       display: none;

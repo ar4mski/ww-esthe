@@ -107,7 +107,7 @@ Only `min-width: 640px` (tablet) and `min-width: 1024px` (desktop). Exceptions a
 | | Mobile < 640 | Tablet ≥ 640 | Desktop ≥ 1024 |
 | --- | --- | --- | --- |
 | Side gutter (`--section-gutter`) | `1.25rem` | `2rem` | `2rem` (content max `--content-max-width`) |
-| Typical card grid | 1 column (or a carousel) | 2–3 columns | 3 columns |
+| Typical card grid (treatments, blog posts) | 1 column (or a carousel) | 2–3 columns, gap `1.5rem`, `3rem` between rows | 3 columns, gap `2rem`, `3.5rem` between rows |
 | Photo grid | 2–3 columns, gap `0.15–0.25rem` | 4 columns, gap `0.5rem` | 4 columns |
 | Two-part section (text + media/list) | stacked | stacked or 2 equal columns | 2 columns: `2fr 3fr`, `1fr 1fr` or `4fr 6fr`, column gap `4rem` |
 
@@ -121,8 +121,8 @@ Use `minmax(0, 1fr)` in grid tracks and `min-width: 0` on flex/grid text childre
 | `0.25–0.5rem` | Label to title, icon to text, photo grid gaps |
 | `0.75rem` | Button groups, small list gaps |
 | `1rem` | Between paragraphs, `h2` bottom margin, card inner gaps |
-| `1.25–1.5rem` | Card grid gaps, list item padding, `h1` bottom margin |
-| `2–2.5rem` | Column gaps on tablet, section padding below 1024px, heading → content on mobile |
+| `1.25–1.5rem` | Card grid gaps below 1024px, list item padding, `h1` bottom margin |
+| `2–2.5rem` | Column gaps on tablet, card grid gaps on desktop, section padding below 1024px, heading → content on mobile |
 | `3–4rem` | Desktop section padding (`3.5rem`), column gaps on desktop, large separations inside a section |
 
 ## 5. Lines, shapes and depth
