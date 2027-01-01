@@ -5,6 +5,7 @@ const publicAssetCacheControl =
   "public, max-age=86400, stale-while-revalidate=604800";
 
 const nextConfig: NextConfig = {
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
