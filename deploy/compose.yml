@@ -1,0 +1,16 @@
+name: ww-esthe
+
+services:
+  web:
+    image: ww-esthe:v4
+    restart: unless-stopped
+    mem_limit: 400m
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./caddy:/etc/caddy:ro
+    mem_limit: 128m

@@ -19,3 +19,4 @@ docs
 Dockerfile
 .dockerignore
 **/.DS_Store
+deploy
