@@ -11,6 +11,11 @@ services:
     restart: unless-stopped
     ports:
       - "8080:80"
+      - "8443:443"
     volumes:
       - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
     mem_limit: 128m
+
+volumes:
+  caddy_data:
